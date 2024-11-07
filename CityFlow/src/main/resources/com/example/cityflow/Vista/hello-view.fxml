@@ -22,6 +22,7 @@
                   <Insets bottom="50.0" />
                </VBox.margin>
             </ImageView>
+            <Label fx:id="warninglbl" alignment="CENTER" />
             <HBox alignment="CENTER">
                <children>
                   <Label fx:id="usuariolbl" alignment="CENTER" text="Usuario">

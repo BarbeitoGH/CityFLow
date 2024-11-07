@@ -15,6 +15,9 @@ import javafx.stage.Stage;
 public class LoginController {
 
     @FXML
+    private Label warninglbl;
+
+    @FXML
     private Label contraseñalbl;
 
     @FXML
@@ -59,10 +62,16 @@ public class LoginController {
 
     }
 
+    @FXML
     void login (ActionEvent event){
         try{
             String username = this.usuariotext.getText();
             String password = this.contraseñatext.getText();
+            if (!username.isEmpty() && !password.isEmpty()){
+
+            }else{
+                this.warninglbl.setText("Introduce tus credenciales");
+            }
         }catch (Exception var6) {
             System.out.print(var6);
         }
