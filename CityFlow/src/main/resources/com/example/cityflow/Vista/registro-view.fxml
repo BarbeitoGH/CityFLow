@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cityflow.Vista.registro-view">
+   <children>
+      <VBox alignment="CENTER" layoutY="6.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <ImageView fitHeight="99.0" fitWidth="106.0">
+               <image>
+                  <Image url="@../../../../Images/logo.png" />
+               </image>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </ImageView>
+            <Label text="Ingrese sus credenciales" />
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Nombre y apellidos" textAlignment="JUSTIFY">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Label>
+            <TextField alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Introduce el nombre y apellido que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Usuario" textAlignment="JUSTIFY" />
+            <TextField alignment="CENTER" prefHeight="34.0" prefWidth="563.0" promptText="Introduce el usuario que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Contraseña" textAlignment="JUSTIFY" />
+            <TextField alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Ingrese la contraseña que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Button mnemonicParsing="false" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Registrarse" textFill="#080800">
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Button>
+            <Label onMouseClicked="login" styleClass="text-link" stylesheets="@../../../../css/style-registro.css" text="Ya tienes una cuenta? Loqueate aquí" textFill="#cfde31">
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
+         </children>
+         <padding>
+            <Insets left="50.0" right="50.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>
