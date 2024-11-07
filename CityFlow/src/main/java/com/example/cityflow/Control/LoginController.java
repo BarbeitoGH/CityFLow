@@ -1,0 +1,71 @@
+package com.example.cityflow.Control;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+public class LoginController {
+
+    @FXML
+    private Label contraseñalbl;
+
+    @FXML
+    private TextField contraseñatext;
+
+    @FXML
+    private Button loginbutton;
+
+    @FXML
+    private Button registrarsebutton;
+
+    @FXML
+    private Label usuariolbl;
+
+    @FXML
+    private TextField usuariotext;
+    @FXML
+    void registro (ActionEvent event) {
+        try {
+            //en este habría que meter el fxml de la ventana de registro
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("com/example/cityflow/Vista/hello-view.fxml"));
+            //habria que crear una instancia de un controlador llamado
+            LoginController controladorlogin = new LoginController();
+            fxmlLoader.setController(controladorlogin);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            // abro la nueva ventana
+            stage.show();
+
+            // opcion 2: cierro la ventana actual
+            Stage ventanaActual = (Stage)((Node)event.getSource()).getScene().getWindow();
+            ventanaActual.close();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
+
+    }
+
+    void login (ActionEvent event){
+        try{
+            String username = this.usuariotext.getText();
+            String password = this.contraseñatext.getText();
+        }catch (Exception var6) {
+            System.out.print(var6);
+        }
+    }
+
+}

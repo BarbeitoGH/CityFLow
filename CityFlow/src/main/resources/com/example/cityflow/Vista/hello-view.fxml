@@ -42,8 +42,8 @@
                   <TextField fx:id="contraseñatext" />
                </children>
             </HBox>
-            <Button fx:id="loginbutton" mnemonicParsing="false" text="LOG IN" />
-            <Button fx:id="registrarsebutton" mnemonicParsing="false" text="Registrarse" />
+            <Button fx:id="loginbutton" mnemonicParsing="false" onAction="#login" text="LOG IN" />
+            <Button fx:id="registrarsebutton" mnemonicParsing="false" onAction="#registro" text="Registrarse" />
          </children>
       </VBox>
    </children>
