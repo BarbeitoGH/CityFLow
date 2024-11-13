@@ -38,10 +38,10 @@ public class LoginController {
     void registro (ActionEvent event) {
         try {
             //en este habría que meter el fxml de la ventana de registro
-            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("com/example/cityflow/Vista/hello-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/registro-view.fxml"));
             //habria que crear una instancia de un controlador llamado
-            LoginController controladorlogin = new LoginController();
-            fxmlLoader.setController(controladorlogin);
+            RegistroController controladorRegistro = new RegistroController();
+            fxmlLoader.setController(controladorRegistro);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
@@ -51,10 +51,6 @@ public class LoginController {
 
             // abro la nueva ventana
             stage.show();
-
-            // opcion 2: cierro la ventana actual
-            Stage ventanaActual = (Stage)((Node)event.getSource()).getScene().getWindow();
-            ventanaActual.close();
 
         } catch (Exception var6) {
             System.out.print(var6);
@@ -68,6 +64,8 @@ public class LoginController {
             String username = this.usuariotext.getText();
             String password = this.contraseñatext.getText();
             if (!username.isEmpty() && !password.isEmpty()){
+                this.warninglbl.setText("");
+
 
             }else{
                 this.warninglbl.setText("Introduce tus credenciales");
