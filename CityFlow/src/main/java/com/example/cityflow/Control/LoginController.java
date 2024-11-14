@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +12,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class LoginController {
 
@@ -35,13 +38,11 @@ public class LoginController {
     @FXML
     private TextField usuariotext;
     @FXML
-    void registro (ActionEvent event) {
+    void registarse (ActionEvent event) {
         try {
             //en este habría que meter el fxml de la ventana de registro
-            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("com/example/cityflow/Vista/hello-view.fxml"));
-            //habria que crear una instancia de un controlador llamado
-            LoginController controladorlogin = new LoginController();
-            fxmlLoader.setController(controladorlogin);
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/registro-view.fxml"));
+            //habria que crear una instancia de un controlador llamada
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
@@ -52,22 +53,18 @@ public class LoginController {
             // abro la nueva ventana
             stage.show();
 
-            // opcion 2: cierro la ventana actual
-            Stage ventanaActual = (Stage)((Node)event.getSource()).getScene().getWindow();
-            ventanaActual.close();
-
         } catch (Exception var6) {
             System.out.print(var6);
         }
 
     }
-
     @FXML
     void login (ActionEvent event){
         try{
             String username = this.usuariotext.getText();
             String password = this.contraseñatext.getText();
             if (!username.isEmpty() && !password.isEmpty()){
+                this.warninglbl.setText("");
 
             }else{
                 this.warninglbl.setText("Introduce tus credenciales");
@@ -76,5 +73,6 @@ public class LoginController {
             System.out.print(var6);
         }
     }
+
 
 }

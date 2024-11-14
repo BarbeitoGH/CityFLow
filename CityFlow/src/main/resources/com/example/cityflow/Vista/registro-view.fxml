@@ -9,11 +9,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cityflow.Vista.registro-view">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="CENTER" layoutY="6.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ImageView fitHeight="99.0" fitWidth="106.0">
+            <ImageView fx:id="imagenLogo" fitHeight="99.0" fitWidth="106.0">
                <image>
                   <Image url="@../../../../Images/logo.png" />
                </image>
@@ -21,17 +21,17 @@
                   <Insets />
                </VBox.margin>
             </ImageView>
-            <Label text="Ingrese sus credenciales" />
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Nombre y apellidos" textAlignment="JUSTIFY">
+            <Label fx:id="lblInfo" text="Ingrese sus credenciales" />
+            <Label fx:id="lblNombreYApellidos" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Nombre y apellidos" textAlignment="JUSTIFY">
                <VBox.margin>
                   <Insets />
                </VBox.margin>
             </Label>
-            <TextField alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Introduce el nombre y apellido que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Usuario" textAlignment="JUSTIFY" />
-            <TextField alignment="CENTER" prefHeight="34.0" prefWidth="563.0" promptText="Introduce el usuario que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Contraseña" textAlignment="JUSTIFY" />
-            <TextField alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Ingrese la contraseña que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css">
+            <TextField fx:id="TextFieldNya" alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Introduce el nombre y apellido que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
+            <Label fx:id="lblUsu" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Usuario" textAlignment="JUSTIFY" />
+            <TextField fx:id="TextFieldUs" alignment="CENTER" prefHeight="34.0" prefWidth="563.0" promptText="Introduce el usuario que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css" />
+            <Label fx:id="lblContra" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Contraseña" textAlignment="JUSTIFY" />
+            <TextField fx:id="TextFieldContra" alignment="CENTER" prefHeight="25.0" prefWidth="292.0" promptText="Ingrese la contraseña que desee" styleClass="text-field" stylesheets="@../../../../css/style-registro.css">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -39,12 +39,13 @@
                   <Insets bottom="10.0" />
                </VBox.margin>
             </TextField>
-            <Button mnemonicParsing="false" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Registrarse" textFill="#080800">
+            <Label fx:id="warninglbl2" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" textAlignment="JUSTIFY" />
+            <Button fx:id="RegistrarseButon" mnemonicParsing="false" onAction="#registrar" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Registrarse" textFill="#080800">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Label onMouseClicked="login" styleClass="text-link" stylesheets="@../../../../css/style-registro.css" text="Ya tienes una cuenta? Loqueate aquí" textFill="#cfde31">
+            <Label fx:id="lblGoLog" styleClass="text-link" stylesheets="@../../../../css/style-registro.css" text="Ya tienes una cuenta? Loqueate aquí" textFill="#cfde31">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
