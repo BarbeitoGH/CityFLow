@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -24,7 +25,7 @@ public class LoginController {
     private Label contraseñalbl;
 
     @FXML
-    private TextField contraseñatext;
+    private PasswordField contraseñatext;
 
     @FXML
     private Button loginbutton;
@@ -48,11 +49,14 @@ public class LoginController {
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             // opcion 1: abro nueva ventana sin cerrar la actual
-            stage.initModality(Modality.WINDOW_MODAL);
-            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+            //stage.initModality(Modality.WINDOW_MODAL);
+            //stage.initOwner(((Node)event.getSource()).getScene().getWindow());
 
             // abro la nueva ventana
             stage.show();
+
+            Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
+            ventanaActual.close();
 
         } catch (Exception var6) {
             System.out.print(var6);
