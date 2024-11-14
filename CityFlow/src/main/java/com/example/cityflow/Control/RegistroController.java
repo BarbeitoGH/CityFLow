@@ -2,65 +2,50 @@ package com.example.cityflow.Control;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.image.ImageView;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-
 public class RegistroController {
 
     @FXML
     private Label warninglbl2;
 
     @FXML
-    private Button RegistrarseButon;
+    private Label contraseñalbl;
 
     @FXML
-    private TextField TextFieldContra;
+    private TextField contrasenatext;
 
     @FXML
-    private TextField TextFieldNya;
+    private Label lblCredenciales;
 
     @FXML
-    private TextField TextFieldUs;
+    private Label lblNombreApellidos;
 
     @FXML
-    private ImageView imagenLogo;
+    private TextField nombreyapetext;
 
     @FXML
-    private Label lblContra;
+    private Button registrarsebutton;
 
     @FXML
-    private Label lblGoLog;
+    private Label usuariolbl;
 
     @FXML
-    private Label lblInfo;
+    private TextField usuariotext;
 
     @FXML
-    private Label lblNombreYApellidos;
+    void registrarse(ActionEvent event) {
+        String usuario = this.usuariotext.getText();
+        String password = this.contrasenatext.getText();
+        String nombreyape = this.nombreyapetext.getText();
 
-    @FXML
-    private Label lblUsu;
-
-
-    void registrar(ActionEvent event){
-
-
-        String nombreyape = this.TextFieldNya.getText();
-        String username = this.TextFieldUs.getText();
-        String password = this.TextFieldContra.getText();
-        if (!username.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()){
-            this.warninglbl2.setText("");
-
-        }else{
-            this.warninglbl2.setText("Introduce todas las credenciales necesarias");
+        if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()){
+            this.warninglbl2.setText(" ");
+        }else {
+            this.warninglbl2.setText("Por favor, introduce credenciales válidas");
         }
+
     }
 
 }

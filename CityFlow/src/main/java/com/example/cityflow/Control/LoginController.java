@@ -38,11 +38,12 @@ public class LoginController {
     @FXML
     private TextField usuariotext;
     @FXML
-    void registarse (ActionEvent event) {
+    void registrarse (ActionEvent event) {
         try {
             //en este habría que meter el fxml de la ventana de registro
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/registro-view.fxml"));
-            //habria que crear una instancia de un controlador llamada
+            RegistroController controladorregistro = new RegistroController();
+            fxmlLoader.setController(controladorregistro);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
