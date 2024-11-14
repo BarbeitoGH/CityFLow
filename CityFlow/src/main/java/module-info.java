@@ -9,4 +9,6 @@ module com.example.cityflow {
     exports com.example.cityflow;
     exports com.example.cityflow.Control;
     opens com.example.cityflow.Control to javafx.fxml;
+    exports com.example.cityflow.Modelo;
+    opens com.example.cityflow.Modelo to javafx.fxml;
 }

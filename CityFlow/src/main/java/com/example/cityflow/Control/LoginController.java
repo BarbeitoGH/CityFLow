@@ -70,6 +70,7 @@ public class LoginController {
             if (!username.isEmpty() && !password.isEmpty()){
                 this.warninglbl.setText("");
 
+                GsonController gsonController = new GsonController();
 
             }else{
                 this.warninglbl.setText("Introduce tus credenciales");

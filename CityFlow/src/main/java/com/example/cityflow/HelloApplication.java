@@ -17,11 +17,13 @@ public class HelloApplication extends Application {
         fxmlLoader.setController(controladorLogin);
         Parent root = (Parent)fxmlLoader.load();
         stage.setScene(new Scene(root));
-        stage.setResizable(false);
+        stage.setResizable(true);
         stage.show();
     }
 
     public static void main(String[] args) {
+
+
         launch();
     }
 }
