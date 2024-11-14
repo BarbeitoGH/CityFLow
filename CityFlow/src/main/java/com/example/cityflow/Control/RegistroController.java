@@ -1,5 +1,7 @@
 package com.example.cityflow.Control;
+
 import com.example.cityflow.HelloApplication;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -18,6 +21,7 @@ import javax.swing.*;
 import java.io.IOException;
 
 import static javax.swing.JOptionPane.showInputDialog;
+
 
 public class RegistroController {
 
@@ -28,7 +32,7 @@ public class RegistroController {
     private Label contraseñalbl;
 
     @FXML
-    private TextField contraseñatext;
+    private TextField contrasenatext;
 
     @FXML
     private Label lblCredenciales;
@@ -51,7 +55,7 @@ public class RegistroController {
     @FXML
     void registrarse(ActionEvent event) {
         String usuario = this.usuariotext.getText();
-        String password = this.contraseñatext.getText();
+        String password = this.contrasenatext.getText();
         String nombreyape = this.nombreyapetext.getText();
 
         if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()){
@@ -85,5 +89,3 @@ public class RegistroController {
     }
 
 }
-
-

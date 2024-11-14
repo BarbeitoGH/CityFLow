@@ -45,7 +45,7 @@
                </children>
             </HBox>
             <Button fx:id="loginbutton" mnemonicParsing="false" onAction="#login" text="LOG IN" />
-            <Button fx:id="registrarsebutton" mnemonicParsing="false" onAction="#registro" text="Registrarse" />
+            <Button fx:id="registrarsebutton" mnemonicParsing="false" onAction="#registrarse" text="Registrarse" />
          </children>
       </VBox>
    </children>

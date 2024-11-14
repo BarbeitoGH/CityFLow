@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,6 +13,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class LoginController {
 
@@ -36,13 +39,12 @@ public class LoginController {
     @FXML
     private TextField usuariotext;
     @FXML
-    void registro (ActionEvent event) {
+    void registrarse (ActionEvent event) {
         try {
             //en este habría que meter el fxml de la ventana de registro
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/registro-view.fxml"));
-            //habria que crear una instancia de un controlador llamado
-            RegistroController controladorRegistro = new RegistroController();
-            fxmlLoader.setController(controladorRegistro);
+            RegistroController controladorregistro = new RegistroController();
+            fxmlLoader.setController(controladorregistro);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
@@ -61,7 +63,6 @@ public class LoginController {
         }
 
     }
-
     @FXML
     void login (ActionEvent event){
         try{
@@ -70,7 +71,9 @@ public class LoginController {
             if (!username.isEmpty() && !password.isEmpty()){
                 this.warninglbl.setText("");
 
+
                 GsonController gsonController = new GsonController();
+
 
             }else{
                 this.warninglbl.setText("Introduce tus credenciales");
@@ -79,5 +82,6 @@ public class LoginController {
             System.out.print(var6);
         }
     }
+
 
 }
