@@ -51,14 +51,20 @@ public class RegistroController {
 
     @FXML
     private TextField usuariotext;
+    @FXML
+    private Label correolbl;
+
+    @FXML
+    private TextField correotxt;
 
     @FXML
     void registrarse(ActionEvent event) {
         String usuario = this.usuariotext.getText();
         String password = this.contrasenatext.getText();
         String nombreyape = this.nombreyapetext.getText();
+        String correo=this.correotxt.getText();
 
-        if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()){
+        if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()&& !correo.isEmpty()){
             this.warninglbl2.setText(" ");
             JOptionPane.showMessageDialog(null,"Te has registrado correctamente.");
             FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
