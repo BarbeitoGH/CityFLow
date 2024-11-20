@@ -1,13 +1,18 @@
 package com.example.cityflow.Modelo;
 
+import com.example.cityflow.Control.*;
+import com.example.cityflow.HelloApplication;
+
+import java.util.Vector;
+
 public class Conductor {
 
+    private HelloApplication h;
     private String nombre;
     private String contraseña;
     private String correo;
     private int id;
     private int ruta;
-
 
 
     public Conductor(String nombre, String contraseña, String correo, int id, int ruta) {
@@ -16,6 +21,8 @@ public class Conductor {
         this.correo=correo;
         this.id = id;
         this.ruta=ruta;
+        h.getListaConductores().add(this);
+
 
     }
     public String getNombre() {
