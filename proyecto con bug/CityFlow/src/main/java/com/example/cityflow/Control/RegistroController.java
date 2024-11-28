@@ -1,31 +1,19 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
-
-import com.example.cityflow.Control.GsonController;
-
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import javax.swing.*;
-
 import java.io.IOException;
 import java.util.Vector;
-
-import static javax.swing.JOptionPane.showInputDialog;
-
 
 public class RegistroController {
 
@@ -84,7 +72,7 @@ public class RegistroController {
                     this.warninglbl2.setText(" Este nombre de usuario ya está en uso ");
                 }else{
                     UsuarioGlobal u = new UsuarioGlobal(usuario,password,correo,"rol");
-                    gsonController.serializarArrayAJson(h.getListaUsuariosGlobales(),"FicherosDatos/UsuariosGlobales.json");
+                    gsonController.serializarArrayAJson(GsonController.getListaUsuariosGlobales(),"FicherosDatos/UsuariosGlobales.json");
                     // ponemos ifs que dependiendo del rol, hagan news de el tipo de usuario concreto además del global
                 }
             }

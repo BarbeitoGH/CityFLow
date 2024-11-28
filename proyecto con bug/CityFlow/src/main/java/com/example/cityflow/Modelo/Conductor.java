@@ -3,8 +3,6 @@ package com.example.cityflow.Modelo;
 import com.example.cityflow.Control.*;
 import com.example.cityflow.HelloApplication;
 
-import java.util.Vector;
-
 public class Conductor {
 
     private HelloApplication h;
@@ -21,9 +19,7 @@ public class Conductor {
         this.correo=correo;
         this.id = id;
         this.ruta=ruta;
-        h.getListaConductores().add(this);
-
-
+        GsonController.getListaConductores().add(this);
     }
     public String getNombre() {
         return nombre;

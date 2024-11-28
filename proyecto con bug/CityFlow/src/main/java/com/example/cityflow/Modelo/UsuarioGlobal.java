@@ -1,10 +1,10 @@
 package com.example.cityflow.Modelo;
 
+import com.example.cityflow.Control.GsonController;
 import com.example.cityflow.HelloApplication;
 
 public class UsuarioGlobal {
 
-    private HelloApplication h;
     private String nombre;
     private String contraseña;
     private String correo;
@@ -15,8 +15,7 @@ public class UsuarioGlobal {
         this.contraseña=contraseña;
         this.correo=correo;
         this.rol=rol;
-        h.getListaUsuariosGlobales().add(this);
-
+        GsonController.getListaUsuariosGlobales().add(this);
     }
     public String getNombre() {
         return nombre;

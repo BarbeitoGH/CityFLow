@@ -7,14 +7,11 @@ public class Gestor {
     private String correo;
     private int id;
 
-
-
     public Gestor(String nombre, String contraseña, String correo, int id) {
         this.nombre = nombre;
         this.contraseña=contraseña;
         this.correo=correo;
         this.id = id;
-
     }
     public String getNombre() {
         return nombre;
