@@ -1,14 +1,25 @@
 package com.example.cityflow.Modelo;
 
 public class UsuarioGlobal {
-
+    private String nombre;
+    private String usuario;
     private String contraseña;
     private String correo;
     private String rol;
 
-    public UsuarioGlobal(String contraseña, String correo, String rol) {
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public UsuarioGlobal(String nombre,String usuario,String contraseña, String correo, String rol) {
         this.contraseña=contraseña;
         this.correo=correo;
+        this.rol=rol;
+        this.usuario=usuario;
         this.rol=rol;
 
     }
@@ -34,5 +45,13 @@ public class UsuarioGlobal {
 
     public void setRol(String rol) {
         this.rol = rol;
+    }
+
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
     }
 }

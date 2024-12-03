@@ -1,21 +1,31 @@
 package com.example.cityflow.Modelo;
 
+import com.example.cityflow.Control.*;
+import com.example.cityflow.HelloApplication;
+
+import java.util.Vector;
+
 public class Conductor {
 
     private String nombre;
     private String contraseña;
     private String correo;
-    private int id;
+    private String usuario;
+    private String rol;
     private int ruta;
 
 
 
-    public Conductor(String nombre, String contraseña, String correo, int id, int ruta) {
+    public Conductor(String nombre,String usuario, String contraseña, String correo) {
         this.nombre = nombre;
         this.contraseña=contraseña;
         this.correo=correo;
-        this.id = id;
-        this.ruta=ruta;
+        this.usuario=usuario;
+       // this.id = id;
+        //this.ruta=ruta;
+       // this.rol=rol;
+
+
 
     }
     public String getNombre() {
@@ -47,11 +57,5 @@ public class Conductor {
     public void setRuta(int ruta) {
         this.ruta = ruta;
     }
-    public int getId() {
-        return id;
-    }
 
-    public void setId(int id) {
-        this.id = id;
-    }
 }

@@ -1,6 +1,6 @@
 package com.example.cityflow.Control;
 
-import java.util.ArrayList;
+import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.*;
 
 import java.io.FileReader;
@@ -8,8 +8,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
-import java.util.InputMismatchException;
-import java.util.Scanner;
 import java.util.Vector;
 
 import com.google.gson.Gson;
@@ -20,13 +18,18 @@ import com.google.gson.reflect.TypeToken;
 public class GsonController {
 
 
-    public Vector<Usuario> desserializarJsonAArrayUsuario() {  // leer info de fichero y lo convierte en vector
-        Vector<Usuario> listaUsuarios = new Vector<Usuario>();
+    private HelloApplication h;
 
-        try (Reader reader = new FileReader("Usuarios.json")) {
+    public Vector<Usuario> desserializarJsonAArrayUsuario() {  // leer info de fichero y lo convierte en vector
+        Vector<Usuario> listaUsuarios = h.getListaUsuarios();
+
+        try (Reader reader = new FileReader("FicherosDatos/Usuarios.json")) {
             Gson gson = new Gson();
             Type tipoListaEmpleados = new TypeToken<Vector<Usuario>>(){}.getType();
             listaUsuarios = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaUsuarios == null) {
+                listaUsuarios = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -35,12 +38,15 @@ public class GsonController {
     }
 
     public Vector<Conductor> desserializarJsonAArrayConductor() {  // leer info de fichero y lo convierte en vector
-        Vector<Conductor> listaConductores = new Vector<Conductor>();
+        Vector<Conductor> listaConductores = h.getListaConductores();
 
-        try (Reader reader = new FileReader("Conductores.json")) {
+        try (Reader reader = new FileReader("FicherosDatos/Conductores.json")) {
             Gson gson = new Gson();
             Type tipoListaEmpleados = new TypeToken<Vector<Conductor>>(){}.getType();
             listaConductores = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaConductores == null) {
+                listaConductores = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -48,13 +54,16 @@ public class GsonController {
         return listaConductores;
     }
 
-    public Vector<Gestor> desserializarJsonAArrayConductorGestor() {  // leer info de fichero y lo convierte en vector
-        Vector<Gestor> listaGestores = new Vector<Gestor>();
+    public Vector<Gestor> desserializarJsonAArrayGestor() {  // leer info de fichero y lo convierte en vector
+        Vector<Gestor> listaGestores = h.getListaGestores();
 
-        try (Reader reader = new FileReader("Gestores.json")) {
+        try (Reader reader = new FileReader("FicherosDatos/Gestores.json")) {
             Gson gson = new Gson();
             Type tipoListaEmpleados = new TypeToken<Vector<Gestor>>(){}.getType();
             listaGestores = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaGestores == null) {
+                listaGestores = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -63,12 +72,15 @@ public class GsonController {
     }
 
     public Vector<UsuarioGlobal> desserializarJsonAArrayUsuarioGlobales() {  // leer info de fichero y lo convierte en vector
-        Vector<UsuarioGlobal> listaUsuariosGlobales = new Vector<UsuarioGlobal>();
+        Vector<UsuarioGlobal> listaUsuariosGlobales = h.getListaUsuariosGlobales();
 
-        try (Reader reader = new FileReader("UsuariosGlobales.json")) {
+        try (Reader reader = new FileReader("FicherosDatos/UsuariosGlobales.json")) {
             Gson gson = new Gson();
             Type tipoListaEmpleados = new TypeToken<Vector<UsuarioGlobal>>(){}.getType();
             listaUsuariosGlobales = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaUsuariosGlobales == null) {
+                listaUsuariosGlobales = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }

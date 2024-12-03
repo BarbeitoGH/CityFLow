@@ -2,22 +2,24 @@ package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
 
+import com.example.cityflow.Modelo.Conductor;
+import com.example.cityflow.Modelo.Gestor;
+import com.example.cityflow.Modelo.Usuario;
+import com.example.cityflow.Modelo.UsuarioGlobal;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import javax.swing.*;
 
+import javafx.scene.input.MouseEvent;
 import java.io.IOException;
 
 import static javax.swing.JOptionPane.showInputDialog;
@@ -55,7 +57,15 @@ public class RegistroController {
     private Label correolbl;
 
     @FXML
+    private ComboBox<String> jcombo;
+    @FXML
     private TextField correotxt;
+    @FXML
+    private Label regreso;
+
+    private HelloApplication h;
+    private UsuarioGlobal u;
+    GsonController g = new GsonController();
 
     @FXML
     void registrarse(ActionEvent event) {
@@ -63,35 +73,113 @@ public class RegistroController {
         String password = this.contrasenatext.getText();
         String nombreyape = this.nombreyapetext.getText();
         String correo=this.correotxt.getText();
+        String rol= this.jcombo.getValue();
 
         if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()&& !correo.isEmpty()){
             this.warninglbl2.setText(" ");
-            JOptionPane.showMessageDialog(null,"Te has registrado correctamente.");
-            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-            LoginController controladorLogin = new LoginController();
-            fxmlLoader.setController(controladorLogin);
-            Parent root = null;
-            try {
-                root = (Parent)fxmlLoader.load();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            for (UsuarioGlobal u : h.getListaUsuariosGlobales()){
+                if (correo.equals(u.getCorreo())) {
+                    this.warninglbl2.setText("Correo ya existente");
+
+                }else if(usuario.equals(u.getUsuario())){
+                    this.warninglbl2.setText("Usuario ya existente");
+                }
+
+                else{
+                    UsuarioGlobal a= new UsuarioGlobal(nombreyape,usuario,password,correo,rol);
+                    h.getListaUsuariosGlobales().add(a);
+                    g.serializarArrayAJson(h.getListaUsuariosGlobales(),"FicherosDatos/UsuariosGlobales.json");
+
+                    switch (rol) {
+                        case "Pasajero":
+                            Usuario nuevo = new Usuario (nombreyape,usuario,password,correo);
+                            h.getListaUsuarios().add(nuevo);
+
+                            g.serializarArrayAJson(h.getListaUsuarios(),"FicherosDatos/Usuarios.json");
+                            break;
+
+                        case "Conductor":
+                            Conductor nuevo2 = new Conductor(nombreyape,usuario,password,correo);
+                            h.getListaConductores().add(nuevo2);
+
+                            g.serializarArrayAJson( h.getListaConductores(),"FicherosDatos/Conductores.json");
+
+
+                            break;
+
+                        case "Gestor":
+                            Gestor nuevo3 = new Gestor(nombreyape,usuario,password,correo);
+                            h.getListaGestores().add(nuevo3);
+
+                            g.serializarArrayAJson( h.getListaGestores(),"FicherosDatos/Gestores.json");
+                            break;
+
+                        default:
+
+                            break;
+                    }
+
+
+                    JOptionPane.showMessageDialog(null,"Te has registrado correctamente.");
+                    FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+                    LoginController controladorLogin = new LoginController();
+                    fxmlLoader.setController(controladorLogin);
+                    Parent root = null;
+                    try {
+                        root = (Parent)fxmlLoader.load();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                    Stage stage = new Stage();
+                    stage.setScene(new Scene(root));
+                    // opcion 1: abro nueva ventana sin cerrar la actual
+                    //stage.initModality(Modality.WINDOW_MODAL);
+                    //stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+                    // abro la nueva ventana
+                    stage.show();
+
+                    Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
+                    ventanaActual.close();
+                }
             }
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            // opcion 1: abro nueva ventana sin cerrar la actual
-            //stage.initModality(Modality.WINDOW_MODAL);
-            //stage.initOwner(((Node)event.getSource()).getScene().getWindow());
 
-            // abro la nueva ventana
-            stage.show();
 
-            Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
-            ventanaActual.close();
+
+
 
         }else {
             this.warninglbl2.setText("Por favor, introduce credenciales válidas");
         }
 
+
     }
+    @FXML
+    void initialize() {
+        jcombo.getItems().addAll("Pasajero", "Conductor", "Gestor");
+    }
+
+
+
+    @FXML
+    void regresar(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+        LoginController controladorLogin = new LoginController();
+        fxmlLoader.setController(controladorLogin);
+        Parent root = null;
+        try {
+            root = fxmlLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Cierra la ventana actual
+        Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        ventanaActual.close();
+    }
+
 
 }

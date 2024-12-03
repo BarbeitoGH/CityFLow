@@ -1,0 +1,20 @@
+[
+  {
+    "usuario": "b",
+    "contraseña": "b",
+    "correo": "a",
+    "rol": "Pasajero"
+  },
+  {
+    "usuario": "vito",
+    "contraseña": "123",
+    "correo": "ede",
+    "rol": "Gestor"
+  },
+  {
+    "usuario": "diego",
+    "contraseña": "123",
+    "correo": "dewd",
+    "rol": "Pasajero"
+  }
+]

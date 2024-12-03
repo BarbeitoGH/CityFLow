@@ -1,18 +1,19 @@
 package com.example.cityflow.Modelo;
 
 public class Usuario {
-
+    private String usuario;
     private String nombre;
     private String contraseña;
     private String correo;
-    private int id;
 
 
-    public Usuario(String nombre, String contraseña, String correo, int id) {
+
+    public Usuario(String nombre,String usuario, String contraseña, String correo) {
         this.nombre = nombre;
         this.contraseña=contraseña;
+        this.usuario=usuario;
         this.correo=correo;
-        this.id = id;
+
     }
     public String getNombre() {
         return nombre;
@@ -34,12 +35,6 @@ public class Usuario {
     public void setCorreo(String correo) {
         this.correo = correo;
     }
-    public int getId() {
-        return id;
-    }
 
-    public void setId(int id) {
-        this.id = id;
-    }
 
 }

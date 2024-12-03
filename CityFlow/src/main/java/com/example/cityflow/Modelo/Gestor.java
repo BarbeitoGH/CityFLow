@@ -3,17 +3,18 @@ package com.example.cityflow.Modelo;
 public class Gestor {
 
     private String nombre;
+    private String usuario;
     private String contraseña;
     private String correo;
-    private int id;
 
 
 
-    public Gestor(String nombre, String contraseña, String correo, int id) {
+
+    public Gestor(String nombre,String usuario, String contraseña, String correo) {
         this.nombre = nombre;
         this.contraseña=contraseña;
         this.correo=correo;
-        this.id = id;
+        this.usuario = usuario;
 
     }
     public String getNombre() {
@@ -28,9 +29,7 @@ public class Gestor {
         return correo;
     }
 
-    public int getId() {
-        return id;
-    }
+
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -44,9 +43,7 @@ public class Gestor {
         this.contraseña = contraseña;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+
 
 
 }
