@@ -1,0 +1,20 @@
+.text-field {
+    -fx-background-color: transparent; /* Sin fondo */
+    -fx-border-color: transparent transparent #cccccc transparent; /* Línea solo en la parte inferior */
+    -fx-border-width: 0 0 1 0; /* Ancho solo para la línea inferior */
+    -fx-padding: 5 0 5 0; /* Ajusta el espaciado */
+    -fx-font-size: 14px; /* Tamaño del texto */
+}
+.button-primary {
+    -fx-background-color: #007bff; /* Azul */
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+    -fx-border-width: 0;
+}
+.text-link {
+    -fx-text-fill: #007bff; /* Azul */
+    -fx-underline: true;
+    -fx-font-size: 12px;
+}
