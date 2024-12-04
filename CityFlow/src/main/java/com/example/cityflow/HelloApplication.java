@@ -19,6 +19,10 @@ public class HelloApplication extends Application {
    private static Vector<Conductor> listaConductores = new Vector<>();
    private static Vector<Gestor> listaGestores = new Vector<>();
 
+   private static Vector<Incidencia> listaIncidencias = new Vector<>();
+
+   private static Vector<Peticion> listaPeticiones = new Vector<>();
+
     public static Vector<UsuarioGlobal> getListaUsuariosGlobales() {
         return listaUsuariosGlobales;
     }
@@ -47,10 +51,17 @@ public class HelloApplication extends Application {
         return listaGestores;
     }
 
+    public static Vector<Peticion>getListaPeticiones(){ return listaPeticiones;}
+
 
     public static void setListaGestores(Vector<Gestor> listaGestores) {
         HelloApplication.listaGestores = listaGestores;
     }
+
+    public static Vector<Incidencia> getListaIncidencias() {
+        return listaIncidencias;
+    }
+
 
 
     @Override

@@ -31,6 +31,13 @@
     -fx-padding: 5px;
 }
 
+.labelError {
+    -fx-text-fill: #fb2525;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px;
+}
+
 /* Style for JFXButton */
 .jfx-button {
     -fx-background-color: #fb2525;

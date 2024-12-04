@@ -1,10 +1,9 @@
 [
   {
-    "nombre": "ve",
-    "contraseña": "12",
-    "correo": "wdd",
-    "usuario": "po",
-    "id": 0,
+    "nombre": "Mario",
+    "contraseña": "123",
+    "correo": "papa",
+    "usuario": "mariete",
     "ruta": 0
   }
 ]

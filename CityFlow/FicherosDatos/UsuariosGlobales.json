@@ -16,5 +16,11 @@
     "contraseña": "123",
     "correo": "dewd",
     "rol": "Pasajero"
+  },
+  {
+    "usuario": "mariete",
+    "contraseña": "123",
+    "correo": "papa",
+    "rol": "Conductor"
   }
 ]
