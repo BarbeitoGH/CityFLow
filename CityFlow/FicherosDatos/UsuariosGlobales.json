@@ -18,6 +18,7 @@
     "rol": "Pasajero"
   },
   {
+<<<<<<< HEAD
     "nombre": "eeewwef",
     "usuario": "tomi",
     "contraseña": "123",
@@ -30,5 +31,11 @@
     "contraseña": "123",
     "correo": "w2w",
     "rol": "Gestor"
+=======
+    "usuario": "mariete",
+    "contraseña": "123",
+    "correo": "papa",
+    "rol": "Conductor"
+>>>>>>> c0c92b6da6994afa145023130abc6e518c237a9b
   }
 ]

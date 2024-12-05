@@ -1,5 +1,6 @@
 [
   {
+<<<<<<< HEAD
     "nombre": "ve",
     "contraseña": "12",
     "correo": "wdd",
@@ -11,6 +12,12 @@
     "contraseña": "123",
     "correo": "ed",
     "usuario": "tomi",
+=======
+    "nombre": "Mario",
+    "contraseña": "123",
+    "correo": "papa",
+    "usuario": "mariete",
+>>>>>>> c0c92b6da6994afa145023130abc6e518c237a9b
     "ruta": 0
   }
 ]

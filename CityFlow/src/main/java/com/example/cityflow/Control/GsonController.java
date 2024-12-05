@@ -88,6 +88,40 @@ public class GsonController {
         return listaUsuariosGlobales;
     }
 
+    public Vector<Incidencia> desserializarJsonAArrayIncidencia() {  // leer info de fichero y lo convierte en vector
+        Vector<Incidencia> listaIncidencias = h.getListaIncidencias();
+
+        try (Reader reader = new FileReader("FicherosDatos/Incidencias.json")) {
+            Gson gson = new Gson();
+            Type tipoListaEmpleados = new TypeToken<Vector<Incidencia>>(){}.getType();
+            listaIncidencias = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaIncidencias == null) {
+                listaIncidencias = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return listaIncidencias;
+    }
+
+    public Vector<Peticion> desserializarJsonAArrayPeticiones() {  // leer info de fichero y lo convierte en vector
+        Vector<Peticion> listaPeticiones = h.getListaPeticiones();
+
+        try (Reader reader = new FileReader("FicherosDatos/Peticiones.json")) {
+            Gson gson = new Gson();
+            Type tipoListaEmpleados = new TypeToken<Vector<Peticion>>(){}.getType();
+            listaPeticiones = gson.fromJson(reader, tipoListaEmpleados);
+            if (listaPeticiones == null) {
+                listaPeticiones = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return listaPeticiones;
+    }
+
 
 
     public void serializarArrayAJson(Vector<?> informacion, String fichero) {  // guardar de vector a fichero
