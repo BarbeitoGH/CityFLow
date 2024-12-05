@@ -31,14 +31,14 @@ public class UserController {
 
     private UsuarioGlobal a;
 
-    public void setUsuarioGlobal(UsuarioGlobal a) {
-        this.a = a;
-
+    public void setUsuarioGlobal(UsuarioGlobal b) {
+        a = b;
     }
     @FXML
-    public void initialize(){
+    void initialize(){
+        System.out.println(a.getNombre());
         if (a != null) {
-            lbl1.setText("Bienvenido " + a.getNombre());
+            lbl1.setText("Bienvenido " + a.getUsuario());
         }
     }
 

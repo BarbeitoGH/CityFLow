@@ -16,5 +16,19 @@
     "contraseña": "123",
     "correo": "dewd",
     "rol": "Pasajero"
+  },
+  {
+    "nombre": "eeewwef",
+    "usuario": "tomi",
+    "contraseña": "123",
+    "correo": "ed",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "edde",
+    "usuario": "joo",
+    "contraseña": "123",
+    "correo": "w2w",
+    "rol": "Gestor"
   }
 ]

@@ -20,7 +20,7 @@ public class UsuarioGlobal {
         this.correo=correo;
         this.rol=rol;
         this.usuario=usuario;
-        this.rol=rol;
+        this.nombre=nombre;
 
     }
     public String getContraseña() {

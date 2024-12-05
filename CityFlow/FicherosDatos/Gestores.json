@@ -3,28 +3,30 @@
     "nombre": "geg",
     "usuario": "lol",
     "contraseña": "12",
-    "correo": "eded",
-    "id": 0
+    "correo": "eded"
   },
   {
     "nombre": "gttg",
     "usuario": "jo",
     "contraseña": "12",
-    "correo": "ed",
-    "id": 0
+    "correo": "ed"
   },
   {
     "nombre": "rcrc",
     "usuario": "cris",
     "contraseña": "123",
-    "correo": "ww",
-    "id": 0
+    "correo": "ww"
   },
   {
     "nombre": "vtvt",
     "usuario": "vito",
     "contraseña": "123",
-    "correo": "ede",
-    "id": 0
+    "correo": "ede"
+  },
+  {
+    "nombre": "edde",
+    "usuario": "joo",
+    "contraseña": "123",
+    "correo": "w2w"
   }
 ]
