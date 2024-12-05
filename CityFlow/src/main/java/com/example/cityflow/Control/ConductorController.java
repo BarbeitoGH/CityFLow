@@ -1,10 +1,10 @@
 package com.example.cityflow.Control;
 
-<<<<<<< HEAD
+
 import com.example.cityflow.Modelo.UsuarioGlobal;
-=======
+
 import javafx.event.ActionEvent;
->>>>>>> c0c92b6da6994afa145023130abc6e518c237a9b
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -56,7 +56,7 @@ public class ConductorController {
 
 
     @FXML
-<<<<<<< HEAD
+
     private Button verubibtn;
     private UsuarioGlobal a;
 
@@ -70,9 +70,9 @@ public class ConductorController {
             lbl1.setText("Bienvenido " + a.getUsuario());
         }
     }
-=======
+    @FXML
     void pedirBus(ActionEvent event) {
->>>>>>> c0c92b6da6994afa145023130abc6e518c237a9b
+
 
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaPedirBus-view.fxml"));
