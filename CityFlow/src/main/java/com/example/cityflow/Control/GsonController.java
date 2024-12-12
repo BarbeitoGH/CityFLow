@@ -122,6 +122,23 @@ public class GsonController {
         return listaPeticiones;
     }
 
+    public Vector<Sugerencia> desserializarJsonAArraySugerencia() {  // leer info de fichero y lo convierte en vector
+        Vector<Sugerencia> listaSugerencias = h.getListaSugerencias();
+
+        try (Reader reader = new FileReader("FicherosDatos/Sugerencias.json")) {
+            Gson gson = new Gson();
+            Type tipoListaUsuarios = new TypeToken<Vector<Incidencia>>(){}.getType();
+            listaSugerencias = gson.fromJson(reader, tipoListaUsuarios);
+            if (listaSugerencias == null) {
+                listaSugerencias = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return listaSugerencias;
+    }
+
 
 
     public void serializarArrayAJson(Vector<?> informacion, String fichero) {  // guardar de vector a fichero

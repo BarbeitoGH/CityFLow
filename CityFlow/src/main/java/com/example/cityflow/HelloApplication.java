@@ -23,6 +23,8 @@ public class HelloApplication extends Application {
 
    private static Vector<Peticion> listaPeticiones = new Vector<>();
 
+   private static Vector<Sugerencia> listaSugerencias = new Vector<>();
+
     public static Vector<UsuarioGlobal> getListaUsuariosGlobales() {
         return listaUsuariosGlobales;
     }
@@ -60,6 +62,10 @@ public class HelloApplication extends Application {
 
     public static Vector<Incidencia> getListaIncidencias() {
         return listaIncidencias;
+    }
+
+    public static Vector<Sugerencia> getListaSugerencias() {
+        return listaSugerencias;
     }
 
 
