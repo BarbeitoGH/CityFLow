@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="" />
+    <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -70,14 +73,15 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23339.11" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23339.11" />
       </set>
     </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8a1a9c54-041a-453f-9a5c-48e12d38c127" name="Changes" comment="" />
+      <changelist id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="" />
       <created>1732727340488</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
@@ -97,6 +101,7 @@
       <workItem from="1733329995181" duration="4792000" />
       <workItem from="1733330261473" duration="6930000" />
       <workItem from="1734021764040" duration="237000" />
+      <workItem from="1734022467775" duration="990000" />
     </task>
     <servers />
   </component>
