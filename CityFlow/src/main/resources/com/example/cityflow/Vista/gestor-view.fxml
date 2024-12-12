@@ -25,7 +25,7 @@
                   <Insets left="245.0" top="30.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="estadobutton" mnemonicParsing="false" styleClass="button-primary" text="Ver estado de línea">
+            <Button fx:id="estadobutton" mnemonicParsing="false" onAction="#verUbi" styleClass="button-primary" text="Ver estado de línea">
                <VBox.margin>
                   <Insets left="250.0" top="30.0" />
                </VBox.margin>

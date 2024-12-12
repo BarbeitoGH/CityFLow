@@ -6,24 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Conductores.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.11.37.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.12.05.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.12.50.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.13.38.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.16.02.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.17.13.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.18.26.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.18.56.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.19.43.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.20.11.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-ver-ruta-view.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +52,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/0din/Desktop/IntelIJ projects/pii24-cityflow/CityFlow/src/main/resources/com/example/cityflow/Vista",
+    "last_opened_file_path": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/com/example/cityflow/Vista",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -81,10 +66,13 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
       <recent name="C:\Users\0din\Desktop\IntelIJ projects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
-      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.example.cityflow.Control" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -116,6 +104,11 @@
       <workItem from="1733252281172" duration="2193000" />
       <workItem from="1733329995181" duration="4792000" />
       <workItem from="1733330261473" duration="6930000" />
+      <workItem from="1733675805749" duration="99000" />
+      <workItem from="1733754189399" duration="120000" />
+      <workItem from="1733856182089" duration="75000" />
+      <workItem from="1733937150280" duration="76000" />
+      <workItem from="1734021367254" duration="1341000" />
     </task>
     <servers />
   </component>
