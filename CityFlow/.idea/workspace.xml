@@ -5,9 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/FicherosDatos/Autobuses.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UsuarioVerRutaController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/Autobus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/LineaAutobus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM-L.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P-L.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE-L.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E-L.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A-L.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-verruta-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Conductores.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Gestores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Gestores.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/UsuarioGlobal.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/UsuarioGlobal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,9 +58,9 @@
     </option>
   </component>
   <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 3
-}</component>
+    &quot;customColor&quot;: &quot;&quot;,
+    &quot;associatedIndex&quot;: 3
+    }</component>
   <component name="ProjectId" id="2pRSLZoz1KHwTApvb9At9QGughp" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="1" id="Add" />
@@ -44,38 +69,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.HelloApplication.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/0din/Desktop/IntelIJ projects/pii24-cityflow/CityFlow/src/main/resources/com/example/cityflow/Vista",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.4586207",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/0din/Desktop/IntelIJ projects/pii24-cityflow/CityFlow/src/main/resources/com/example/cityflow/Vista&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.4586207&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\0din\Desktop\IntelIJ projects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
     </key>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -97,6 +116,12 @@
       <workItem from="1733236953939" duration="4292000" />
       <workItem from="1733244335961" duration="7000" />
       <workItem from="1733330261473" duration="9387000" />
+      <workItem from="1733252281172" duration="2193000" />
+      <workItem from="1733329995181" duration="4792000" />
+      <workItem from="1733330261473" duration="6930000" />
+      <workItem from="1734021764040" duration="237000" />
+      <workItem from="1734022467775" duration="990000" />
+      <workItem from="1734540156240" duration="885000" />
     </task>
     <servers />
   </component>

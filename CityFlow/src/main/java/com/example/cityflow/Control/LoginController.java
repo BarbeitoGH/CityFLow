@@ -79,11 +79,14 @@ public class LoginController {
                     if (username.equals(u.getUsuario()) && password.equals(u.getContraseña())){
                         String opcion = u.getRol();
 
+
                         switch (opcion) {
 
                             case "Pasajero":
                                 UserController usercontrolador = new UserController();
                                 usercontrolador.setUsuarioGlobal(u);
+                                System.out.println(u.getNombre());
+
                                 FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/usuario-view.fxml"));
 
                                 fxmlLoader.setController(usercontrolador);
@@ -106,6 +109,7 @@ public class LoginController {
                             case "Conductor":
                                 FXMLLoader fxmlLoader2 = new FXMLLoader(HelloApplication.class.getResource("Vista/conductor-view.fxml"));
                                 ConductorController ConductorControlador = new ConductorController();
+                                ConductorControlador.setUsuarioGlobal(u);
                                 fxmlLoader2.setController(ConductorControlador);
                                 Parent root2 = null;
                                 try {
@@ -126,6 +130,7 @@ public class LoginController {
                             case "Gestor":
                                 FXMLLoader fxmlLoader3 = new FXMLLoader(HelloApplication.class.getResource("Vista/gestor-view.fxml"));
                                 GestorController gestorcontrolador = new GestorController();
+                                gestorcontrolador.setUsuarioGlobal(u);
                                 fxmlLoader3.setController(gestorcontrolador);
                                 Parent root3 = null;
                                 try {

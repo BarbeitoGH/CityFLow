@@ -13,39 +13,36 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="250.0" layoutY="14.0" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="CENTER" layoutX="250.0" layoutY="14.0" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <Label fx:id="bienvenidolbl" alignment="CENTER" contentDisplay="CENTER" minWidth="-Infinity" text="Bienvenido, (nombre gestor)" textAlignment="JUSTIFY">
                <VBox.margin>
-                  <Insets left="220.0" top="30.0" />
+                  <Insets />
                </VBox.margin>
             </Label>
             <Button fx:id="ubibutton" mnemonicParsing="false" styleClass="button-primary" text="Ver Ubicación autoús">
                <VBox.margin>
-                  <Insets left="245.0" top="30.0" />
+                  <Insets top="30.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="estadobutton" mnemonicParsing="false" styleClass="button-primary" text="Ver estado de línea">
+            <Button fx:id="estadobutton" mnemonicParsing="false" onAction="#verUbi" styleClass="button-primary" text="Ver estado de línea">
                <VBox.margin>
-                  <Insets left="250.0" top="30.0" />
+                  <Insets top="30.0" />
                </VBox.margin>
             </Button>
             <Button fx:id="estadisticasbutton" mnemonicParsing="false" styleClass="button-primary" text="Ver estadísticas linea/abono">
                <VBox.margin>
-                  <Insets left="225.0" top="30.0" />
+                  <Insets top="30.0" />
                </VBox.margin>
             </Button>
          </children>
       </VBox>
-      <HBox prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <HBox alignment="TOP_RIGHT" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ImageView fitHeight="113.0" fitWidth="110.0">
+            <ImageView fitHeight="111.0" fitWidth="109.0" nodeOrientation="INHERIT" preserveRatio="true">
                <image>
                   <Image url="@../../../../Images/logo.png" />
                </image>
-               <HBox.margin>
-                  <Insets left="500.0" right="10.0" top="10.0" />
-               </HBox.margin>
             </ImageView>
          </children>
       </HBox>

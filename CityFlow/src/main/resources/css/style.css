@@ -59,4 +59,8 @@
     -fx-font-weight: bold;
     -fx-text-fill: red;
 }
+.image-view {
+    -fx-fit-height: 200px;
+    -fx-fit-width: 300px;
+}
 

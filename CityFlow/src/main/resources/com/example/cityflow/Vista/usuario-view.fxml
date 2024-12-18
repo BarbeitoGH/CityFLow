@@ -22,7 +22,7 @@
       </JFXHamburger>
       <HBox layoutX="554.0" prefHeight="103.0" prefWidth="99.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ImageView fitHeight="110.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="126.0" fitWidth="124.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../../Images/logo.png" />
                </image>
@@ -48,14 +48,14 @@
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="verrutabtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" text="Ver ruta" textFill="#080800">
+            <Button fx:id="verrutabtn" mnemonicParsing="false" onAction="#verRuta" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" text="Ver ruta" textFill="#080800">
                <stylesheets>
                   <URL value="@../../../../css/style-registro.css" />
                   <URL value="@../../../../css/style.css" />
                </stylesheets>
             </Button>
             <Button fx:id="verubibtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
-            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver estado de línea" textFill="#080800" />
+            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
          </children>
          <padding>
             <Insets left="50.0" right="50.0" />
