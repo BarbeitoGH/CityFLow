@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="" />
+    <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -41,7 +47,7 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
-    &quot;keyToString&quot;: {
+  &quot;keyToString&quot;: {
     &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -57,8 +63,8 @@
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.4586207&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
-    }
-    }</component>
+  }
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\0din\Desktop\IntelIJ projects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
@@ -77,7 +83,7 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8a1a9c54-041a-453f-9a5c-48e12d38c127" name="Changes" comment="" />
+      <changelist id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="" />
       <created>1732727340488</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
@@ -97,6 +103,14 @@
       <workItem from="1733329995181" duration="4792000" />
       <workItem from="1733330261473" duration="6930000" />
       <workItem from="1734021764040" duration="237000" />
+      <workItem from="1734118526075" duration="91000" />
+      <workItem from="1734357510034" duration="315000" />
+      <workItem from="1734357836651" duration="33000" />
+      <workItem from="1734438137090" duration="370000" />
+      <workItem from="1734438519240" duration="17000" />
+      <workItem from="1734517151400" duration="17000" />
+      <workItem from="1734517520104" duration="2394000" />
+      <workItem from="1734540296985" duration="841000" />
     </task>
     <servers />
   </component>
@@ -108,7 +122,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java</url>
-          <line>70</line>
+          <line>71</line>
           <properties class="com.example.cityflow.Control.LoginController" method="login">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
