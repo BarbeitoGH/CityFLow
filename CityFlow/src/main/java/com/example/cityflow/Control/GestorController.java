@@ -61,5 +61,8 @@ public class GestorController {
             System.out.print(var6);
         }
     }
+
+
+
     
 }

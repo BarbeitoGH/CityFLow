@@ -36,7 +36,16 @@
       <artifactId>junit-jupiter-engine</artifactId>
       <version>${junit.version}</version>
       <scope>test</scope>
-    </dependency>  </dependencies>
+    </dependency>
+    <dependency>
+      <groupId>org.lodgon.openmapfx</groupId>
+      <artifactId>OpenMapFX</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+
+
+
+  </dependencies>
 
   <build>
     <plugins>
