@@ -5,15 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/GMapsFX-2.12.0.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/javafx.web.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/slf4j-api-2.0.16.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/slf4j-simple-2.0.16.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/lib/GMapsFX-2.12.0.jar" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,9 +62,9 @@
     "Repository.Attach.Sources": "false",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Merging main",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/lib/GMapsFX-2.12.0.jar",
+    "last_opened_file_path": "C:/Users/JorgePJ/Downloads/mapjfx-2.8.0-12.jar",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -105,6 +105,13 @@
       <workItem from="1734628643894" duration="3409000" />
       <workItem from="1734809779016" duration="20000" />
       <workItem from="1734950444968" duration="2559000" />
+      <workItem from="1734953105597" duration="3569000" />
+      <workItem from="1734984848265" duration="402000" />
+      <workItem from="1734985262448" duration="611000" />
+      <workItem from="1735161826257" duration="529000" />
+      <workItem from="1735162382922" duration="512000" />
+      <workItem from="1735163028008" duration="2223000" />
+      <workItem from="1735165267953" duration="1687000" />
     </task>
     <servers />
   </component>
