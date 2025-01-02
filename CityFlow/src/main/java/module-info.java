@@ -7,7 +7,7 @@ module com.example.cityflow {
     requires java.desktop;
     requires jdk.nio.mapmode;
     requires org.slf4j;
-    requires javafx.web;
+    requires com.sothawo.mapjfx;
 
     opens com.example.cityflow to javafx.fxml, com.google.gson;
     exports com.example.cityflow;
