@@ -2,7 +2,10 @@ package com.example.cityflow.Control;
 import com.example.cityflow.Control.UsuarioVerRutaController;
 import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.UsuarioGlobal;
+import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
+import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,8 +23,8 @@ import java.io.IOException;
 
 public class UserController {
 
-    @FXML
-    private JFXHamburger hamburger;
+
+
     @FXML
     private Button cerrarSesionBtn;
 
@@ -51,6 +54,7 @@ public class UserController {
 
     private UsuarioGlobal a;
 
+
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
@@ -61,9 +65,10 @@ public class UserController {
             lbl1.setText("Bienvenido " + a.getUsuario());
         }
 
-        vbox.setVisible(false);
 
     }
+
+
     @FXML
     void verRuta(ActionEvent event) {
         try {
@@ -108,6 +113,27 @@ public class UserController {
         Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
         ventanaActual.close();
     }
+
+    @FXML
+    void aforoUbi(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/usuario-verUbi.fxml"));
+            UserAforoUbi usuarioVerUbi = new UserAforoUbi();
+            fxmlLoader.setController(usuarioVerUbi);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            stage.show();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
+    }
+
 
 
 
