@@ -5,35 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/FicherosDatos/Autobuses.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UsuarioVerRutaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/Autobus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/LineaAutobus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-verruta-view.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/Bus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/Coordenadas.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserAforoUbi.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/1-d69c7ed5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/marker.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-verUbi.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/javafx.web.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/slf4j-api-2.0.16.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/slf4j-simple-2.0.16.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Conductores.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Sugerencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Sugerencias.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/SugerenciaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/SugerenciaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.11.37.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.12.05.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/CC-PE-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.12.50.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.13.38.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/AM-PM-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.16.02.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.17.13.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/SF-E-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.18.26.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.18.56.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/T-A-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.19.43.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Images/WhatsApp Image 2024-12-04 at 18.20.11.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Images/B-P-L.jpeg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/pantallaSugerencia-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/pantallaSugerencia-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-ver-ruta-view.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style-registro.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,7 +35,6 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
@@ -58,53 +49,68 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
     &quot;customColor&quot;: &quot;&quot;,
-    &quot;associatedIndex&quot;: 3
+    &quot;associatedIndex&quot;: 7
     }</component>
-  <component name="ProjectId" id="2pRSLZoz1KHwTApvb9At9QGughp" />
+  <component name="ProjectId" id="2qOlkO0dbIyGDmccOSfYDRPmgEP" />
   <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
+    <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Merging main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/34646/Desktop/login&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.4586207&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Application.HelloApplication.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "Merging main",
+    "kotlin-language-version-configured": "true",
+    "last_directory_selection": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com",
+    "last_opened_file_path": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/lib/jfoenix-9.0.10.jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settings.project.maven.repository.indices",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\0din\Desktop\IntelIJ projects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
-      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
+      <recent name="C:\Users\pegid\Documents\GitHub\pii24-cityflow\CityFlow\img" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
-      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\FicherosDatos" />
     </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="1980dc4a-5548-4bb1-8e7f-6ea86995b25b" name="Changes" comment="" />
-      <created>1732727340488</created>
+      <changelist id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="" />
+      <created>1734541645730</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1732727340488</updated>
+      <updated>1734541645730</updated>
       <workItem from="1732727342759" duration="154000" />
       <workItem from="1732727507220" duration="2497000" />
       <workItem from="1732811673951" duration="5054000" />
@@ -124,32 +130,53 @@
       <workItem from="1734022467775" duration="990000" />
       <workItem from="1734539762419" duration="14796000" />
       <workItem from="1736585088685" duration="3288000" />
+      <workItem from="1734541647539" duration="2465000" />
+      <workItem from="1734544751194" duration="251000" />
+      <workItem from="1734545091294" duration="856000" />
+      <workItem from="1734625957983" duration="294000" />
+      <workItem from="1734626623650" duration="1875000" />
+      <workItem from="1734628643894" duration="3409000" />
+      <workItem from="1734809779016" duration="20000" />
+      <workItem from="1734950444968" duration="2559000" />
+      <workItem from="1734953105597" duration="3569000" />
+      <workItem from="1734984848265" duration="402000" />
+      <workItem from="1734985262448" duration="611000" />
+      <workItem from="1735161826257" duration="529000" />
+      <workItem from="1735162382922" duration="512000" />
+      <workItem from="1735163028008" duration="2223000" />
+      <workItem from="1735165267953" duration="1687000" />
+      <workItem from="1735830548926" duration="4321000" />
+      <workItem from="1735925125607" duration="1181000" />
+      <workItem from="1736005853650" duration="622000" />
+      <workItem from="1736101473352" duration="20000" />
+      <workItem from="1736101543237" duration="4457000" />
+      <workItem from="1736350858745" duration="1463000" />
+      <workItem from="1736352435171" duration="3705000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-method">
+        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java</url>
-          <line>74</line>
-          <properties class="com.example.cityflow.Control.LoginController">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
+          <line>109</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
-          <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java</url>
-          <line>70</line>
-          <properties class="com.example.cityflow.Control.RegistroController" method="registrarse">
+          <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java</url>
+          <line>67</line>
+          <properties class="com.example.cityflow.HelloApplication">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
-          <option name="timeStamp" value="6" />
+          <option name="timeStamp" value="4" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

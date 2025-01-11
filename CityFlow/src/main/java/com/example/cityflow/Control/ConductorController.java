@@ -1,10 +1,13 @@
 package com.example.cityflow.Control;
 
-
 import com.example.cityflow.Modelo.UsuarioGlobal;
 
-import javafx.event.ActionEvent;
+import com.sothawo.mapjfx.*;
 
+import java.net.URL;
+
+import javafx.event.ActionEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -12,6 +15,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -20,7 +24,8 @@ public class ConductorController {
     @FXML
     private Button incidenciaBtn;
 
-
+    @FXML
+    private MapView mapa;
 
     @FXML
     private Label lbl1;
@@ -34,6 +39,70 @@ public class ConductorController {
     @FXML
     private Button verLineaBtn;
 
+    @FXML
+    private Button verubibtn;
+    private UsuarioGlobal a;
+
+    public void setUsuarioGlobal(UsuarioGlobal b) {
+        a = b;
+    }
+
+    @FXML
+    void initialize() {
+
+        if (a != null) {
+            lbl1.setText("Bienvenido " + a.getUsuario());
+        }
+
+        // Inicializar MapView
+        mapa.initialize(Configuration.builder().showZoomControls(true).build());
+
+        // Establecer el tipo de mapa
+        mapa.setMapType(MapType.OSM);
+
+        // Coordenada de Madrid
+        Coordinate madrid = new Coordinate(40.4168, -3.7038);
+
+        // Centrar el mapa en Madrid
+        mapa.setCenter(madrid);
+        mapa.setZoom(12);
+
+        // Configurar marcadores y etiquetas después de que el mapa esté listo
+        // TODO - hay veces que se refresca solo el mapa y se pierden los marcadores... es cosa de la libreria, pero se podria forzar el repintarlos en alguna otra funcion
+        mapa.initializedProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue && !marcadoresAgregados) {
+                // Aqui pondreis los marcadores que querais representar
+                agregarMarcadores(40.4154, -3.7074, "Plaza Mayor");
+                agregarMarcadores(40.4138, -3.6833, "Parque Retiro");
+                marcadoresAgregados = true;  // Evita re-agregar marcadores
+            }
+        });
+    }
+
+    private boolean marcadoresAgregados = false;
+    private void agregarMarcadores(double latitude, double longitud, String nombre) {
+        // Ruta del ícono personalizado
+        URL iconUrl = getClass().getResource("/Images/marker.png");
+        if (iconUrl == null) {
+            System.err.println("Icono no encontrado Images/marker.png");
+            return;
+        }
+
+        // Crear marcador personalizado
+        Marker customMarker = new Marker(iconUrl);
+        customMarker.setPosition(new Coordinate(latitude, longitud));
+        customMarker.setVisible(true);
+
+        // Esto es para poner etiqueta al marcador, pero es un poco feo... lo dejo comentado y veis si os es útil y podéis personalizarlo con css
+        // Agregar etiqueta al marcador
+        /*MapLabel labelPlazaMayor = new MapLabel(nombre)
+                .setPosition(new Coordinate(latitude, longitud))
+                .setVisible(true);
+        customMarker.attachLabel(labelPlazaMayor);*/
+
+        // Agregar el marcador al mapa
+        mapa.addMarker(customMarker);
+    }
 
     @FXML
     void generarIncidencia(ActionEvent event) {
@@ -57,28 +126,18 @@ public class ConductorController {
 
 
 
-    @FXML
 
-    private Button verubibtn;
-    private UsuarioGlobal a;
 
-    public void setUsuarioGlobal(UsuarioGlobal b) {
-        a = b;
-    }
-    @FXML
-    void initialize(){
 
-        if (a != null) {
-            lbl1.setText("Bienvenido " + a.getUsuario());
-        }
-    }
+
+
+
+
 
 
 
     @FXML
     void pedirBus(ActionEvent event) {
-
-
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaPedirBus-view.fxml"));
             PedirBusController controladorPedirBus = new PedirBusController();
@@ -89,13 +148,10 @@ public class ConductorController {
             // opcion 1: abro nueva ventana sin cerrar la actual
             stage.initModality(Modality.WINDOW_MODAL);
             stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
             stage.show();
-
         } catch (Exception var6) {
             System.out.print(var6);
         }
-
     }
 
     @FXML
@@ -110,13 +166,9 @@ public class ConductorController {
             // opcion 1: abro nueva ventana sin cerrar la actual
             stage.initModality(Modality.WINDOW_MODAL);
             stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
             stage.show();
-
         } catch (Exception var6) {
             System.out.print(var6);
         }
     }
-
-
 }

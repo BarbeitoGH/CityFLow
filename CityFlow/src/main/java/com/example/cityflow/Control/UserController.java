@@ -1,8 +1,11 @@
 package com.example.cityflow.Control;
-
-import com.example.cityflow.Modelo.Usuario;
+import com.example.cityflow.Control.UsuarioVerRutaController;
+import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.UsuarioGlobal;
+import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
+import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +14,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -18,13 +23,22 @@ import java.io.IOException;
 
 public class UserController {
 
+
+
+    @FXML
+    private Button cerrarSesionBtn;
+
     @FXML
     private Label lbl1;
 
     @FXML
-    private JFXHamburger hamburger;
-    @FXML
     private Label lbl2;
+
+    @FXML
+    private VBox vbox;
+
+    @FXML
+    private Button verPerfilBtn;
 
     @FXML
     private Button verestadobutt;
@@ -40,6 +54,7 @@ public class UserController {
 
     private UsuarioGlobal a;
 
+
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
@@ -49,7 +64,11 @@ public class UserController {
         if (a != null) {
             lbl1.setText("Bienvenido " + a.getUsuario());
         }
+
+
     }
+
+
     @FXML
     void verRuta(ActionEvent event) {
         try {
@@ -71,6 +90,7 @@ public class UserController {
     }
 
     @FXML
+
     void sugerir(ActionEvent event) {
         try{
 
@@ -90,6 +110,52 @@ public class UserController {
         System.out.print(var6);
     }
 }
+
+    void mostrarBarra(MouseEvent event) {
+        vbox.setVisible(true);
+        System.out.println("hola");
+    }
+    @FXML
+    void regresar(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+        LoginController controladorLogin = new LoginController();
+        fxmlLoader.setController(controladorLogin);
+        Parent root = null;
+        try {
+            root = fxmlLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Cierra la ventana actual
+        Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        ventanaActual.close();
+    }
+
+    @FXML
+    void aforoUbi(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/usuario-verUbi.fxml"));
+            UserAforoUbi usuarioVerUbi = new UserAforoUbi();
+            fxmlLoader.setController(usuarioVerUbi);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            stage.show();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
+    }
+
+
 
 
 

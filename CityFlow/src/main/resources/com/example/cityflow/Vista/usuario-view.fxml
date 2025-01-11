@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
@@ -15,12 +14,15 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <JFXHamburger fx:id="hamburger">
+      <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" onMouseClicked="#regresar" />
+         </children>
          <padding>
-            <Insets left="30.0" top="30.0" />
+            <Insets left="20.0" top="20.0" />
          </padding>
-      </JFXHamburger>
-      <HBox layoutX="554.0" prefHeight="103.0" prefWidth="99.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      </VBox>
+      <HBox alignment="TOP_RIGHT" layoutX="554.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <ImageView fitHeight="126.0" fitWidth="124.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -37,38 +39,29 @@
       </HBox>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="660.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" onTouchMoved="#initialize" prefHeight="30.0" prefWidth="391.0" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
+            <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Label>
             <Label fx:id="lbl2" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Pulse el botón que desee." textAlignment="JUSTIFY" />
-            <Button fx:id="verestadobutt" mnemonicParsing="false" prefHeight="42.0" prefWidth="346.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver estado de línea" textFill="#080800">
-               <VBox.margin>
-                  <Insets bottom="10.0" />
-               </VBox.margin>
-            </Button>
             <Button fx:id="verrutabtn" mnemonicParsing="false" onAction="#verRuta" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" text="Ver ruta" textFill="#080800">
                <stylesheets>
                   <URL value="@../../../../css/style-registro.css" />
                   <URL value="@../../../../css/style.css" />
                </stylesheets>
             </Button>
+
             <Button fx:id="verubibtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
             <Button fx:id="verlinbtn" mnemonicParsing="false" onAction="#sugerir" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+
+            <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
+            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+
          </children>
          <padding>
             <Insets left="50.0" right="50.0" />
          </padding>
       </VBox>
-      <JFXDrawer prefHeight="400.0" prefWidth="183.0">
-         <children>
-            <VBox alignment="CENTER" prefHeight="400.0" prefWidth="660.0" spacing="20.0">
-               <padding>
-                  <Insets left="50.0" right="50.0" />
-               </padding>
-            </VBox>
-         </children>
-      </JFXDrawer>
    </children>
 </AnchorPane>
