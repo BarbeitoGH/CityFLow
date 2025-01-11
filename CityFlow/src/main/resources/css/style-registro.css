@@ -18,3 +18,7 @@
     -fx-underline: true;
     -fx-font-size: 12px;
 }
+.image-view {
+    -fx-fit-height: 200px;
+    -fx-fit-width: 300px;
+}

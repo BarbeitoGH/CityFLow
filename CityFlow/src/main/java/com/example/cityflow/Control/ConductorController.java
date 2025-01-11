@@ -20,6 +20,8 @@ public class ConductorController {
     @FXML
     private Button incidenciaBtn;
 
+
+
     @FXML
     private Label lbl1;
 
@@ -71,6 +73,8 @@ public class ConductorController {
         }
     }
 
+
+
     @FXML
     void pedirBus(ActionEvent event) {
 
@@ -96,7 +100,23 @@ public class ConductorController {
 
     @FXML
     void verUbi(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/usuario-verruta-view.fxml"));
+            UsuarioVerRutaController usuarioVerRutaControlador = new UsuarioVerRutaController();
+            fxmlLoader.setController(usuarioVerRutaControlador);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
 
+            stage.show();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
     }
+
 
 }

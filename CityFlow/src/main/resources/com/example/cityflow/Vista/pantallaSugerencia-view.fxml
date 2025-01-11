@@ -37,7 +37,7 @@
                   <TextField fx:id="descripciónTxt" alignment="CENTER" />
                </children>
             </HBox>
-            <Button fx:id="enviarBtn" mnemonicParsing="false" onAction="#enviar" text="Enviar">
+            <Button fx:id="enviarBtn" mnemonicParsing="false" onAction="#enviarSugerencia" text="Enviar">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>

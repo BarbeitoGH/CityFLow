@@ -15,8 +15,6 @@ import java.util.Vector;
 public class SugerenciaController {
 
 
-    public class PleaseProvideControllerClassName {
-
         @FXML
         private Label asuntoLbl;
 
@@ -39,7 +37,7 @@ public class SugerenciaController {
         private Label warningLbl;
         GsonController g = new GsonController();
         @FXML
-        void enviar(ActionEvent event) {
+        void enviarSugerencia(ActionEvent event) {
 
             String asunto = asuntoTxt.getText();
             String descripcion = descripciónTxt.getText();
@@ -64,5 +62,4 @@ public class SugerenciaController {
 
     }
 
-        }
 
