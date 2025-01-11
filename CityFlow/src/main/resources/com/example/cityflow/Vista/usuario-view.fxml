@@ -52,8 +52,11 @@
                   <URL value="@../../../../css/prueba.css" />
                </stylesheets>
             </Button>
+
             <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
-            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+            <Button fx:id="verlinbtn" mnemonicParsing="false" onAction="#sugerir" prefHeight="42.0" prefWidth="347.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+
+
          </children>
          <padding>
             <Insets left="50.0" right="50.0" />

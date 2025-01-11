@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.Estructuras.ListaEnlazada;
 import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import com.jfoenix.controls.JFXHamburger;
@@ -15,6 +16,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class GestorController {
@@ -84,6 +86,7 @@ public class GestorController {
         Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
         ventanaActual.close();
     }
+
 
 
 

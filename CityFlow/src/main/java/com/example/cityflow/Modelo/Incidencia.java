@@ -5,10 +5,12 @@ import com.example.cityflow.HelloApplication;
 public class Incidencia {
     private String asunto;
     private String descripcion;
+    private String linea;
 
-    public Incidencia (String asunto, String descripcion){
+    public Incidencia (String asunto, String descripcion,String linea){
         this.asunto=asunto;
         this.descripcion=descripcion;
+        this.linea=linea;
     }
 
 

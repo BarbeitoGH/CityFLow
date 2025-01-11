@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.Estructuras.ListaEnlazada;
 import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.*;
 
@@ -8,6 +9,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import com.google.gson.Gson;
@@ -105,6 +107,37 @@ public class GsonController {
         return listaIncidencias;
     }
 
+    public ListaEnlazada<Incidencia> desserializarJsonAListaIncidencia() {
+        // Crear la lista enlazada vacía
+        ListaEnlazada<Incidencia> listaIncidencias = new ListaEnlazada<>();
+
+        try (Reader reader = new FileReader("FicherosDatos/Incidencias.json")) {
+            Gson gson = new Gson();
+            // Indicamos que vamos a convertir a un ArrayList de Incidencia
+            Type tipoListaIncidencias = new TypeToken<ArrayList<Incidencia>>(){}.getType();
+
+            // Deserializamos el archivo JSON
+            ArrayList<Incidencia> listaDesdeJson = gson.fromJson(reader, tipoListaIncidencias);
+
+            // Si el JSON está vacío, gson.fromJson retornará null;
+            // Evita NullPointerException inicializando el ArrayList si es necesario
+            if (listaDesdeJson == null) {
+                listaDesdeJson = new ArrayList<>();
+            }
+
+            // Pasamos todos los elementos del ArrayList a la ListaEnlazada
+            for (Incidencia incidencia : listaDesdeJson) {
+                listaIncidencias.insert(incidencia);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Retornamos nuestra lista enlazada con las incidencias
+        return listaIncidencias;
+    }
+
     public Vector<Peticion> desserializarJsonAArrayPeticiones() {  // leer info de fichero y lo convierte en vector
         Vector<Peticion> listaPeticiones = h.getListaPeticiones();
 
@@ -122,6 +155,23 @@ public class GsonController {
         return listaPeticiones;
     }
 
+    public Vector<Sugerencia> desserializarJsonAArraySugerencia() {  // leer info de fichero y lo convierte en vector
+        Vector<Sugerencia> listaSugerencias = h.getListaSugerencias();
+
+        try (Reader reader = new FileReader("FicherosDatos/Sugerencias.json")) {
+            Gson gson = new Gson();
+            Type tipoListaUsuarios = new TypeToken<Vector<Incidencia>>(){}.getType();
+            listaSugerencias = gson.fromJson(reader, tipoListaUsuarios);
+            if (listaSugerencias == null) {
+                listaSugerencias = new Vector<>(); // Inicializa una lista vacía si el archivo está vacío
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return listaSugerencias;
+    }
+
 
 
     public void serializarArrayAJson(Vector<?> informacion, String fichero) {  // guardar de vector a fichero
@@ -133,6 +183,30 @@ public class GsonController {
         }
 
     }
+    public <T> void serializarListaAJson(ListaEnlazada<T> informacion, String fichero) {
+        Gson prettyGson = new GsonBuilder().setPrettyPrinting().create();
+
+        // Convertir la ListaEnlazada a ArrayList
+        ArrayList<T> arrayParaSerializar = new ArrayList<>();
+        for (T elemento : informacion) {
+            arrayParaSerializar.add(elemento);
+        }
+
+        try (FileWriter writer = new FileWriter(fichero)) {
+            // Serializar a JSON usando Gson
+            prettyGson.toJson(arrayParaSerializar, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    //listas enlazadas
+
+
+
+
+
+
 
 
 }

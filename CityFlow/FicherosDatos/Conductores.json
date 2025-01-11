@@ -18,6 +18,15 @@
     "nombre": "Mario",
     "contraseña": "123",
     "correo": "papa",
+    "usuario": "mariete",
+    "ruta": 0
+  },
+  {
+
+    "nombre": "Mario",
+    "contraseña": "123",
+    "correo": "papa",
     "usuario": "mariete"
+
   }
 ]

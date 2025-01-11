@@ -90,6 +90,27 @@ public class UserController {
     }
 
     @FXML
+
+    void sugerir(ActionEvent event) {
+        try{
+
+        FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaSugerencia-view.fxml"));
+        SugerenciaController controlador = new SugerenciaController();
+        fxmlLoader.setController(controlador);
+        Parent root = (Parent)fxmlLoader.load();
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        // opcion 1: abro nueva ventana sin cerrar la actual
+        stage.initModality(Modality.WINDOW_MODAL);
+        stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+        stage.show();
+
+    }catch (Exception var6) {
+        System.out.print(var6);
+    }
+}
+
     void mostrarBarra(MouseEvent event) {
         vbox.setVisible(true);
         System.out.println("hola");
@@ -133,6 +154,7 @@ public class UserController {
             System.out.print(var6);
         }
     }
+
 
 
 
