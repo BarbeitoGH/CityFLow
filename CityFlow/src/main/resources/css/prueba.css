@@ -1,0 +1,38 @@
+/* Estilo del mensaje de bienvenida */
+.welcome-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50; /* Azul oscuro */
+    -fx-padding: 20px;
+    -fx-alignment: center;
+}
+
+/* Botones generales */
+.primary-button {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: linear-gradient(to right, #3498db, #2ecc71); /* Degradado */
+    -fx-border-radius: 25px;
+    -fx-background-radius: 25px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 5);
+}
+
+/* Hover sobre los botones */
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #2ecc71, #3498db); /* Cambia el degradado */
+    -fx-scale-x: 1.05; /* Animación de agrandamiento */
+    -fx-scale-y: 1.05;
+}
+
+/* Fondo oscuro para modo oscuro */
+.root.dark-mode {
+    -fx-background-color: #2c3e50; /* Fondo oscuro */
+}
+
+/* Botones en modo oscuro */
+.root.dark-mode .primary-button {
+    -fx-background-color: linear-gradient(to right, #34495e, #16a085); /* Degradado en modo oscuro */
+}

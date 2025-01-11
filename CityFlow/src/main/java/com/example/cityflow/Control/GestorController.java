@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import com.jfoenix.controls.JFXHamburger;
 import javafx.event.ActionEvent;
@@ -10,8 +11,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class GestorController {
 
@@ -25,7 +29,7 @@ public class GestorController {
     private Button estadobutton;
 
     @FXML
-    private JFXHamburger hamburguerbutton;
+    private JFXHamburger hamburguer;
 
     @FXML
     private Button ubibutton;
@@ -61,8 +65,28 @@ public class GestorController {
             System.out.print(var6);
         }
     }
+    @FXML
+    void regresar(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+        LoginController controladorLogin = new LoginController();
+        fxmlLoader.setController(controladorLogin);
+        Parent root = null;
+        try {
+            root = fxmlLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Cierra la ventana actual
+        Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        ventanaActual.close();
+    }
 
 
 
-    
+
+
 }

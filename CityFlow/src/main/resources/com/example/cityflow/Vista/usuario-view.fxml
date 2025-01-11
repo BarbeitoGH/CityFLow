@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -39,24 +39,29 @@
       </HBox>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="660.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
+            <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" styleClass="welcome-label" stylesheets="@../../../../css/prueba.css" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Label>
-            <Label fx:id="lbl2" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" text="Pulse el botón que desee." textAlignment="JUSTIFY" />
-            <Button fx:id="verrutabtn" mnemonicParsing="false" onAction="#verRuta" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" text="Ver ruta" textFill="#080800">
+            <Label fx:id="lbl2" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" stylesheets="@../../../../css/prueba.css" text="Pulse el botón que desee." textAlignment="JUSTIFY" />
+            <Button fx:id="verrutabtn" mnemonicParsing="false" onAction="#verRuta" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" text="Ver ruta" textFill="#080800">
                <stylesheets>
                   <URL value="@../../../../css/style-registro.css" />
                   <URL value="@../../../../css/style.css" />
+                  <URL value="@../../../../css/prueba.css" />
                </stylesheets>
             </Button>
-            <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
-            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+            <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
+            <Button fx:id="verlinbtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="347.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
          </children>
          <padding>
             <Insets left="50.0" right="50.0" />
          </padding>
       </VBox>
    </children>
+   <stylesheets>
+      <URL value="@../../../../css/style.css" />
+      <URL value="@../../../../css/prueba.css" />
+   </stylesheets>
 </AnchorPane>
