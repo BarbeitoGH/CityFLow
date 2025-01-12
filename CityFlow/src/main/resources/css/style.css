@@ -54,7 +54,7 @@
 }
 
 /* Style for Label with error */
-#lbl_validation {
+.lbl_validation {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
     -fx-text-fill: red;
@@ -64,3 +64,6 @@
     -fx-fit-width: 300px;
 }
 
+.slideMenu {
+    -fx-translate-x: -200; /* Mueve el VBox fuera de la pantalla */
+}

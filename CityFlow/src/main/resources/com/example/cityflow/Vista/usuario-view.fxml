@@ -14,9 +14,10 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
+      <VBox layoutX="-200.0" prefHeight="400.0" prefWidth="199.0" />
       <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" onMouseClicked="#regresar" />
+            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" />
          </children>
          <padding>
             <Insets left="20.0" top="20.0" />

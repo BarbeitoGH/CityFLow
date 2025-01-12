@@ -2,10 +2,12 @@ package com.example.cityflow.Control;
 
 import com.example.cityflow.Modelo.UsuarioGlobal;
 
+import com.jfoenix.controls.JFXHamburger;
 import com.sothawo.mapjfx.*;
 
 import java.net.URL;
 
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
@@ -19,10 +21,24 @@ import javafx.scene.control.Tooltip;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-public class ConductorController {
+import com.jfoenix.controls.JFXHamburger;
+import com.sothawo.mapjfx.MapView;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
+
+public class ConductorController {
+    @FXML
+    private JFXHamburger hamburguesa;
     @FXML
     private Button incidenciaBtn;
+    @FXML
+    private VBox slideMenu;
 
     @FXML
     private MapView mapa;
@@ -42,13 +58,28 @@ public class ConductorController {
     @FXML
     private Button verubibtn;
     private UsuarioGlobal a;
+    private boolean isMenuOpen = false;
 
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
 
+
+    @FXML
+    private void toggleMenu() {
+        TranslateTransition transition = new TranslateTransition(Duration.millis(300), slideMenu);
+        if (isMenuOpen) {
+            transition.setToX(-slideMenu.getPrefWidth()); // Oculta el menú (fuera de la vista)
+        } else {
+            transition.setToX(0); // Muestra el menú (dentro de la vista)
+        }
+        transition.play();
+        isMenuOpen = !isMenuOpen; // Cambia el estado del menú
+    }
     @FXML
     void initialize() {
+        slideMenu.setTranslateX(-200);
+        hamburguesa.setOnMouseClicked(event -> toggleMenu());
 
         if (a != null) {
             lbl1.setText("Bienvenido " + a.getUsuario());

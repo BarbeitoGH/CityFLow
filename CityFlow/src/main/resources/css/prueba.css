@@ -36,3 +36,6 @@
 .root.dark-mode .primary-button {
     -fx-background-color: linear-gradient(to right, #34495e, #16a085); /* Degradado en modo oscuro */
 }
+#slideMenu {
+    -fx-translate-x: -200; /* Mueve el VBox fuera de la pantalla */
+}

@@ -6,6 +6,7 @@ import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,13 +19,15 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 
 public class UserController {
 
 
-
+    @FXML
+    private JFXHamburger hamburguesa;
     @FXML
     private Button cerrarSesionBtn;
 
@@ -51,15 +54,29 @@ public class UserController {
 
     @FXML
     private Button verubibtn;
-
+    @FXML
+    private VBox slideMenu;
     private UsuarioGlobal a;
-
+    private boolean isMenuOpen = false;
+    @FXML
+    private void toggleMenu() {
+        TranslateTransition transition = new TranslateTransition(Duration.millis(300), slideMenu);
+        if (isMenuOpen) {
+            transition.setToX(-slideMenu.getPrefWidth()); // Oculta el menú (fuera de la vista)
+        } else {
+            transition.setToX(0); // Muestra el menú (dentro de la vista)
+        }
+        transition.play();
+        isMenuOpen = !isMenuOpen; // Cambia el estado del menú
+    }
 
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
     @FXML
     void initialize(){
+        slideMenu.setTranslateX(-200);
+        hamburguesa.setOnMouseClicked(event -> toggleMenu());
         System.out.println(a.getNombre());
         if (a != null) {
             lbl1.setText("Bienvenido " + a.getUsuario());
