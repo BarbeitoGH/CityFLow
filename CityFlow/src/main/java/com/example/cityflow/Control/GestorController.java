@@ -69,8 +69,9 @@ public class GestorController {
     }
     @FXML
     void regresar(MouseEvent event) {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-        LoginController controladorLogin = new LoginController();
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
+        VerPerfilController controladorLogin = new VerPerfilController();
+        controladorLogin.setUsuarioGlobal(this.a);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {
@@ -86,6 +87,26 @@ public class GestorController {
         Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
         ventanaActual.close();
     }
+    @FXML
+    void aforoUbi(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/usuario-verUbi.fxml"));
+            UserAforoUbi usuarioVerUbi = new UserAforoUbi();
+            fxmlLoader.setController(usuarioVerUbi);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            stage.show();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
+    }
+
 
 
 

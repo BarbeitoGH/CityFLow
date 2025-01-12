@@ -3,43 +3,20 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="-200.0" prefHeight="400.0" prefWidth="199.0" />
-      <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <children>
-            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" />
-         </children>
-         <padding>
-            <Insets left="20.0" top="20.0" />
-         </padding>
-      </VBox>
-      <HBox alignment="TOP_RIGHT" layoutX="554.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <children>
-            <ImageView fitHeight="126.0" fitWidth="124.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../Images/logo.png" />
-               </image>
-               <HBox.margin>
-                  <Insets bottom="10.0" left="500.0" right="10.0" />
-               </HBox.margin>
-               <viewport>
-                  <Rectangle2D />
-               </viewport>
-            </ImageView>
-         </children>
-      </HBox>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="660.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
+            <JFXHamburger fx:id="hamburguesa" alignment="BOTTOM_LEFT" onMouseClicked="#verPerfil" prefHeight="20.0" prefWidth="526.0">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </JFXHamburger>
             <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" styleClass="welcome-label" stylesheets="@../../../../css/prueba.css" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
                <VBox.margin>
                   <Insets top="10.0" />
@@ -54,11 +31,11 @@
                </stylesheets>
             </Button>
 
-            <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
+                  <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
             <Button fx:id="verlinbtn" mnemonicParsing="false" onAction="#sugerir" prefHeight="42.0" prefWidth="347.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
 
-
-         </children>
+      
+               </children>
          <padding>
             <Insets left="50.0" right="50.0" />
          </padding>

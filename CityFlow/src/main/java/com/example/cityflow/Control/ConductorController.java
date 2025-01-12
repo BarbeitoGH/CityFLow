@@ -1,10 +1,12 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 
 import com.jfoenix.controls.JFXHamburger;
 import com.sothawo.mapjfx.*;
 
+import java.io.IOException;
 import java.net.URL;
 
 import javafx.animation.TranslateTransition;
@@ -65,21 +67,10 @@ public class ConductorController {
     }
 
 
-    @FXML
-    private void toggleMenu() {
-        TranslateTransition transition = new TranslateTransition(Duration.millis(300), slideMenu);
-        if (isMenuOpen) {
-            transition.setToX(-slideMenu.getPrefWidth()); // Oculta el menú (fuera de la vista)
-        } else {
-            transition.setToX(0); // Muestra el menú (dentro de la vista)
-        }
-        transition.play();
-        isMenuOpen = !isMenuOpen; // Cambia el estado del menú
-    }
+
     @FXML
     void initialize() {
-        slideMenu.setTranslateX(-200);
-        hamburguesa.setOnMouseClicked(event -> toggleMenu());
+
 
         if (a != null) {
             lbl1.setText("Bienvenido " + a.getUsuario());
@@ -201,5 +192,26 @@ public class ConductorController {
         } catch (Exception var6) {
             System.out.print(var6);
         }
+    }
+
+    @FXML
+    void verPerfil(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
+        VerPerfilController controladorLogin = new VerPerfilController();
+        controladorLogin.setUsuarioGlobal(this.a);
+        fxmlLoader.setController(controladorLogin);
+        Parent root = null;
+        try {
+            root = fxmlLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Cierra la ventana actual
+        Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        ventanaActual.close();
     }
 }

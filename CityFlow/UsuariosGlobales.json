@@ -1,0 +1,41 @@
+[
+  {
+    "usuario": "b",
+    "contraseña": "b",
+    "correo": "a",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "fila",
+    "usuario": "fila",
+    "contraseña": "123",
+    "correo": "keijdeijdje",
+    "rol": "Gestor"
+  },
+  {
+    "usuario": "diego",
+    "contraseña": "123",
+    "correo": "dewd",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "eeewwef",
+    "usuario": "tomi",
+    "contraseña": "123",
+    "correo": "ed",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "edde",
+    "usuario": "joo",
+    "contraseña": "123",
+    "correo": "w2w",
+    "rol": "Gestor"
+  },
+  {
+    "usuario": "mariete",
+    "contraseña": "123",
+    "correo": "papa",
+    "rol": "Conductor"
+  }
+]

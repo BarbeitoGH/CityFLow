@@ -6,7 +6,15 @@
     -fx-padding: 20px;
     -fx-alignment: center;
 }
+.label {
+    -fx-text-fill: #333;
+    -fx-font-weight: bold;
+}
 
+.button {
+    -fx-background-color: #0078D7;
+    -fx-text-fill: white;
+}
 /* Botones generales */
 .primary-button {
     -fx-font-size: 16px;

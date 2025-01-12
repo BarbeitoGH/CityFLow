@@ -54,29 +54,16 @@ public class UserController {
 
     @FXML
     private Button verubibtn;
-    @FXML
-    private VBox slideMenu;
+
     private UsuarioGlobal a;
-    private boolean isMenuOpen = false;
-    @FXML
-    private void toggleMenu() {
-        TranslateTransition transition = new TranslateTransition(Duration.millis(300), slideMenu);
-        if (isMenuOpen) {
-            transition.setToX(-slideMenu.getPrefWidth()); // Oculta el menú (fuera de la vista)
-        } else {
-            transition.setToX(0); // Muestra el menú (dentro de la vista)
-        }
-        transition.play();
-        isMenuOpen = !isMenuOpen; // Cambia el estado del menú
-    }
+
+
 
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
     @FXML
     void initialize(){
-        slideMenu.setTranslateX(-200);
-        hamburguesa.setOnMouseClicked(event -> toggleMenu());
         System.out.println(a.getNombre());
         if (a != null) {
             lbl1.setText("Bienvenido " + a.getUsuario());
@@ -133,9 +120,10 @@ public class UserController {
         System.out.println("hola");
     }
     @FXML
-    void regresar(MouseEvent event) {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-        LoginController controladorLogin = new LoginController();
+    void verPerfil(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
+        VerPerfilController controladorLogin = new VerPerfilController();
+        controladorLogin.setUsuarioGlobal(this.a);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {
