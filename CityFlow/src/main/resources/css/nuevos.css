@@ -1,0 +1,124 @@
+/* Fondo general de la aplicación */
+.backgroundG {
+    -fx-background-color: #f4f4f4; /* Fondo gris claro */
+}
+
+/* Títulos principales */
+.welcome-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333; /* Color gris oscuro */
+    -fx-alignment: center;
+    -fx-padding: 20px 0;
+}
+
+/* Estilo de los gráficos */
+.chart-style {
+    -fx-background-color: white; /* Fondo blanco */
+    -fx-border-color: #d9d9d9; /* Borde gris claro */
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+    -fx-background-radius: 8px; /* Bordes redondeados */
+    -fx-border-radius: 8px;
+}
+
+/* Estilo de los títulos de gráficos */
+.chart-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #555555; /* Gris intermedio */
+    -fx-padding: 10px 0;
+    -fx-alignment: center;
+}
+
+/* Botones principales */
+.primary-button {
+    -fx-background-color: #3a86ff; /* Azul intenso */
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(58, 134, 255, 0.4), 10, 0.5, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: #0056b3; /* Azul más oscuro */
+}
+
+.primary-button:pressed {
+    -fx-background-color: #003f7f; /* Azul muy oscuro */
+    -fx-effect: none;
+}
+
+/* TabPane */
+.tab-pane {
+    -fx-background-color: #ffffff; /* Fondo blanco */
+    -fx-border-color: #d9d9d9; /* Borde gris claro */
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+}
+
+.tab {
+    -fx-background-color: #e6e6e6; /* Fondo gris claro para pestañas */
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.tab:hover {
+    -fx-background-color: #cccccc; /* Gris más oscuro al pasar el cursor */
+}
+
+.tab:selected {
+    -fx-background-color: #3a86ff; /* Azul intenso para la pestaña activa */
+    -fx-text-fill: white;
+}
+
+/* Menú Hamburguesa */
+.jfx-hamburger {
+    -fx-background-color: #3a86ff; /* Azul intenso */
+    -fx-background-radius: 50%; /* Forma circular */
+    -fx-padding: 10px;
+    -fx-cursor: hand;
+}
+
+.jfx-hamburger:hover {
+    -fx-background-color: #0056b3; /* Azul más oscuro */
+}
+
+/* VBox y HBox generales */
+.vbox, .hbox {
+    -fx-spacing: 20px;
+    -fx-alignment: center;
+}
+
+/* Etiquetas generales */
+.label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333333; /* Gris oscuro */
+}
+
+/* Botones de pestañas específicas */
+.tab-pane .primary-button {
+    -fx-background-color: #ff6f61; /* Color salmón */
+    -fx-text-fill: white;
+}
+
+.tab-pane .primary-button:hover {
+    -fx-background-color: #e65a50; /* Salmón más oscuro */
+}
+
+/* PieChart */
+.chart-pie {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+
+/* Transiciones suaves */
+* {
+    -fx-transition: all 0.3s ease-in-out;
+}

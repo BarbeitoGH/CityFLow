@@ -35,7 +35,7 @@
                   <Insets top="30.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="estadisticasbutton" mnemonicParsing="false" prefHeight="46.0" prefWidth="258.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estadísticas linea/abono">
+            <Button fx:id="estadisticasbutton" mnemonicParsing="false" onAction="#estadisticas" prefHeight="46.0" prefWidth="258.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estadísticas linea/abono">
                <VBox.margin>
                   <Insets top="30.0" />
                </VBox.margin>
