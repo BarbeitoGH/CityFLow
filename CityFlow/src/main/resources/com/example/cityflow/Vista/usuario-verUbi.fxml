@@ -1,47 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.sothawo.mapjfx.MapView?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <GridPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="333.8000244140625" minWidth="10.0" prefWidth="333.8000244140625" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="297.79998779296875" minWidth="10.0" prefWidth="226.5999755859375" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-         </rowConstraints>
+      <!-- Barra superior -->
+      <HBox prefHeight="60.0" style="-fx-background-color: #2c3e50; -fx-padding: 10;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="442.0">
-               <children>
-                  <MapView fx:id="mapa" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="280.0" prefWidth="280.0" VBox.vgrow="ALWAYS">
-                     <VBox.margin>
-                        <Insets bottom="20.0" left="20.0" top="20.0" />
-                     </VBox.margin>
-                  </MapView>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="20.0" GridPane.columnIndex="1">
-               <padding>
-                  <Insets left="50.0" right="50.0" />
-               </padding>
-               <children>
-                  <ChoiceBox fx:id="lineChoiceBox" prefWidth="150.0" />
-                  <Label fx:id="lbl" text="Label" />
-                  <ProgressBar fx:id="progressBar" prefWidth="200.0" progress="0.0" />
-               </children>
-            </VBox>
+            <Label style="-fx-font-size: 20px; -fx-text-fill: white;" text="Ubicación en Tiempo Real" />
          </children>
-      </GridPane>
+      </HBox>
+
+      <!-- Contenedor principal -->
+      <VBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+         <!-- Sección del mapa -->
+         <MapView fx:id="mapa" style="-fx-background-color: #dcdcdc;" VBox.vgrow="ALWAYS" />
+
+         <!-- Sección de controles -->
+         <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-padding: 20; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 3);">
+            <ChoiceBox fx:id="lineChoiceBox" prefWidth="250.0" style="-fx-background-radius: 10; -fx-font-size: 14px;" />
+            <Label fx:id="lbl" style="-fx-font-size: 16px; -fx-text-fill: #333333;" text="Aforo: 27/40" />
+            <ProgressBar fx:id="progressBar" prefWidth="250.0" progress="0.67" style="-fx-accent: #28a745;" />
+         </VBox>
+      </VBox>
    </children>
 </AnchorPane>

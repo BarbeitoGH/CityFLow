@@ -1,50 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXHamburger?>
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox alignment="TOP_CENTER" prefHeight="522.0" prefWidth="1009.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <!-- Barra superior -->
+      <HBox prefHeight="60.0" style="-fx-background-color: #2c3e50;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" onMouseClicked="#regresar" prefHeight="210.0" prefWidth="219.0">
-               <opaqueInsets>
-                  <Insets left="20.0" top="20.0" />
-               </opaqueInsets>
-               <VBox.margin>
-                  <Insets left="30.0" />
-               </VBox.margin>
+            <JFXHamburger fx:id="hamburger" onMouseClicked="#regresar" prefHeight="60.0" prefWidth="50.0" style="-fx-cursor: hand; -fx-padding: 10;">
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
             </JFXHamburger>
-            <Label fx:id="bienvenidolbl" alignment="CENTER" contentDisplay="CENTER" minWidth="-Infinity" styleClass="welcome-label" stylesheets="@../../../../css/prueba.css" text="Bienvenido, (nombre gestor)" textAlignment="JUSTIFY">
-               <VBox.margin>
+            <Label style="-fx-font-size: 20px; -fx-text-fill: white; -fx-padding: 10;" text="Gestor - CityFlow">
+               <HBox.margin>
                   <Insets />
-               </VBox.margin>
-            </Label>
-            <Button fx:id="ubibutton" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="46.0" prefWidth="258.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver Ubicación autoús">
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-            </Button>
-            <Button fx:id="estadobutton" mnemonicParsing="false" onAction="#verUbi" prefHeight="46.0" prefWidth="258.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estado de línea">
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-            </Button>
-            <Button fx:id="estadisticasbutton" mnemonicParsing="false" onAction="#estadisticas" prefHeight="46.0" prefWidth="258.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estadísticas linea/abono">
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-            </Button>
+               </HBox.margin>
+               <padding>
+                  <Insets top="10.0" />
+               </padding></Label>
+         </children>
+      </HBox>
+
+      <!-- Contenido principal -->
+      <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+         <children>
+            <Label fx:id="bienvenidolbl" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Bienvenido, (nombre gestor)" />
+            <Button fx:id="ubibutton" onAction="#aforoUbi" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Ubicación de Autobuses" />
+            <Button fx:id="estadobutton" onAction="#verUbi" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Estado de Líneas" />
+            <Button fx:id="estadisticasbutton" onAction="#estadisticas" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Estadísticas de Líneas/Abonos" />
          </children>
       </VBox>
    </children>
-   <stylesheets>
-      <URL value="@../../../../css/style.css" />
-      <URL value="@../../../../css/style-registro.css" />
-   </stylesheets>
 </AnchorPane>

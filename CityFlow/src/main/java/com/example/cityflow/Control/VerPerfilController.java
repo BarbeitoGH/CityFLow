@@ -25,7 +25,7 @@ public class VerPerfilController {
     private Button btnEditProfile;
 
     @FXML
-    private Button btnViewHistory;
+    private Button btnLogout;
 
     @FXML
     private ImageView imgLogo;

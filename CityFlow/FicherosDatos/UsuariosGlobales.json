@@ -18,7 +18,6 @@
     "rol": "Pasajero"
   },
   {
-
     "nombre": "eeewwef",
     "usuario": "tomi",
     "contraseña": "123",
@@ -33,10 +32,23 @@
     "rol": "Gestor"
   },
   {
-
     "usuario": "mariete",
     "contraseña": "123",
     "correo": "papa",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "pedro",
+    "contraseña": "123",
+    "correo": "jdeijdeij",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "pepe de los pepes",
+    "usuario": "pepe",
+    "contraseña": "123",
+    "correo": "pepe@gmail.com",
     "rol": "Conductor"
   }
 ]

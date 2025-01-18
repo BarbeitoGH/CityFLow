@@ -28,5 +28,11 @@
     "usuario": "joo",
     "contraseña": "123",
     "correo": "w2w"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "pedro",
+    "contraseña": "123",
+    "correo": "jdeijdeij"
   }
 ]

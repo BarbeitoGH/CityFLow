@@ -1,48 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXHamburger?>
-<?import java.net.URL?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1f1f1f, #3c3c3c);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox alignment="CENTER" prefHeight="400.0" prefWidth="660.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <!-- Barra Superior -->
+      <HBox prefHeight="60.0" prefWidth="800.0" style="-fx-background-color: grey; -fx-padding: 10;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <JFXHamburger fx:id="hamburguesa" alignment="BOTTOM_LEFT" onMouseClicked="#verPerfil" prefHeight="20.0" prefWidth="526.0">
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </JFXHamburger>
-            <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" styleClass="welcome-label" stylesheets="@../../../../css/prueba.css" text="Bienvenido, (nombre viajero)" textAlignment="JUSTIFY">
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </Label>
-            <Label fx:id="lbl2" alignment="CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="556.0" stylesheets="@../../../../css/prueba.css" text="Pulse el botón que desee." textAlignment="JUSTIFY" />
-            <Button fx:id="verrutabtn" mnemonicParsing="false" onAction="#verRuta" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" text="Ver ruta" textFill="#080800">
-               <stylesheets>
-                  <URL value="@../../../../css/style-registro.css" />
-                  <URL value="@../../../../css/style.css" />
-                  <URL value="@../../../../css/prueba.css" />
-               </stylesheets>
-            </Button>
+            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" prefHeight="30.0" prefWidth="30.0" style="-fx-fill: white; -fx-cursor: hand;" />
+            <Label style="-fx-font-size: 20px; -fx-text-fill: white; -fx-padding: 0 0 0 20;" text="Usuario" />
+         </children>
+      </HBox>
 
-                  <Button fx:id="verubibtn" mnemonicParsing="false" onAction="#aforoUbi" prefHeight="42.0" prefWidth="352.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Ver ubicación autobus en tiempo real y aforo" textFill="#080800" />
-            <Button fx:id="verlinbtn" mnemonicParsing="false" onAction="#sugerir" prefHeight="42.0" prefWidth="347.0" styleClass="primary-button" stylesheets="@../../../../css/style-registro.css" text="Realizar sugerencia" textFill="#080800" />
+      <!-- Contenido Principal -->
+      <StackPane alignment="CENTER" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+         <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: #ffffff; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0, 5);" styleClass="backgroundG" stylesheets="@../../../../css/style.css">
+            <!-- Bienvenida -->
+            <Label fx:id="lbl1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="Bienvenido, (nombre viajero)" />
+            <Label fx:id="lbl2" style="-fx-font-size: 14px; -fx-text-fill: #555555;" text="Seleccione una opción:" />
 
-      
-               </children>
-         <padding>
-            <Insets left="50.0" right="50.0" />
-         </padding>
-      </VBox>
+            <!-- Botones -->
+            <Button fx:id="verrutabtn" onAction="#verRuta" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver Ruta" />
+            <Button fx:id="verubibtn" onAction="#aforoUbi" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ubicación en Tiempo Real" />
+            <Button fx:id="verlinbtn" onAction="#sugerir" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Sugerencias" />
+         </VBox>
+      </StackPane>
    </children>
-   <stylesheets>
-      <URL value="@../../../../css/style.css" />
-      <URL value="@../../../../css/prueba.css" />
-   </stylesheets>
 </AnchorPane>

@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXHamburger?>
 <?import java.net.URL?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.PieChart?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -16,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="729.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
 
    <!-- Estilos CSS -->
    <stylesheets>
@@ -27,146 +23,39 @@
 
    <children>
       <!-- Contenedor principal en VBox -->
-      <VBox alignment="TOP_CENTER" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="TOP_CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
          <!-- Ícono menú Hamburguesa y Título -->
-         <HBox spacing="20.0">
-            <JFXHamburger fx:id="hamburger" alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="50.0" style="-fx-cursor: hand;">
-               <VBox.margin>
-                  <Insets left="30.0" top="20.0" />
-               </VBox.margin>
-            </JFXHamburger>
-
-            <Label fx:id="tituloLabel" style="-fx-font-size: 24px;" styleClass="welcome-label" text="Estadísticas Generales" />
+         <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #2c3e50; -fx-padding: 10;">
+            <Label fx:id="tituloLabel" style="-fx-font-size: 24px; -fx-text-fill: white;" text="Estadísticas Generales" />
          </HBox>
 
          <!-- TabPane con diferentes pestañas de estadísticas -->
-         <TabPane fx:id="tabPaneEstadisticas" prefHeight="561.0" prefWidth="900.0">
+         <TabPane fx:id="tabPaneEstadisticas" prefHeight="700.0" prefWidth="1200.0">
 
             <!-- Estadísticas de Uso del Autobús -->
             <Tab text="Uso del Autobús">
                <AnchorPane>
                   <children>
-                     <VBox alignment="CENTER" layoutX="11.2" prefHeight="490.0" prefWidth="879.0" spacing="20.0" AnchorPane.bottomAnchor="-32.0" AnchorPane.leftAnchor="11.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                     <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
 
-                        <Label styleClass="chart-title" text="Total de usuarios diarios / por línea" />
-
-                        <!-- Gráfico de Barras: Total de usuarios diarios / línea -->
-                        <BarChart fx:id="barChartUsoBus" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
+                        <BarChart fx:id="barChartUsoBus" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Usuarios diarios por línea">
                            <xAxis>
-                              <CategoryAxis fx:id="usoBusCategoryAxis" label="Líneas" />
+                              <CategoryAxis fx:id="usoBusCategoryAxis" label="Líneas" style="-fx-font-size: 16px;" />
                            </xAxis>
                            <yAxis>
-                              <NumberAxis fx:id="usoBusNumberAxis" label="Usuarios" />
+                              <NumberAxis fx:id="usoBusNumberAxis" label="Usuarios" style="-fx-font-size: 16px;" />
                            </yAxis>
                         </BarChart>
 
-                        <Label styleClass="chart-title" text="Horas pico (Número de pasajeros vs Hora)" />
-
-                        <!-- Gráfico de Líneas: Horas pico -->
-                        <LineChart fx:id="lineChartHorasPico" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
+                        <LineChart fx:id="lineChartHorasPico" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Horas pico de pasajeros">
                            <xAxis>
-                              <CategoryAxis fx:id="horasPicoCategoryAxis" label="Hora del día" />
+                              <CategoryAxis fx:id="horasPicoCategoryAxis" label="Hora del día" style="-fx-font-size: 16px;" />
                            </xAxis>
                            <yAxis>
-                              <NumberAxis fx:id="horasPicoNumberAxis" label="Cantidad de pasajeros" />
+                              <NumberAxis fx:id="horasPicoNumberAxis" label="Cantidad de pasajeros" style="-fx-font-size: 16px;" />
                            </yAxis>
                         </LineChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-            <!-- Estadísticas de Usuarios -->
-            <Tab text="Usuarios">
-               <AnchorPane prefHeight="510.0" prefWidth="878.0">
-                  <children>
-                     <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
-
-                        <Label styleClass="chart-title" text="Distribución de usuarios por tipo de abono" />
-
-                        <!-- Gráfico de Torta (PieChart): Usuarios por tipo de abono -->
-                        <PieChart fx:id="pieChartAbonos" prefHeight="200.0" prefWidth="400.0" styleClass="chart-style" />
-
-                        <Label styleClass="chart-title" text="Frecuencia de uso (Usuarios más frecuentes)" />
-
-                        <!-- Gráfico de Barras: Frecuencia de uso -->
-                        <BarChart fx:id="barChartFrecuenciaUso" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="frecuenciaUsoCategoryAxis" label="Usuarios" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="frecuenciaUsoNumberAxis" label="Número de viajes" />
-                           </yAxis>
-                        </BarChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-            <!-- Estadísticas por Línea -->
-            <Tab text="Líneas">
-               <AnchorPane>
-                  <children>
-                     <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
-
-                        <Label styleClass="chart-title" text="Líneas más concurridas" />
-
-                        <!-- BarChart: Líneas más concurridas -->
-                        <BarChart fx:id="barChartLineasConcurridas" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="lineasConcurridasCategoryAxis" label="Línea" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="lineasConcurridasNumberAxis" label="Cantidad de pasajeros" />
-                           </yAxis>
-                        </BarChart>
-
-                        <Label styleClass="chart-title" text="Promedio de usuarios por autobús en una línea" />
-
-                        <!-- LineChart: Promedio de usuarios por autobús -->
-                        <LineChart fx:id="lineChartPromedioUsuarios" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="promedioUsuariosCategoryAxis" label="Línea o Rango de Horas" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="promedioUsuariosNumberAxis" label="Promedio de pasajeros" />
-                           </yAxis>
-                        </LineChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-            <!-- Estadísticas Temporales -->
-            <Tab text="Temporales">
-               <AnchorPane prefHeight="437.0" prefWidth="878.0">
-                  <children>
-                     <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
-
-                        <Label styleClass="chart-title" text="Tendencias Semanales/Mensuales" />
-
-                        <!-- LineChart: Tendencias semanales o mensuales -->
-                        <LineChart fx:id="lineChartTendencias" prefHeight="116.0" prefWidth="857.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="tendenciasCategoryAxis" label="Semana/Mes" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="tendenciasNumberAxis" label="Cantidad de pasajeros" />
-                           </yAxis>
-                        </LineChart>
-
-                        <Label styleClass="chart-title" text="Días de mayor actividad" />
-
-                        <!-- BarChart: Días de mayor actividad -->
-                        <BarChart fx:id="barChartDiasActividad" prefHeight="120.0" prefWidth="857.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="diasActividadCategoryAxis" label="Día de la semana" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="diasActividadNumberAxis" label="Pasajeros" />
-                           </yAxis>
-                        </BarChart>
                      </VBox>
                   </children>
                </AnchorPane>
@@ -176,63 +65,23 @@
             <Tab text="Ambientales">
                <AnchorPane>
                   <children>
-                     <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                     <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
 
-                        <Label styleClass="chart-title" text="Reducción de CO₂ estimada" />
-
-                        <!-- BarChart: Reducción de CO2 por línea / total -->
-                        <BarChart fx:id="barChartCO2" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
+                        <BarChart fx:id="barChartCO2" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Reducción de CO₂">
                            <xAxis>
-                              <CategoryAxis fx:id="co2CategoryAxis" label="Línea" />
+                              <CategoryAxis fx:id="co2CategoryAxis" label="Línea" style="-fx-font-size: 16px;" />
                            </xAxis>
                            <yAxis>
-                              <NumberAxis fx:id="co2NumberAxis" label="CO₂ (Kg)" />
+                              <NumberAxis fx:id="co2NumberAxis" label="Reducción (kg CO₂)" style="-fx-font-size: 16px;" />
                            </yAxis>
                         </BarChart>
 
-                        <Label styleClass="chart-title" text="Consumo de combustible (estimado) por autobús" />
-
-                        <!-- LineChart: Consumo de combustible -->
-                        <LineChart fx:id="lineChartCombustible" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
+                        <LineChart fx:id="lineChartCombustible" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Consumo de combustible">
                            <xAxis>
-                              <CategoryAxis fx:id="combustibleCategoryAxis" label="Línea / Mes" />
+                              <CategoryAxis fx:id="combustibleCategoryAxis" label="Mes" style="-fx-font-size: 16px;" />
                            </xAxis>
                            <yAxis>
-                              <NumberAxis fx:id="combustibleNumberAxis" label="Litros / 100 km" />
-                           </yAxis>
-                        </LineChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-            <!-- Estadísticas Comparativas -->
-            <Tab text="Comparativas">
-               <AnchorPane>
-                  <children>
-                     <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
-
-                        <Label styleClass="chart-title" text="Comparativa entre líneas (pasajeros, puntualidad, ocupación...)" />
-
-                        <!-- BarChart o LineChart comparativo -->
-                        <BarChart fx:id="barChartComparativas" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="comparativasCategoryAxis" label="Línea" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="comparativasNumberAxis" label="Métrica (pasajeros, %ocupación...)" />
-                           </yAxis>
-                        </BarChart>
-
-                        <Label styleClass="chart-title" text="Evolución histórica (año anterior vs actual)" />
-
-                        <!-- LineChart: Evolución histórica -->
-                        <LineChart fx:id="lineChartEvolucion" prefHeight="200.0" prefWidth="600.0" styleClass="chart-style">
-                           <xAxis>
-                              <CategoryAxis fx:id="evolucionCategoryAxis" label="Periodo (mes o trimestre)" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="evolucionNumberAxis" label="Usuarios / ocupación" />
+                              <NumberAxis fx:id="combustibleNumberAxis" label="Consumo (litros/100 km)" style="-fx-font-size: 16px;" />
                            </yAxis>
                         </LineChart>
                      </VBox>
@@ -241,13 +90,6 @@
             </Tab>
 
          </TabPane>
-
-         <!-- Botón para volver o cerrar -->
-         <Button fx:id="volverButton" prefWidth="150.0" styleClass="primary-button" text="Volver al Menú">
-            <VBox.margin>
-               <Insets top="10.0" />
-            </VBox.margin>
-         </Button>
 
       </VBox>
    </children>

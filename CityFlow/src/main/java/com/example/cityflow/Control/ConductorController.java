@@ -8,6 +8,8 @@ import com.sothawo.mapjfx.*;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
@@ -62,18 +64,21 @@ public class ConductorController {
     private UsuarioGlobal a;
     private boolean isMenuOpen = false;
 
+
     public void setUsuarioGlobal(UsuarioGlobal b) {
         a = b;
     }
 
+    private List<Marker> marcadores = new ArrayList<>(); // Lista para almacenar marcadores
+    private boolean marcadoresAgregados = false;
 
 
     @FXML
     void initialize() {
-
-
         if (a != null) {
-            lbl1.setText("Bienvenido " + a.getUsuario());
+            lbl1.setText("Bienvenido, " + a.getUsuario());
+        } else {
+            lbl1.setText("Bienvenido, Conductor"); // Texto por defecto si no se pasa un usuario
         }
 
         // Inicializar MapView
@@ -82,50 +87,56 @@ public class ConductorController {
         // Establecer el tipo de mapa
         mapa.setMapType(MapType.OSM);
 
-        // Coordenada de Madrid
+        // Coordenada inicial (Madrid)
         Coordinate madrid = new Coordinate(40.4168, -3.7038);
-
-        // Centrar el mapa en Madrid
         mapa.setCenter(madrid);
         mapa.setZoom(12);
 
-        // Configurar marcadores y etiquetas después de que el mapa esté listo
-        // TODO - hay veces que se refresca solo el mapa y se pierden los marcadores... es cosa de la libreria, pero se podria forzar el repintarlos en alguna otra funcion
+        // Escuchar cuando el mapa esté listo
         mapa.initializedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue && !marcadoresAgregados) {
-                // Aqui pondreis los marcadores que querais representar
-                agregarMarcadores(40.4154, -3.7074, "Plaza Mayor");
-                agregarMarcadores(40.4138, -3.6833, "Parque Retiro");
-                marcadoresAgregados = true;  // Evita re-agregar marcadores
+            if (newValue) {
+                // Agregar marcadores si no se han agregado ya
+                if (!marcadoresAgregados) {
+                    agregarMarcador(40.4168, -3.7038, "Estás Aquí"); // Marcador inicial
+                    agregarMarcador(40.4154, -3.7074, "Plaza Mayor");
+                    agregarMarcador(40.4138, -3.6833, "Parque Retiro");
+                    marcadoresAgregados = true;
+                }
+                // Reagregar marcadores al refrescar el mapa
+                restaurarMarcadores();
             }
         });
     }
 
-    private boolean marcadoresAgregados = false;
-    private void agregarMarcadores(double latitude, double longitud, String nombre) {
-        // Ruta del ícono personalizado
+    /**
+     * Agregar un marcador al mapa y guardarlo en la lista.
+     */
+    private void agregarMarcador(double latitud, double longitud, String nombre) {
         URL iconUrl = getClass().getResource("/Images/marker.png");
         if (iconUrl == null) {
-            System.err.println("Icono no encontrado Images/marker.png");
+            System.err.println("Ícono no encontrado en /Images/marker.png");
             return;
         }
 
-        // Crear marcador personalizado
-        Marker customMarker = new Marker(iconUrl);
-        customMarker.setPosition(new Coordinate(latitude, longitud));
-        customMarker.setVisible(true);
+        Marker marcador = new Marker(iconUrl);
+        marcador.setPosition(new Coordinate(latitud, longitud));
+        marcador.setVisible(true);
 
-        // Esto es para poner etiqueta al marcador, pero es un poco feo... lo dejo comentado y veis si os es útil y podéis personalizarlo con css
-        // Agregar etiqueta al marcador
-        /*MapLabel labelPlazaMayor = new MapLabel(nombre)
-                .setPosition(new Coordinate(latitude, longitud))
-                .setVisible(true);
-        customMarker.attachLabel(labelPlazaMayor);*/
+        // Guardar en la lista
+        marcadores.add(marcador);
 
-        // Agregar el marcador al mapa
-        mapa.addMarker(customMarker);
+        // Agregar al mapa
+        mapa.addMarker(marcador);
     }
 
+    /**
+     * Restaurar todos los marcadores desde la lista al mapa.
+     */
+    private void restaurarMarcadores() {
+        for (Marker marcador : marcadores) {
+            mapa.addMarker(marcador);
+        }
+    }
     @FXML
     void generarIncidencia(ActionEvent event) {
         try {

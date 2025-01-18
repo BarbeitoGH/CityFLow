@@ -1,67 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.sothawo.mapjfx.MapView?>
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <GridPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints maxHeight="34.599981689453124" minHeight="10.0" prefHeight="34.599981689453124" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="340.20001220703125" minHeight="10.0" prefHeight="325.8000183105469" vgrow="SOMETIMES" />
-         </rowConstraints>
+      <!-- Drawer for the side menu -->
+      <JFXDrawer fx:id="drawer" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
+
+      <!-- Top menu bar -->
+      <HBox prefHeight="50.0" style="-fx-background-color: #3F51B5;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="442.0" GridPane.rowIndex="1">
-               <children>
-                  <MapView fx:id="mapa" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="280.0" prefWidth="280.0" VBox.vgrow="ALWAYS">
-                     <VBox.margin>
-                        <Insets bottom="20.0" left="20.0" top="20.0" />
-                     </VBox.margin>
-                  </MapView>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <children>
-                  <Label fx:id="lbl1" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="391.0" text="Bienvenido, (nombre conductor)" textAlignment="JUSTIFY">
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Button fx:id="pedirAutobusBtn" mnemonicParsing="false" onAction="#pedirBus" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" text="Pedir Autobús" textFill="#080800">
-                     <stylesheets>
-                        <URL value="@../../../../css/style-registro.css" />
-                        <URL value="@../../../../css/style.css" />
-                     </stylesheets>
-                  </Button>
-                  <Button fx:id="verLineaBtn" mnemonicParsing="false" onAction="#verUbi" prefHeight="42.0" prefWidth="352.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Ver estado linea" textFill="#080800" />
-                  <Button fx:id="incidenciaBtn" mnemonicParsing="false" onAction="#generarIncidencia" prefHeight="42.0" prefWidth="347.0" styleClass="button-primary" stylesheets="@../../../../css/style-registro.css" text="Generar Incidencia" textFill="#080800" />
-               </children>
-               <padding>
-                  <Insets left="50.0" right="50.0" />
-               </padding>
-            </VBox>
-            <JFXHamburger fx:id="hamburger" alignment="BOTTOM_LEFT" onMouseClicked="#verPerfil">
-               <padding>
-                  <Insets left="20.0" />
-               </padding>
-            </JFXHamburger>
+            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" prefHeight="30.0" prefWidth="30.0" style="-fx-fill: white; -fx-cursor: hand;" />
+            <Label style="-fx-font-size: 18px; -fx-text-fill: white; -fx-padding: 10 0 0 10;" text="Conductor App" />
          </children>
          <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            <Insets left="10.0" />
          </padding>
-      </GridPane>
+      </HBox>
+
+      <!-- Main Content Layout -->
+      <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+         <children>
+            <!-- Map Section -->
+            <MapView fx:id="mapa" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="280.0" prefWidth="400.0" VBox.vgrow="ALWAYS" />
+
+            <!-- Welcome Label -->
+            <Label fx:id="lbl1" alignment="CENTER" style="-fx-font-size: 16px;" text="Bienvenido, (nombre conductor)" />
+
+            <!-- Buttons Section -->
+            <Button fx:id="pedirAutobusBtn" mnemonicParsing="false" onAction="#pedirBus" prefHeight="34.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Pedir Autobús" />
+            <Button fx:id="verLineaBtn" mnemonicParsing="false" onAction="#verUbi" prefHeight="42.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estado línea" />
+            <Button fx:id="incidenciaBtn" mnemonicParsing="false" onAction="#generarIncidencia" prefHeight="42.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Generar Incidencia" />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

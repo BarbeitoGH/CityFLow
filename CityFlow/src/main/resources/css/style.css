@@ -59,11 +59,14 @@
     -fx-font-weight: bold;
     -fx-text-fill: red;
 }
-.image-view {
-    -fx-fit-height: 200px;
-    -fx-fit-width: 300px;
-}
+
 
 .slideMenu {
     -fx-translate-x: -200; /* Mueve el VBox fuera de la pantalla */
+}
+.backgroundG2 {
+    -fx-background-color: linear-gradient(to bottom, #6a11cb, #2575fc); /* Gradiente de azul y morado */
+}
+.backgroundG3 {
+    -fx-background-color: linear-gradient(to bottom, #ff7e5f, #feb47b); /* Gradiente de naranja a rosa */
 }

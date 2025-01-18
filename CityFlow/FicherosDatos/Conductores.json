@@ -1,6 +1,5 @@
 [
   {
-
     "nombre": "ve",
     "contraseña": "12",
     "correo": "wdd",
@@ -11,10 +10,10 @@
     "nombre": "eeewwef",
     "contraseña": "123",
     "correo": "ed",
-    "usuario": "tomi"
+    "usuario": "tomi",
+    "ruta": 0
   },
   {
-
     "nombre": "Mario",
     "contraseña": "123",
     "correo": "papa",
@@ -22,11 +21,17 @@
     "ruta": 0
   },
   {
-
     "nombre": "Mario",
     "contraseña": "123",
     "correo": "papa",
-    "usuario": "mariete"
-
+    "usuario": "mariete",
+    "ruta": 0
+  },
+  {
+    "nombre": "pepe de los pepes",
+    "contraseña": "123",
+    "correo": "pepe@gmail.com",
+    "usuario": "pepe",
+    "ruta": 0
   }
 ]
