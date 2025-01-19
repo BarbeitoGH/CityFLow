@@ -5,15 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Conductores.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Gestores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Gestores.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Usuarios.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Usuarios.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/Coordenadas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/Coordenadas.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserAforoUbi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserAforoUbi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UsuariosGlobales.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,7 +162,7 @@
       <workItem from="1737244333344" duration="919000" />
       <workItem from="1737283745647" duration="183000" />
       <workItem from="1737252661764" duration="638000" />
-      <workItem from="1737323108391" duration="2588000" />
+      <workItem from="1737323108391" duration="3069000" />
     </task>
     <servers />
   </component>
