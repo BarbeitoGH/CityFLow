@@ -1,62 +1,113 @@
 [
   {
-    "usuario": "b",
-    "contraseña": "b",
-    "correo": "a",
+    "usuario": "jony",
+    "contraseña": "12345",
+    "correo": "jonyinthemoney@gmail.com",
     "rol": "Pasajero"
   },
   {
-    "usuario": "vito",
-    "contraseña": "123",
-    "correo": "ede",
-    "rol": "Gestor"
-  },
-  {
-    "nombre": "paje",
-    "usuario": "diego",
-    "contraseña": "123",
-    "correo": "dewd",
-    "rol": "Conductor"
-  },
-  {
-    "nombre": "eeewwef",
-    "usuario": "tomi",
-    "contraseña": "123",
-    "correo": "ed",
-    "rol": "Conductor"
-  },
-  {
-    "nombre": "edde",
-    "usuario": "joo",
-    "contraseña": "123",
-    "correo": "w2w",
-    "rol": "Gestor"
-  },
-  {
-    "usuario": "mariete",
-    "contraseña": "123",
-    "correo": "papa",
-    "rol": "Conductor"
-  },
-  {
-    "nombre": "pedro",
-    "usuario": "pedro",
-    "contraseña": "123",
-    "correo": "jdeijdeij",
-    "rol": "Gestor"
-  },
-  {
-    "nombre": "pepe de los pepes",
-    "usuario": "pepe",
-    "contraseña": "123",
-    "correo": "pepe@gmail.com",
-    "rol": "Conductor"
-  },
-  {
-    "nombre": "pedro",
-    "usuario": "pedro",
-    "contraseña": "123",
-    "correo": "pedro@hal",
+    "nombre": "Jorge",
+    "usuario": "yolyi",
+    "contraseña": "JDLP",
+    "correo": "yolyi333@gmail.com",
     "rol": "Pasajero"
+  },
+  {
+    "nombre": "Tomas",
+    "usuario": "tomasin",
+    "contraseña": "tomasset",
+    "correo": "tomasin@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "mariete",
+    "usuario": "marietete",
+    "contraseña": "marietolo",
+    "correo": "mariete@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "babelito",
+    "usuario": "babelit555",
+    "contraseña": "berberecho45",
+    "correo": "babelito@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "alberto",
+    "usuario": "albertico",
+    "contraseña": "wasonada27",
+    "correo": "berto@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "tonimontana",
+    "usuario": "tonim",
+    "contraseña": "cancion2",
+    "correo": "tonimomontana@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "Paula",
+    "usuario": "Paula",
+    "contraseña": "un10aestegrupo",
+    "correo": "lamejorprofe@gmail.com",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "Jorgepel",
+    "usuario": "dragonSlayer33",
+    "contraseña": "dinnerbone",
+    "correo": "dragonSlayer33@gmail.com",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "Bemposta",
+    "usuario": "C++programmer",
+    "contraseña": "galizamanda",
+    "correo": "fuxitivodopontedeRande",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "Alfonso Vilchez",
+    "usuario": "PythonUserHater",
+    "contraseña": "C++Lover",
+    "correo": "PythonUsersHater@gmail.com",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "tomy",
+    "usuario": "joseto",
+    "contraseña": "kabrinha",
+    "correo": "lakabra@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "Calillo",
+    "usuario": "el nervio",
+    "contraseña": "trello",
+    "correo": "calilloelnervioh@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "MalcosMaltin",
+    "usuario": "BARAAAAATA",
+    "contraseña": "odiopython",
+    "correo": "baratilla@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "German Serrucho",
+    "usuario": "ZafraLover",
+    "contraseña": "Zafreño",
+    "correo": "Zafra4LoveRealLive@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "Alejandro Dominguez",
+    "usuario": "Domin",
+    "contraseña": "degetafe",
+    "correo": "gitanillo@gmail.com",
+    "rol": "Conductor"
   }
 ]
