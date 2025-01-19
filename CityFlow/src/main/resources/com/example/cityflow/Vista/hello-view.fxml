@@ -16,7 +16,7 @@
       <!-- Encabezado con el logo -->
       <VBox alignment="CENTER" spacing="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="20.0">
          <children>
-            <ImageView fitHeight="120.0" fitWidth="120.0">
+            <ImageView fx:id="imagen" fitHeight="120.0" fitWidth="120.0" onMouseClicked="#biografia">
                <image>
                   <Image url="@../../../../Images/logo.png" />
                </image>

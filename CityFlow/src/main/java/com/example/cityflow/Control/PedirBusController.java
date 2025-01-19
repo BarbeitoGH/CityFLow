@@ -1,6 +1,5 @@
 package com.example.cityflow.Control;
 
-import com.example.cityflow.Modelo.Incidencia;
 import com.example.cityflow.Modelo.Peticion;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,53 +14,40 @@ import java.util.Vector;
 public class PedirBusController {
 
     @FXML
-    private Label asuntoLbl;
+    private Label lugarLbl;
 
     @FXML
-    private TextField asuntoTxt;
+    private TextField lugarTxt;
 
     @FXML
-    private Label descripciónLbl;
+    private Label motivoLbl;
 
     @FXML
-    private TextField descripciónTxt;
+    private TextField motivoTxt;
 
     @FXML
     private Button enviarBtn;
 
     @FXML
-    private Label incidenciaLbl;
-
-    @FXML
     private Label warningLbl;
 
-    GsonController g = new GsonController();
+    private GsonController gsonController = new GsonController();
 
     @FXML
     void enviar(ActionEvent event) {
-
-        String asunto = asuntoTxt.getText();
-        String descripcion = descripciónTxt.getText();
-        Vector<Peticion> listaPeticiones = g.desserializarJsonAArrayPeticiones();
-
-
-        if(asunto.isEmpty() || descripcion.isEmpty()){
-            warningLbl.setText("Introduce datos para enviar la petición");
-
-        }else{
-            warningLbl.setText("");
-            Peticion i = new Peticion(asunto,descripcion);
-            listaPeticiones.add(i);
-            JOptionPane.showMessageDialog(null,"Peticion registrada correctamente.");
-            g.serializarArrayAJson(listaPeticiones,"FicherosDatos/Peticiones.json");
-            Stage ventanaActual = (Stage) descripciónTxt.getScene().getWindow();
-            ventanaActual.close();
-
+        String lugar = lugarTxt.getText().trim();
+        String motivo = motivoTxt.getText().trim();
+        if (lugar.isEmpty() || motivo.isEmpty()) {
+            warningLbl.setText("Por favor, completa todos los campos antes de enviar.");
+            return;
         }
-
+        warningLbl.setText("");
+        Vector<Peticion> listaPeticiones = gsonController.desserializarJsonAArrayPeticiones();
+        Peticion nuevaPeticion = new Peticion(lugar, motivo);
+        listaPeticiones.add(nuevaPeticion);
+        gsonController.serializarArrayAJson(listaPeticiones, "FicherosDatos/Peticiones.json");
+        JOptionPane.showMessageDialog(null, "Petición registrada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+        Stage ventanaActual = (Stage) enviarBtn.getScene().getWindow();
+        ventanaActual.close();
     }
-
-    }
-
-
-
+}

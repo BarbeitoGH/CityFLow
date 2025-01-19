@@ -1,5 +1,6 @@
 package com.example.cityflow.Control;
-
+import com.example.cityflow.*;
+import com.example.cityflow.Modelo.Bus;
 import com.sothawo.mapjfx.Coordinate;
 import com.sothawo.mapjfx.MapType;
 import com.sothawo.mapjfx.MapView;

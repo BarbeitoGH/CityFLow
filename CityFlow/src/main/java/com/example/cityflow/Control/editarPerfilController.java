@@ -86,8 +86,8 @@ public class editarPerfilController {
         String rol = this.jcombo.getValue();
 
         // Validar campos vacíos
-        if (usuario.isEmpty() || password.isEmpty() || nombreyape.isEmpty() || correo.isEmpty() || rol == null) {
-            this.warninglbl2.setText("Por favor, introduce credenciales válidas");
+        if (usuario.isEmpty() && password.isEmpty() && nombreyape.isEmpty() && correo.isEmpty() && rol == null) {
+            this.warninglbl2.setText("Por favor, introduce lo que desees cambiar");
             return;
         }
 
@@ -118,12 +118,17 @@ public class editarPerfilController {
             return;
         }
 
-        // Actualizar los datos del usuario
-        this.a.setContraseña(password);
-        this.a.setCorreo(correo);
-        this.a.setNombre(nombreyape);
-        this.a.setRol(rol);
-        this.a.setUsuario(usuario);
+        if(contrasenatext.getText()!=""){
+            this.a.setContraseña(password);
+        } else if (correotxt.getText()!="") {
+            this.a.setCorreo(correo);
+        } else if (nombreyapetext.getText()!=""){
+            this.a.setNombre(nombreyape);
+        } else if (rol!=null){
+            this.a.setRol(rol);
+        } else if (usuariotext.getText()!=""){
+            this.a.setUsuario(usuario);
+        }
 
         // Mostrar mensaje de confirmación
         JOptionPane.showMessageDialog(null, "Has editado el perfil correctamente.");

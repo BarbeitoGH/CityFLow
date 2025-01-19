@@ -14,9 +14,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import javax.swing.text.html.ImageView;
 import java.io.IOException;
 
 public class LoginController {
@@ -29,6 +31,8 @@ public class LoginController {
 
     @FXML
     private PasswordField contraseñatext;
+
+
 
     @FXML
     private Button loginbutton;
@@ -169,6 +173,27 @@ public class LoginController {
         }catch (Exception var6) {
             System.out.print(var6);
         }
+    }
+
+    @FXML
+    void biografia(MouseEvent event) {
+        FXMLLoader fxmlLoader3 = new FXMLLoader(HelloApplication.class.getResource("Vista/biografia.fxml"));
+        BiografiaController gestorcontrolador = new BiografiaController();
+
+        fxmlLoader3.setController(gestorcontrolador);
+        Parent root3 = null;
+        try {
+            root3 = fxmlLoader3.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Stage stage3 = new Stage();
+        stage3.setScene(new Scene(root3));
+        stage3.show();
+
+        // Cierra la ventana actual
+        Stage ventanaActual3 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        ventanaActual3.close();
     }
 
 

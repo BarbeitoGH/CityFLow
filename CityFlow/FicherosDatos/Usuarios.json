@@ -4,5 +4,11 @@
     "nombre": "dioe",
     "contraseña": "123",
     "correo": "dewd"
+  },
+  {
+    "usuario": "pedro",
+    "nombre": "pedro",
+    "contraseña": "123",
+    "correo": "pedro@hal"
   }
 ]

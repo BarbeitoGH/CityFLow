@@ -12,10 +12,11 @@
     "rol": "Gestor"
   },
   {
+    "nombre": "paje",
     "usuario": "diego",
     "contraseña": "123",
     "correo": "dewd",
-    "rol": "Pasajero"
+    "rol": "Conductor"
   },
   {
     "nombre": "eeewwef",
@@ -50,5 +51,12 @@
     "contraseña": "123",
     "correo": "pepe@gmail.com",
     "rol": "Conductor"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "pedro",
+    "contraseña": "123",
+    "correo": "pedro@hal",
+    "rol": "Pasajero"
   }
 ]

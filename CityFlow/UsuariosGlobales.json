@@ -6,13 +6,13 @@
     "rol": "Pasajero"
   },
   {
-    "nombre": "fila",
-    "usuario": "fila",
+    "usuario": "vito",
     "contraseña": "123",
-    "correo": "keijdeijdje",
+    "correo": "ede",
     "rol": "Gestor"
   },
   {
+    "nombre": "paje",
     "usuario": "diego",
     "contraseña": "123",
     "correo": "dewd",
@@ -37,5 +37,26 @@
     "contraseña": "123",
     "correo": "papa",
     "rol": "Conductor"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "pedro",
+    "contraseña": "123",
+    "correo": "jdeijdeij",
+    "rol": "Gestor"
+  },
+  {
+    "nombre": "pepe de los pepes",
+    "usuario": "pepe",
+    "contraseña": "123",
+    "correo": "pepe@gmail.com",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "pedro",
+    "contraseña": "123",
+    "correo": "pedro@hal",
+    "rol": "Pasajero"
   }
 ]

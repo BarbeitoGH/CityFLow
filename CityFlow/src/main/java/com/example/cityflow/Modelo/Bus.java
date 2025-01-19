@@ -1,4 +1,4 @@
-package com.example.cityflow.Control;
+package com.example.cityflow.Modelo;
 
 public class Bus {
 
