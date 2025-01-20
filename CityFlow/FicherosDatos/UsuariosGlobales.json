@@ -58,5 +58,40 @@
     "contraseña": "123",
     "correo": "pedro@hal",
     "rol": "Pasajero"
+  },
+  {
+    "nombre": "weaweawe",
+    "usuario": "aweaweawe",
+    "contraseña": "eqawee",
+    "correo": "aweawea",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "awdawd",
+    "usuario": "awdawd",
+    "contraseña": "awdawd",
+    "correo": "wadawd",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "pedro",
+    "usuario": "gonzalesz",
+    "contraseña": "123",
+    "correo": "2w2e2",
+    "rol": "Conductor"
+  },
+  {
+    "nombre": "qwert",
+    "usuario": "ppp",
+    "contraseña": "123",
+    "correo": "wdwdw",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "awdad",
+    "usuario": "ppp3",
+    "contraseña": "123",
+    "correo": "ww",
+    "rol": "Pasajero"
   }
 ]

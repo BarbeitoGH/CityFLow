@@ -33,5 +33,12 @@
     "correo": "pepe@gmail.com",
     "usuario": "pepe",
     "ruta": 0
+  },
+  {
+    "nombre": "pedro",
+    "contraseña": "123",
+    "correo": "2w2e2",
+    "usuario": "gonzalesz",
+    "ruta": 0
   }
 ]

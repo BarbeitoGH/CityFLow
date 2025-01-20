@@ -10,5 +10,29 @@
     "nombre": "pedro",
     "contraseña": "123",
     "correo": "pedro@hal"
+  },
+  {
+    "usuario": "aweaweawe",
+    "nombre": "weaweawe",
+    "contraseña": "eqawee",
+    "correo": "aweawea"
+  },
+  {
+    "usuario": "awdawd",
+    "nombre": "awdawd",
+    "contraseña": "awdawd",
+    "correo": "wadawd"
+  },
+  {
+    "usuario": "ppp",
+    "nombre": "qwert",
+    "contraseña": "123",
+    "correo": "wdwdw"
+  },
+  {
+    "usuario": "ppp3",
+    "nombre": "awdad",
+    "contraseña": "123",
+    "correo": "ww"
   }
 ]

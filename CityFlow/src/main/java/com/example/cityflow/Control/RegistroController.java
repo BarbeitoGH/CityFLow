@@ -69,91 +69,89 @@ public class RegistroController {
 
     @FXML
     void registrarse(ActionEvent event) {
-        String usuario = this.usuariotext.getText();
-        String password = this.contrasenatext.getText();
-        String nombreyape = this.nombreyapetext.getText();
-        String correo=this.correotxt.getText();
-        String rol= this.jcombo.getValue();
+        String usuario = this.usuariotext.getText().trim();
+        String password = this.contrasenatext.getText().trim();
+        String nombreyape = this.nombreyapetext.getText().trim();
+        String correo = this.correotxt.getText().trim();
+        String rol = this.jcombo.getValue();
 
-        if(!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty()&& !correo.isEmpty()){
-            this.warninglbl2.setText(" ");
-            for (UsuarioGlobal u : h.getListaUsuariosGlobales()){
+        if (!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty() && !correo.isEmpty()) {
+            this.warninglbl2.setText("");
+
+            boolean usuarioExiste = false;
+            boolean correoExiste = false;
+
+            // Validar si ya existe el correo o usuario
+            for (UsuarioGlobal u : h.getListaUsuariosGlobales()) {
                 if (correo.equals(u.getCorreo())) {
-                    this.warninglbl2.setText("Correo ya existente");
-
-                }else if(usuario.equals(u.getUsuario())){
-                    this.warninglbl2.setText("Usuario ya existente");
+                    correoExiste = true;
+                    break;
                 }
-
-                else{
-                    UsuarioGlobal a= new UsuarioGlobal(nombreyape,usuario,password,correo,rol);
-                    h.getListaUsuariosGlobales().add(a);
-                    g.serializarArrayAJson(h.getListaUsuariosGlobales(),"FicherosDatos/UsuariosGlobales.json");
-
-                    switch (rol) {
-                        case "Pasajero":
-                            Usuario nuevo = new Usuario (nombreyape,usuario,password,correo);
-                            h.getListaUsuarios().add(nuevo);
-
-                            g.serializarArrayAJson(h.getListaUsuarios(),"FicherosDatos/Usuarios.json");
-                            break;
-
-                        case "Conductor":
-                            Conductor nuevo2 = new Conductor(nombreyape,usuario,password,correo);
-                            h.getListaConductores().add(nuevo2);
-
-                            g.serializarArrayAJson( h.getListaConductores(),"FicherosDatos/Conductores.json");
-
-
-                            break;
-
-                        case "Gestor":
-                            Gestor nuevo3 = new Gestor(nombreyape,usuario,password,correo);
-                            h.getListaGestores().add(nuevo3);
-
-                            g.serializarArrayAJson( h.getListaGestores(),"FicherosDatos/Gestores.json");
-                            break;
-
-                        default:
-
-                            break;
-                    }
-
-
-                    JOptionPane.showMessageDialog(null,"Te has registrado correctamente.");
-                    FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-                    LoginController controladorLogin = new LoginController();
-                    fxmlLoader.setController(controladorLogin);
-                    Parent root = null;
-                    try {
-                        root = (Parent)fxmlLoader.load();
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                    Stage stage = new Stage();
-                    stage.setScene(new Scene(root));
-                    // opcion 1: abro nueva ventana sin cerrar la actual
-                    //stage.initModality(Modality.WINDOW_MODAL);
-                    //stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
-                    // abro la nueva ventana
-                    stage.show();
-
-                    Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
-                    ventanaActual.close();
+                if (usuario.equals(u.getUsuario())) {
+                    usuarioExiste = true;
+                    break;
                 }
             }
 
+            if (correoExiste) {
+                this.warninglbl2.setText("Correo ya existente");
+            } else if (usuarioExiste) {
+                this.warninglbl2.setText("Usuario ya existente");
+            } else {
+                // Crear un nuevo UsuarioGlobal
+                UsuarioGlobal a = new UsuarioGlobal(nombreyape, usuario, password, correo, rol);
+                h.getListaUsuariosGlobales().add(a);
+                g.serializarArrayAJson(h.getListaUsuariosGlobales(), "FicherosDatos/UsuariosGlobales.json");
 
+                // Crear y guardar según el rol
+                switch (rol) {
+                    case "Pasajero":
+                        Usuario nuevo = new Usuario(nombreyape, usuario, password, correo);
+                        h.getListaUsuarios().add(nuevo);
+                        g.serializarArrayAJson(h.getListaUsuarios(), "FicherosDatos/Usuarios.json");
+                        break;
 
+                    case "Conductor":
+                        Conductor nuevo2 = new Conductor(nombreyape, usuario, password, correo);
+                        h.getListaConductores().add(nuevo2);
+                        g.serializarArrayAJson(h.getListaConductores(), "FicherosDatos/Conductores.json");
+                        break;
 
+                    case "Gestor":
+                        Gestor nuevo3 = new Gestor(nombreyape, usuario, password, correo);
+                        h.getListaGestores().add(nuevo3);
+                        g.serializarArrayAJson(h.getListaGestores(), "FicherosDatos/Gestores.json");
+                        break;
 
-        }else {
+                    default:
+                        break;
+                }
+
+                JOptionPane.showMessageDialog(null, "Te has registrado correctamente.");
+
+                // Abrir la ventana de inicio de sesión
+                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+                LoginController controladorLogin = new LoginController();
+                fxmlLoader.setController(controladorLogin);
+                Parent root = null;
+                try {
+                    root = fxmlLoader.load();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.show();
+
+                // Cerrar la ventana actual
+                Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
+                ventanaActual.close();
+            }
+        } else {
             this.warninglbl2.setText("Por favor, introduce credenciales válidas");
         }
-
-
     }
+
     @FXML
     void initialize() {
         jcombo.getItems().addAll("Pasajero", "Conductor", "Gestor");
