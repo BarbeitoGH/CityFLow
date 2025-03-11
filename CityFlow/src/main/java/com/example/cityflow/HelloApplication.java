@@ -79,7 +79,6 @@ public class HelloApplication extends Application {
         setListaUsuarios(gsonController.desserializarJsonAArrayUsuario());
         setListaConductores(gsonController.desserializarJsonAArrayConductor());
         setListaGestores(gsonController.desserializarJsonAArrayGestor());
-
         FXMLLoader   fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
         LoginController controladorLogin = new LoginController();
         fxmlLoader.setController(controladorLogin);

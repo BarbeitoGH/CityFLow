@@ -1,5 +1,10 @@
 [
   {
+    "asunto": "puñalada",
+    "descripcion": "sangre",
+    "linea": "Línea 2"
+  },
+  {
     "asunto": "ddd",
     "descripcion": "ddd",
     "linea": "Línea 1"
@@ -32,6 +37,11 @@
   {
     "asunto": "dwd",
     "descripcion": "wddwd",
+    "linea": "Línea 2"
+  },
+  {
+    "asunto": "Accidente en plaza del sol",
+    "descripcion": "Se ha producido un accidente en la plaza",
     "linea": "Línea 2"
   }
 ]

@@ -1,11 +1,12 @@
 [
   {
-    "usuario": "diego",
-    "nombre": "dioe",
-    "contraseña": "123",
-    "correo": "dewd"
+    "usuario": "jony",
+    "nombre": "juanandres",
+    "contraseña": "12345",
+    "correo": "jonyinthemoney@gmail.com"
   },
   {
+
     "usuario": "pedro",
     "nombre": "pedro",
     "contraseña": "123",
@@ -34,5 +35,36 @@
     "nombre": "awdad",
     "contraseña": "123",
     "correo": "ww"
+  },
+  {
+    "usuario": "yolyi",
+    "nombre": "Jorge",
+    "contraseña": "JDLP",
+    "correo": "yolyi333@gmail.com"
+  },
+  {
+    "usuario": "tomasin",
+    "nombre": "Tomas",
+    "contraseña": "tomasset",
+    "correo": "tomasin@gmail.com"
+  },
+  {
+    "usuario": "marietete",
+    "nombre": "mariete",
+    "contraseña": "marietolo",
+    "correo": "mariete@gmail.com"
+  },
+  {
+    "usuario": "babelit555",
+    "nombre": "babelito",
+    "contraseña": "berberecho45",
+    "correo": "babelito@gmail.com"
+  },
+  {
+    "usuario": "albertico",
+    "nombre": "alberto",
+    "contraseña": "wasonada27",
+    "correo": "berto@gmail.com"
+
   }
 ]

@@ -1,38 +1,32 @@
 [
   {
-    "nombre": "geg",
-    "usuario": "lol",
-    "contraseña": "12",
-    "correo": "eded"
+    "nombre": "Paula",
+    "usuario": "Paula",
+    "contraseña": "un10aestegrupo",
+    "correo": "lamejorprofe@gmail.com"
   },
   {
-    "nombre": "gttg",
-    "usuario": "jo",
-    "contraseña": "12",
-    "correo": "ed"
+    "nombre": "Jorgepel",
+    "usuario": "dragonSlayer33",
+    "contraseña": "dinnerbone",
+    "correo": "dragonSlayer33@gmail.com"
   },
   {
-    "nombre": "rcrc",
-    "usuario": "cris",
+    "nombre": "Bemposta",
+    "usuario": "C++programmer",
+    "contraseña": "galizamanda",
+    "correo": "fuxitivodopontedeRande"
+  },
+  {
+    "nombre": "Alfonso Vilchez",
+    "usuario": "PythonUserHater",
+    "contraseña": "C++Lover",
+    "correo": "PythonUsersHater@gmail.com"
+  },
+  {
+    "nombre": "OWS",
+    "usuario": "vitoo",
     "contraseña": "123",
-    "correo": "ww"
-  },
-  {
-    "nombre": "vtvt",
-    "usuario": "vito",
-    "contraseña": "123",
-    "correo": "ede"
-  },
-  {
-    "nombre": "edde",
-    "usuario": "joo",
-    "contraseña": "123",
-    "correo": "w2w"
-  },
-  {
-    "nombre": "pedro",
-    "usuario": "pedro",
-    "contraseña": "123",
-    "correo": "jdeijdeij"
+    "correo": "wss"
   }
 ]

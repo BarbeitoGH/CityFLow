@@ -5,11 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/VerSolicitudesController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/verSolicitudes.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/css/peticioens.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Conductores.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Gestores.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Gestores.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/Sugerencias.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Sugerencias.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FicherosDatos/Usuarios.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/Usuarios.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/UsuariosGlobales.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/Coordenadas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/Coordenadas.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserAforoUbi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserAforoUbi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,8 +32,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="CSS File" />
         <option value="FxmlFile" />
+        <option value="CSS File" />
         <option value="Class" />
       </list>
     </option>
@@ -60,7 +73,7 @@
     &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_directory_selection&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/0din/Desktop/IntelIJ projects/pii24-cityflow/CityFlow&quot;,
@@ -165,8 +178,22 @@
       <workItem from="1737244333344" duration="919000" />
       <workItem from="1737283745647" duration="183000" />
       <workItem from="1737252661764" duration="638000" />
-      <workItem from="1737322957438" duration="40000" />
-      <workItem from="1737323585533" duration="1467000" />
+      <workItem from="1737323108391" duration="3069000" />
+      <workItem from="1737486968638" duration="1258000" />
+      <workItem from="1737539404277" duration="990000" />
+      <workItem from="1737559728761" duration="1000" />
+      <workItem from="1737560084735" duration="441000" />
+      <workItem from="1737565410372" duration="1124000" />
+      <workItem from="1738607726373" duration="1267000" />
+      <workItem from="1738682336201" duration="1349000" />
+      <workItem from="1739809868368" duration="610000" />
+      <workItem from="1739813760238" duration="599000" />
+      <workItem from="1739819331139" duration="2371000" />
+      <workItem from="1739821719929" duration="1079000" />
+      <workItem from="1739890271652" duration="2084000" />
+      <workItem from="1740422098684" duration="646000" />
+      <workItem from="1740501988223" duration="4000" />
+      <workItem from="1740996395837" duration="13000" />
     </task>
     <servers />
   </component>
@@ -181,7 +208,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/LoginController.java</url>
-          <line>76</line>
+          <line>80</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
@@ -195,8 +222,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java</url>
-          <line>76</line>
-          <properties class="com.example.cityflow.Control.ConductorController" method="initialize">
+          <line>81</line>
+          <properties class="com.example.cityflow.Control.ConductorController">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>

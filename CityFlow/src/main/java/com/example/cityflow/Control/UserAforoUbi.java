@@ -1,6 +1,6 @@
 package com.example.cityflow.Control;
-import com.example.cityflow.*;
 import com.example.cityflow.Modelo.Bus;
+import com.example.cityflow.Modelo.Coordenadas;
 import com.sothawo.mapjfx.Coordinate;
 import com.sothawo.mapjfx.MapType;
 import com.sothawo.mapjfx.MapView;
@@ -10,8 +10,6 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 
-import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;

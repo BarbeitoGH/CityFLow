@@ -16,5 +16,13 @@
   {
     "lugar": "fesef",
     "motivo": "sefsef"
+  },
+  {
+    "lugar": "Plaza del Sol",
+    "motivo": "Se ha producido un accidente en medio de la plaza del sol"
+  },
+  {
+    "lugar": "villa",
+    "motivo": "mucha gnte"
   }
 ]
