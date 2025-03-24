@@ -2,10 +2,7 @@ package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
 
-import com.example.cityflow.Modelo.Conductor;
-import com.example.cityflow.Modelo.Gestor;
-import com.example.cityflow.Modelo.Usuario;
-import com.example.cityflow.Modelo.UsuarioGlobal;
+import com.example.cityflow.Modelo.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -63,6 +60,8 @@ public class RegistroController {
     @FXML
     private Label regreso;
 
+    private ConexionBBDD c = new ConexionBBDD();
+
     private HelloApplication h;
     private UsuarioGlobal u;
     GsonController g = new GsonController();
@@ -106,6 +105,7 @@ public class RegistroController {
                 // Crear y guardar según el rol
                 switch (rol) {
                     case "Pasajero":
+                        c.agregarUsuario(usuario,nombreyape,correo,rol);
                         Usuario nuevo = new Usuario(nombreyape, usuario, password, correo);
                         h.getListaUsuarios().add(nuevo);
                         g.serializarArrayAJson(h.getListaUsuarios(), "FicherosDatos/Usuarios.json");

@@ -158,5 +158,82 @@
     "contraseña": "123",
     "correo": "wss",
     "rol": "Gestor"
+  },
+  {
+    "nombre": "joselillo",
+    "usuario": "jj",
+    "contraseña": "123",
+    "correo": "joselillo@inditex.es",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "dani",
+    "usuario": "danilo",
+    "contraseña": "123",
+    "correo": "dani@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "Danilo Pereira",
+    "usuario": "danilillo",
+    "contraseña": "123",
+    "correo": "danilo@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "Daniel Juarez",
+    "usuario": "Deivi",
+    "contraseña": "123",
+    "correo": "daniii@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "julian",
+    "usuario": "julicantero",
+    "contraseña": "123",
+    "correo": "julian@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "joselil",
+    "usuario": "liljose",
+    "contraseña": "123",
+    "correo": "liljose@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "jorgedlp",
+    "usuario": "jorgepete",
+    "contraseña": "123",
+    "correo": "jorgpt@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "jorgetin",
+    "usuario": "jorgete",
+    "contraseña": "123",
+    "correo": "jorgeete@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "dejekjo",
+    "usuario": "ewKLDHWIE",
+    "contraseña": "123",
+    "correo": "WEWE@GMAIL.COM",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "e3e3",
+    "usuario": "getp",
+    "contraseña": "123",
+    "correo": "tomasnicolassuarez@gmail.com",
+    "rol": "Pasajero"
+  },
+  {
+    "nombre": "Josetomas",
+    "usuario": "josetorrrr",
+    "contraseña": "123",
+    "correo": "joseto@gmail.com",
+    "rol": "Pasajero"
   }
 ]

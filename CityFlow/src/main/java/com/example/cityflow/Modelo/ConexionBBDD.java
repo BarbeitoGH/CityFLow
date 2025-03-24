@@ -3,27 +3,27 @@ package com.example.cityflow.Modelo;
 import java.sql.*;
 
 public class ConexionBBDD {
-    private static final String URL = "jdbc:mariadb://195.235.211.197/test";
-    private static final String USER = "root";
-    private static final String PASS = "";
+    private static final String URL = "jdbc:mariadb://195.235.211.197/pii2_Cityflow";
+    private static final String USER = "pii2_Cityflow";
+    private static final String PASS = "secure_password" ;
 
     private Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
     // Agregar usuario
-    public boolean agregarUsuario(String usuario, String nombre, String contraseña, String correo, String rol) {
-        String sql = "INSERT INTO Usuarios (usuario, nombre, contraseña, correo, rol) VALUES (?, ?, ?, ?, ?)";
+    public boolean agregarUsuario(String usuario, String nombre, String correo, String rol) {
+        String sql = "INSERT INTO usuarioglobal (usuario, rol, nombre, correo) VALUES (?, ?, ?, ?)";
         Connection conn = null;
         PreparedStatement pstmt = null;
         try {
             conn = conectar();
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, usuario);
-            pstmt.setString(2, nombre);
-            pstmt.setString(3, contraseña);
+            pstmt.setString(2, rol);
+            pstmt.setString(3, nombre);
             pstmt.setString(4, correo);
-            pstmt.setString(5, rol);
+
             pstmt.executeUpdate();
             return true;
         } catch (SQLException e) {
@@ -38,6 +38,8 @@ public class ConexionBBDD {
             }
         }
     }
+
+
 
     // Modificar usuario
     public boolean modificarUsuario(String usuario, String nuevoNombre, String nuevaContraseña, String nuevoCorreo, String nuevoRol) {
