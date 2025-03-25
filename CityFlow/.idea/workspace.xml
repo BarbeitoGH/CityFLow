@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/lib/mariadb-java-client-2.6.0.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -183,6 +179,7 @@
       <workItem from="1742237894859" duration="265000" />
       <workItem from="1742238449361" duration="2788000" />
       <workItem from="1742308861734" duration="575000" />
+      <workItem from="1742415477646" duration="307000" />
     </task>
     <servers />
   </component>
