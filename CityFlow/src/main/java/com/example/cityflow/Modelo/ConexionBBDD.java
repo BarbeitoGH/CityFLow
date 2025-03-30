@@ -2,32 +2,226 @@ package com.example.cityflow.Modelo;
 
 import java.sql.*;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+
 public class ConexionBBDD {
     private static final String URL = "jdbc:mariadb://195.235.211.197/pii2_Cityflow";
     private static final String USER = "pii2_Cityflow";
-    private static final String PASS = "secure_password" ;
+    private static final String PASS = "secure_password";
+
+    private int id;
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void logout() {
+        this.id = 0;
+    }
 
     private Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
-    // Agregar usuario
-    public boolean agregarUsuario(String usuario, String nombre, String correo, String rol) {
-        String sql = "INSERT INTO usuarioglobal (usuario, rol, nombre, correo) VALUES (?, ?, ?, ?)";
+    // ✅ Agregar usuario correctamente con RETURN_GENERATED_KEYS
+    public boolean agregarUsuario(String usuario, String nombre, String correo, String rol, String contraseña) {
+        String sqlUsuario = "INSERT INTO usuarioglobal (usuario, rol, nombre, correo) VALUES (?, ?, ?, ?)";
+        String sqlLogin = "INSERT INTO login (id_usuario, contraseña) VALUES (?, ?)";
+
+        Connection conn = null;
+        PreparedStatement pstmtUsuario = null;
+        PreparedStatement pstmtLogin = null;
+        ResultSet rs = null;
+
+        try {
+            conn = conectar();
+            conn.setAutoCommit(false); // 🔒 Transacción
+
+            pstmtUsuario = conn.prepareStatement(sqlUsuario, Statement.RETURN_GENERATED_KEYS);
+            pstmtUsuario.setString(1, usuario);
+            pstmtUsuario.setString(2, rol);
+            pstmtUsuario.setString(3, nombre);
+            pstmtUsuario.setString(4, correo);
+            pstmtUsuario.executeUpdate();
+
+            rs = pstmtUsuario.getGeneratedKeys();
+            int idUsuario = -1;
+            if (rs.next()) {
+                idUsuario = rs.getInt(1);
+            } else {
+                throw new SQLException("No se pudo obtener el ID generado.");
+            }
+
+            pstmtLogin = conn.prepareStatement(sqlLogin);
+            pstmtLogin.setInt(1, idUsuario);
+            pstmtLogin.setString(2, contraseña);
+            pstmtLogin.executeUpdate();
+
+            conn.commit();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error al agregar usuario: " + e.getMessage());
+            try {
+                if (conn != null) conn.rollback();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            return false;
+
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (pstmtUsuario != null) pstmtUsuario.close();
+                if (pstmtLogin != null) pstmtLogin.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    // ✅ Verificar contraseña
+    public boolean verificarContraseña(String usuario, String contraseña) {
+        String sqlGetUserId = "SELECT id FROM usuarioglobal WHERE usuario = ?";
+        String sqlCheckLogin = "SELECT * FROM login WHERE id_usuario = ? AND contraseña = ?";
+
+        Connection conn = null;
+        PreparedStatement pstmtUserId = null;
+        PreparedStatement pstmtLogin = null;
+        ResultSet rsUserId = null;
+        ResultSet rsLogin = null;
+
+        try {
+            conn = conectar();
+
+            pstmtUserId = conn.prepareStatement(sqlGetUserId);
+            pstmtUserId.setString(1, usuario);
+            rsUserId = pstmtUserId.executeQuery();
+
+            if (rsUserId.next()) {
+                int userId = rsUserId.getInt("id");
+
+                pstmtLogin = conn.prepareStatement(sqlCheckLogin);
+                pstmtLogin.setInt(1, userId);
+                pstmtLogin.setString(2, contraseña);
+                rsLogin = pstmtLogin.executeQuery();
+
+                if (rsLogin.next()) {
+                    setId(userId);
+                    return true;
+                }
+            }
+            return false;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error durante la verificación: " + e.getMessage());
+            return false;
+
+        } finally {
+            try {
+                if (rsLogin != null) rsLogin.close();
+                if (rsUserId != null) rsUserId.close();
+                if (pstmtLogin != null) pstmtLogin.close();
+                if (pstmtUserId != null) pstmtUserId.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    // ✅ Obtener datos completos de un usuario
+    public UsuarioGlobal obtenerUsuario(String username) {
+        String sql = """
+                SELECT u.nombre, u.usuario, l.contraseña, u.correo, u.rol
+                FROM usuarioglobal u
+                JOIN login l ON u.id = l.id_usuario
+                WHERE u.usuario = ?""";
+
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = conectar();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, username);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return new UsuarioGlobal(
+                        rs.getString("nombre"),
+                        rs.getString("usuario"),
+                        rs.getString("contraseña"),
+                        rs.getString("correo"),
+                        rs.getString("rol")
+                );
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener usuario: " + e.getMessage());
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        return null;
+    }
+
+    // ✅ Petición de bus
+    public boolean pedirBus(String motivo, String lugar) {
+        String sql = "INSERT INTO peticion (id_usuario, motivo, lugar) VALUES (?, ?, ?)";
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            conn = conectar();
+            pstmt = conn.prepareStatement(sql);
+
+            pstmt.setInt(1, id);
+            pstmt.setString(2, motivo);
+            pstmt.setString(3, lugar);
+            pstmt.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error al pedir bus: " + e.getMessage());
+            return false;
+
+        } finally {
+            try {
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public boolean agregarSugerencia(String linea, String asunto, String descripcion) {
+        String sql = "INSERT INTO sugin(id_usuario, linea, asunto, descripcion ) VALUES (?, ?, ?, ?)";
+        String foranea = "SELECT * FROM usuarioglobal WHERE linea = usuario";
         Connection conn = null;
         PreparedStatement pstmt = null;
         try {
             conn = conectar();
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, usuario);
-            pstmt.setString(2, rol);
-            pstmt.setString(3, nombre);
-            pstmt.setString(4, correo);
+            pstmt.setInt(1, id);
+            pstmt.setString(2, linea);
+            pstmt.setString(3, asunto);
+            pstmt.setString(4, descripcion);
+
 
             pstmt.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.err.println("Error al agregar usuario: " + e.getMessage());
+            System.err.println("Error al agregar sugerencia: " + e.getMessage());
             return false;
         } finally {
             try {
@@ -40,86 +234,125 @@ public class ConexionBBDD {
     }
 
 
+    public ObservableList<Incidencia> listarIncidencias() {
+        ObservableList<Incidencia> lista = FXCollections.observableArrayList();
 
-    // Modificar usuario
-    public boolean modificarUsuario(String usuario, String nuevoNombre, String nuevaContraseña, String nuevoCorreo, String nuevoRol) {
-        String sql = "UPDATE Usuarios SET nombre = ?, contraseña = ?, correo = ?, rol = ? WHERE usuario = ?";
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        try {
-            conn = conectar();
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, nuevoNombre);
-            pstmt.setString(2, nuevaContraseña);
-            pstmt.setString(3, nuevoCorreo);
-            pstmt.setString(4, nuevoRol);
-            pstmt.setString(5, usuario);
-            int filasAfectadas = pstmt.executeUpdate();
-            return filasAfectadas > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al modificar usuario: " + e.getMessage());
-            return false;
-        } finally {
-            try {
-                if (pstmt != null) pstmt.close();
-                if (conn != null) conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
+        // Consideramos incidencia si 'linea' no es NULL y además no es la cadena "null"
+        String sql = "SELECT * FROM sugin WHERE linea IS NOT NULL AND linea <> 'null'";
 
-    // Eliminar usuario
-    public boolean eliminarUsuario(String usuario) {
-        String sql = "DELETE FROM Usuarios WHERE usuario = ?";
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        try {
-            conn = conectar();
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, usuario);
-            int filasAfectadas = pstmt.executeUpdate();
-            return filasAfectadas > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al eliminar usuario: " + e.getMessage());
-            return false;
-        } finally {
-            try {
-                if (pstmt != null) pstmt.close();
-                if (conn != null) conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
-    // Consultar usuarios
-    public void consultarUsuarios() {
-        String sql = "SELECT * FROM Usuarios";
-        Connection conn = null;
-        Statement stmt = null;
-        ResultSet rs = null;
-        try {
-            conn = conectar();
-            stmt = conn.createStatement();
-            rs = stmt.executeQuery(sql);
             while (rs.next()) {
-                System.out.println("ID: " + rs.getInt("id")
-                        + ", Usuario: " + rs.getString("usuario")
-                        + ", Nombre: " + rs.getString("nombre")
-                        + ", Correo: " + rs.getString("correo")
-                        + ", Rol: " + rs.getString("rol"));
+                int idSugerencia = rs.getInt("id_sugerencia");
+                int idUsuario = rs.getInt("id_usuario");
+                String linea = rs.getString("linea");
+                String asunto = rs.getString("asunto");
+                String descripcion = rs.getString("descripcion");
+
+                Incidencia inc = new Incidencia(idSugerencia, idUsuario, linea, asunto, descripcion);
+                lista.add(inc);
             }
         } catch (SQLException e) {
-            System.err.println("Error al consultar usuarios: " + e.getMessage());
-        } finally {
-            try {
-                if (rs != null) rs.close();
-                if (stmt != null) stmt.close();
-                if (conn != null) conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
+            e.printStackTrace();
+        }
+        return lista;
+    }
+
+
+    public ObservableList<Sugerencia> listarSugerencias() {
+        ObservableList<Sugerencia> lista = FXCollections.observableArrayList();
+
+        // Consulta para filas donde 'linea' tenga el valor "null"
+        String sql = "SELECT * FROM sugin WHERE linea = 'null'";
+
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                int idSugerencia = rs.getInt("id_sugerencia");
+                int idUsuario = rs.getInt("id_usuario");
+                String asunto = rs.getString("asunto");
+                String descripcion = rs.getString("descripcion");
+
+                Sugerencia sug = new Sugerencia(idSugerencia, idUsuario, asunto, descripcion);
+                lista.add(sug);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return lista;
+    }
+
+    public ObservableList<Peticion> listarPeticiones() {
+        ObservableList<Peticion> lista = FXCollections.observableArrayList();
+
+        String sql = "SELECT * FROM peticion";
+
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                int idP = rs.getInt("id_peticion");
+                int idU = rs.getInt("id_usuario");
+                String motivo = rs.getString("motivo");
+                String lugar = rs.getString("lugar");
+
+                Peticion pet = new Peticion(idP, idU, motivo, lugar);
+                lista.add(pet);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return lista;
+    }
+
+    // Elimina una incidencia (fila en 'sugin' donde 'linea' tiene un valor real)
+    public boolean eliminarIncidencia(int idSugerencia) {
+        // Se elimina si 'linea' no es nulo y además no es la cadena "null"
+        String sql = "DELETE FROM sugin WHERE id_sugerencia = ? AND linea IS NOT NULL AND linea <> 'null'";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, idSugerencia);
+            int affected = pstmt.executeUpdate();
+            return affected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
     }
+
+    // Elimina una sugerencia (fila en 'sugin' donde 'linea' es la cadena "null")
+    public boolean eliminarSugerencia(int idSugerencia) {
+        String sql = "DELETE FROM sugin WHERE id_sugerencia = ? AND linea = 'null'";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, idSugerencia);
+            int affected = pstmt.executeUpdate();
+            return affected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Elimina una petición (fila en 'peticion')
+    public boolean eliminarPeticion(int idPeticion) {
+        String sql = "DELETE FROM peticion WHERE id_peticion = ?";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, idPeticion);
+            int affected = pstmt.executeUpdate();
+            return affected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
+
 }

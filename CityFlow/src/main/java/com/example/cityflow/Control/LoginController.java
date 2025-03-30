@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.Usuario;
 import com.example.cityflow.Control.*;
 import com.example.cityflow.Modelo.UsuarioGlobal;
@@ -72,108 +73,80 @@ public class LoginController {
         }
 
     }
-    @FXML
-    void login (ActionEvent event){
-        try{
+
+@FXML
+    void login(ActionEvent event) {
+        try {
             String username = this.usuariotext.getText();
             String password = this.contraseñatext.getText();
             if (!username.isEmpty() && !password.isEmpty()) {
                 this.warninglbl.setText("");
-                //GsonController gsonController = new GsonController();
-                for (UsuarioGlobal u : h.getListaUsuariosGlobales()){
-                    if (username.equals(u.getUsuario()) && password.equals(u.getContraseña())){
-                        String opcion = u.getRol();
+                ConexionBBDD b = new ConexionBBDD();
 
+                if (b.verificarContraseña(username, password)) {
+                    // 1. Obtener los datos del usuario desde la base de datos
+                    UsuarioGlobal u = b.obtenerUsuario(username);
 
-                        switch (opcion) {
+                    if (u != null) {
+                        System.out.println("Usuario autenticado: " + u.getNombre());
 
+                        FXMLLoader fxmlLoader;
+                        Parent root = null;
+                        Stage stage = new Stage();
+
+                        // 2. Abrir la vista según el rol del usuario
+                        switch (u.getRol()) {
                             case "Pasajero":
-                                UserController usercontrolador = new UserController();
-                                usercontrolador.setUsuarioGlobal(u);
-                                System.out.println(u.getNombre());
-
-                                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/usuario-view.fxml"));
-
-                                fxmlLoader.setController(usercontrolador);
-                                Parent root = null;
-                                try {
-                                    root = fxmlLoader.load();
-                                } catch (IOException e) {
-                                    throw new RuntimeException(e);
-                                }
-                                Stage stage = new Stage();
-                                stage.setScene(new Scene(root));
-                                stage.show();
-
-                                // Cierra la ventana actual
-                                Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                                ventanaActual.close();
-
+                                UserController userControlador = new UserController();
+                                userControlador.setUsuarioGlobal(u,b);
+                                fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/usuario-view.fxml"));
+                                fxmlLoader.setController(userControlador);
                                 break;
 
                             case "Conductor":
-                                FXMLLoader fxmlLoader2 = new FXMLLoader(HelloApplication.class.getResource("Vista/conductor-view.fxml"));
-                                ConductorController ConductorControlador = new ConductorController();
-                                ConductorControlador.setUsuarioGlobal(u);
-                                fxmlLoader2.setController(ConductorControlador);
-                                Parent root2 = null;
-                                try {
-                                    root2 = fxmlLoader2.load();
-                                } catch (IOException e) {
-                                    throw new RuntimeException(e);
-                                }
-                                Stage stage2 = new Stage();
-                                stage2.setScene(new Scene(root2));
-                                stage2.show();
-
-                                // Cierra la ventana actual
-                                Stage ventanaActual2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                                ventanaActual2.close();
-
+                                ConductorController conductorControlador = new ConductorController();
+                                conductorControlador.setUsuarioGlobal(u,b);
+                                fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/conductor-view.fxml"));
+                                fxmlLoader.setController(conductorControlador);
                                 break;
 
                             case "Gestor":
-                                FXMLLoader fxmlLoader3 = new FXMLLoader(HelloApplication.class.getResource("Vista/gestor-view.fxml"));
-                                GestorController gestorcontrolador = new GestorController();
-                                gestorcontrolador.setUsuarioGlobal(u);
-                                fxmlLoader3.setController(gestorcontrolador);
-                                Parent root3 = null;
-                                try {
-                                    root3 = fxmlLoader3.load();
-                                } catch (IOException e) {
-                                    throw new RuntimeException(e);
-                                }
-                                Stage stage3 = new Stage();
-                                stage3.setScene(new Scene(root3));
-                                stage3.show();
-
-                                // Cierra la ventana actual
-                                Stage ventanaActual3 = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                                ventanaActual3.close();
-
+                                GestorController gestorControlador = new GestorController();
+                                gestorControlador.setUsuarioGlobal(u,b);
+                                fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/gestor-view.fxml"));
+                                fxmlLoader.setController(gestorControlador);
                                 break;
 
                             default:
-                                this.warninglbl.setText("Credenciales incorrectas");
-                                break;
+                                this.warninglbl.setText("Rol desconocido");
+                                return;
                         }
 
+                        try {
+                            root = fxmlLoader.load();
+                            stage.setScene(new Scene(root));
+                            stage.show();
 
+                            // Cierra la ventana actual
+                            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                            ventanaActual.close();
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    } else {
+                        this.warninglbl.setText("Error al obtener datos del usuario.");
                     }
-                    else{
-                        this.warninglbl.setText("Credenciales incorrectas");
-                    }
+                } else {
+                    this.warninglbl.setText("Credenciales incorrectas");
                 }
-
-
-
-            } else{
+            } else {
                 this.warninglbl.setText("Introduce tus credenciales");
             }
-        }catch (Exception var6) {
-            System.out.print(var6);
+        } catch (Exception e) {
+            System.out.print(e);
         }
     }
+
 
     @FXML
     void biografia(MouseEvent event) {

@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 import com.example.cityflow.Control.UsuarioVerRutaController;
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
@@ -57,10 +58,11 @@ public class UserController {
 
     private UsuarioGlobal a;
 
+    private ConexionBBDD base;
 
-
-    public void setUsuarioGlobal(UsuarioGlobal b) {
+    public void setUsuarioGlobal(UsuarioGlobal b, ConexionBBDD base) {
         a = b;
+        this.base = base;
     }
     @FXML
     void initialize(){
@@ -100,6 +102,7 @@ public class UserController {
 
         FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaSugerencia-view.fxml"));
         SugerenciaController controlador = new SugerenciaController();
+        controlador.setConexionBBDD(base);
         fxmlLoader.setController(controlador);
         Parent root = (Parent)fxmlLoader.load();
         Stage stage = new Stage();
@@ -123,7 +126,7 @@ public class UserController {
     void verPerfil(MouseEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
         VerPerfilController controladorLogin = new VerPerfilController();
-        controladorLogin.setUsuarioGlobal(this.a);
+        controladorLogin.setUsuarioGlobal(this.a,base);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {

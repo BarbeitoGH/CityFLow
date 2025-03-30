@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.Sugerencia;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -35,13 +36,18 @@ public class SugerenciaController {
 
         @FXML
         private Label warningLbl;
-        GsonController g = new GsonController();
+
+        private ConexionBBDD base;
+
+        public void setConexionBBDD(ConexionBBDD base) {
+            this.base = base;
+        }
         @FXML
         void enviarSugerencia(ActionEvent event) {
 
             String asunto = asuntoTxt.getText();
             String descripcion = descripciónTxt.getText();
-            Vector<Sugerencia> listaSugerencias = g.desserializarJsonAArraySugerencia();
+
 
 
             if(asunto.isEmpty() || descripcion.isEmpty()){
@@ -50,9 +56,9 @@ public class SugerenciaController {
             }else{
                 warningLbl.setText("");
                 Sugerencia s = new Sugerencia(asunto,descripcion);
-                listaSugerencias.add(s);
+                base.agregarSugerencia("null",asunto,descripcion);
                 JOptionPane.showMessageDialog(null,"Sugerencia registrada correctamente.");
-                g.serializarArrayAJson(listaSugerencias,"FicherosDatos/Sugerencias.json");
+
                 Stage ventanaActual = (Stage) descripciónTxt.getScene().getWindow();
                 ventanaActual.close();
 

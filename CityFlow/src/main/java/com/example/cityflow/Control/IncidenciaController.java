@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.Estructuras.ListaEnlazada;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.Incidencia;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,6 +26,12 @@ public class IncidenciaController {
     private Button enviarBtn;
 
     private ListaEnlazada<Incidencia> lista;
+
+    private ConexionBBDD base;
+
+    public void setConexionBBDD(ConexionBBDD base) {
+        this.base = base;
+    }
 
     @FXML
     public void initialize() {
@@ -53,12 +60,11 @@ public class IncidenciaController {
 
         // Crear una nueva incidencia
         Incidencia incidencia = new Incidencia(asunto, descripcion, lineaSeleccionada);
-        lista.insert(incidencia);
 
-        // Guardar la incidencia en JSON
-        GsonController g = new GsonController();
-        g.serializarListaAJson(lista, "FicherosDatos/Incidencias.json");
 
+        // Guardar la incidencia en BBDD
+
+        base.agregarSugerencia(lineaSeleccionada,asunto,descripcion);
         // Mostrar confirmación
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Incidencia Registrada");

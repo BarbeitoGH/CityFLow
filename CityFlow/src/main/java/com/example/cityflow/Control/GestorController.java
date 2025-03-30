@@ -2,6 +2,7 @@ package com.example.cityflow.Control;
 
 import com.example.cityflow.Estructuras.ListaEnlazada;
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import com.jfoenix.controls.JFXHamburger;
 import javafx.event.ActionEvent;
@@ -39,9 +40,11 @@ public class GestorController {
     private Button solicitudes;
 
     private UsuarioGlobal a;
+    private ConexionBBDD base;
 
-    public void setUsuarioGlobal(UsuarioGlobal b) {
+    public void setUsuarioGlobal(UsuarioGlobal b,ConexionBBDD base) {
         a = b;
+        this.base= base;
     }
     @FXML
     void initialize(){
@@ -73,7 +76,7 @@ public class GestorController {
     void regresar(MouseEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
         VerPerfilController controladorLogin = new VerPerfilController();
-        controladorLogin.setUsuarioGlobal(this.a);
+        controladorLogin.setUsuarioGlobal(this.a,base);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {
@@ -112,8 +115,8 @@ public class GestorController {
     void estadisticas(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/gestor-estadisticas.fxml"));
-            VerSolicitudesController usuarioVerUbi = new VerSolicitudesController();
-            fxmlLoader.setController(usuarioVerUbi);
+            EstadisticasController estadisticas = new EstadisticasController();
+            fxmlLoader.setController(estadisticas);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
@@ -130,22 +133,28 @@ public class GestorController {
     @FXML
     void solicitudes(ActionEvent event) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/verSolicitudes.fxml"));
-            EstadisticasController usuarioVerUbi = new EstadisticasController();
-            fxmlLoader.setController(usuarioVerUbi);
-            Parent root = (Parent)fxmlLoader.load();
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/verSolicitudes.fxml"));
+            // Instancia el controlador y lo asigna al FXMLLoader
+            VerSolicitudesController controller = new VerSolicitudesController();
+            fxmlLoader.setController(controller);
+            Parent root = fxmlLoader.load();
+
+            // Primero, se inyecta la información necesaria
+            controller.setUsuarioGlobal(a, base);
+            // Ahora que ya se ha establecido 'base', se pueden cargar los datos
+            controller.cargarTablas();
+
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
-            // opcion 1: abro nueva ventana sin cerrar la actual
             stage.initModality(Modality.WINDOW_MODAL);
-            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
-
+            stage.initOwner(((Node) event.getSource()).getScene().getWindow());
             stage.show();
 
-        } catch (Exception var6) {
-            System.out.print(var6);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
+
 
 
 

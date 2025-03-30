@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -48,9 +49,11 @@ public class VerPerfilController {
     private Label lblrol;
 
     private UsuarioGlobal a;
+    private ConexionBBDD base;
 
-    public void setUsuarioGlobal(UsuarioGlobal b) {
+    public void setUsuarioGlobal(UsuarioGlobal b, ConexionBBDD base) {
         a = b;
+        this.base = base;
     }
     @FXML
     void initialize(){
@@ -69,7 +72,7 @@ public class VerPerfilController {
     void editarPerfil(ActionEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/editar-perfil.fxml"));
         editarPerfilController b = new editarPerfilController();
-        b.setUsuarioGlobal(this.a);
+        b.setUsuarioGlobal(this.a,base);
         fxmlLoader.setController(b);
         Parent root = null;
         try {
@@ -96,19 +99,19 @@ public class VerPerfilController {
             ruta = "Vista/usuario-view.fxml";
             fxmlLoader = new FXMLLoader(HelloApplication.class.getResource(ruta));
             UserController controladorUsuario = new UserController(); // Cambiar al controlador correcto
-            controladorUsuario.setUsuarioGlobal(this.a);
+            controladorUsuario.setUsuarioGlobal(this.a,base);
             fxmlLoader.setController(controladorUsuario);
         } else if (a.getRol().equals("Conductor")) {
             ruta = "Vista/conductor-view.fxml";
             fxmlLoader = new FXMLLoader(HelloApplication.class.getResource(ruta));
             ConductorController controladorConductor = new ConductorController(); // Cambiar al controlador correcto
-            controladorConductor.setUsuarioGlobal(this.a);
+            controladorConductor.setUsuarioGlobal(this.a,base);
             fxmlLoader.setController(controladorConductor);
         } else {
             ruta = "Vista/gestor-view.fxml";
             fxmlLoader = new FXMLLoader(HelloApplication.class.getResource(ruta));
             GestorController controladorGestor = new GestorController(); // Cambiar al controlador correcto
-            controladorGestor.setUsuarioGlobal(this.a);
+            controladorGestor.setUsuarioGlobal(this.a,base);
             fxmlLoader.setController(controladorGestor);
         }
 

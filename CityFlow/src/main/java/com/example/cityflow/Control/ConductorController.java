@@ -1,6 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 
 import com.jfoenix.controls.JFXHamburger;
@@ -65,12 +66,14 @@ public class ConductorController {
     private boolean isMenuOpen = false;
 
 
-    public void setUsuarioGlobal(UsuarioGlobal b) {
+    public void setUsuarioGlobal(UsuarioGlobal b,ConexionBBDD base) {
         a = b;
+        this.base= base;
     }
 
     private List<Marker> marcadores = new ArrayList<>(); // Lista para almacenar marcadores
     private boolean marcadoresAgregados = false;
+    private ConexionBBDD base;
 
 
     @FXML
@@ -142,6 +145,7 @@ public class ConductorController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaIncidencia-view.fxml"));
             IncidenciaController controladorIncidencia = new IncidenciaController();
+            controladorIncidencia.setConexionBBDD(base);
             fxmlLoader.setController(controladorIncidencia);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
@@ -174,6 +178,7 @@ public class ConductorController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/pantallaPedirBus-view.fxml"));
             PedirBusController controladorPedirBus = new PedirBusController();
+            controladorPedirBus.setUsuarioGlobal(a,base);
             fxmlLoader.setController(controladorPedirBus);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
@@ -209,7 +214,7 @@ public class ConductorController {
     void verPerfil(MouseEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
         VerPerfilController controladorLogin = new VerPerfilController();
-        controladorLogin.setUsuarioGlobal(this.a);
+        controladorLogin.setUsuarioGlobal(this.a,base);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {

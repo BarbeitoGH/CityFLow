@@ -105,22 +105,23 @@ public class RegistroController {
                 // Crear y guardar según el rol
                 switch (rol) {
                     case "Pasajero":
-                        c.agregarUsuario(usuario,nombreyape,correo,rol);
+                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
                         Usuario nuevo = new Usuario(nombreyape, usuario, password, correo);
-                        h.getListaUsuarios().add(nuevo);
-                        g.serializarArrayAJson(h.getListaUsuarios(), "FicherosDatos/Usuarios.json");
+
                         break;
 
                     case "Conductor":
+                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
                         Conductor nuevo2 = new Conductor(nombreyape, usuario, password, correo);
                         h.getListaConductores().add(nuevo2);
-                        g.serializarArrayAJson(h.getListaConductores(), "FicherosDatos/Conductores.json");
+
                         break;
 
                     case "Gestor":
+                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
                         Gestor nuevo3 = new Gestor(nombreyape, usuario, password, correo);
                         h.getListaGestores().add(nuevo3);
-                        g.serializarArrayAJson(h.getListaGestores(), "FicherosDatos/Gestores.json");
+
                         break;
 
                     default:

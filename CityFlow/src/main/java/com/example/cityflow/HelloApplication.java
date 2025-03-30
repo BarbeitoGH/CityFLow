@@ -74,11 +74,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         GsonController gsonController = new GsonController();
 
-        // Deserializamos las listas desde los archivos JSON
-        setListaUsuariosGlobales(gsonController.desserializarJsonAArrayUsuarioGlobales());
-        setListaUsuarios(gsonController.desserializarJsonAArrayUsuario());
-        setListaConductores(gsonController.desserializarJsonAArrayConductor());
-        setListaGestores(gsonController.desserializarJsonAArrayGestor());
+
         FXMLLoader   fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
         LoginController controladorLogin = new LoginController();
         fxmlLoader.setController(controladorLogin);

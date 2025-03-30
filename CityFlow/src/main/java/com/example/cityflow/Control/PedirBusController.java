@@ -1,6 +1,8 @@
 package com.example.cityflow.Control;
 
+import com.example.cityflow.Modelo.ConexionBBDD;
 import com.example.cityflow.Modelo.Peticion;
+import com.example.cityflow.Modelo.UsuarioGlobal;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,7 +11,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import javax.swing.*;
-import java.util.Vector;
 
 public class PedirBusController {
 
@@ -31,7 +32,8 @@ public class PedirBusController {
     @FXML
     private Label warningLbl;
 
-    private GsonController gsonController = new GsonController();
+    ConexionBBDD base;
+    UsuarioGlobal a ;
 
     @FXML
     void enviar(ActionEvent event) {
@@ -40,14 +42,20 @@ public class PedirBusController {
         if (lugar.isEmpty() || motivo.isEmpty()) {
             warningLbl.setText("Por favor, completa todos los campos antes de enviar.");
             return;
+        }else{
+            warningLbl.setText("");
+            Peticion nuevaPeticion = new Peticion(lugar, motivo);
+            base.pedirBus(motivo,lugar);
+            JOptionPane.showMessageDialog(null, "Petición registrada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            Stage ventanaActual = (Stage) enviarBtn.getScene().getWindow();
+            ventanaActual.close();
         }
-        warningLbl.setText("");
-        Vector<Peticion> listaPeticiones = gsonController.desserializarJsonAArrayPeticiones();
-        Peticion nuevaPeticion = new Peticion(lugar, motivo);
-        listaPeticiones.add(nuevaPeticion);
-        gsonController.serializarArrayAJson(listaPeticiones, "FicherosDatos/Peticiones.json");
-        JOptionPane.showMessageDialog(null, "Petición registrada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-        Stage ventanaActual = (Stage) enviarBtn.getScene().getWindow();
-        ventanaActual.close();
+
+    }
+
+    public void setUsuarioGlobal(UsuarioGlobal a, ConexionBBDD base) {
+        this.base = base;
+        this.a = a;
+
     }
 }

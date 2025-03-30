@@ -1,10 +1,7 @@
 package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
-import com.example.cityflow.Modelo.Conductor;
-import com.example.cityflow.Modelo.Gestor;
-import com.example.cityflow.Modelo.Usuario;
-import com.example.cityflow.Modelo.UsuarioGlobal;
+import com.example.cityflow.Modelo.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -68,8 +65,10 @@ public class editarPerfilController {
     private UsuarioGlobal a;
     private HelloApplication h;
     private GsonController g;
-    public void setUsuarioGlobal(UsuarioGlobal b) {
+    private ConexionBBDD base;
+    public void setUsuarioGlobal(UsuarioGlobal b,ConexionBBDD base) {
         a = b;
+        this.base=base;
     }
     @FXML
     void initialize() {
@@ -137,7 +136,7 @@ public class editarPerfilController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
             VerPerfilController controladorLogin = new VerPerfilController();
-            controladorLogin.setUsuarioGlobal(this.a);
+            controladorLogin.setUsuarioGlobal(this.a,base);
             fxmlLoader.setController(controladorLogin);
 
             Parent root = fxmlLoader.load();
@@ -159,7 +158,7 @@ public class editarPerfilController {
     void regresarVerPerfil(ActionEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
         VerPerfilController controladorLogin = new VerPerfilController();
-        controladorLogin.setUsuarioGlobal(this.a);
+        controladorLogin.setUsuarioGlobal(this.a,base);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {
