@@ -7,6 +7,8 @@
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml">
       <changelist_data name="unknown" email="jorgedelapenya@gmail.com" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,18 +37,15 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {}
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/ProyectoInformatica/pii24-cityflow.git",
+    "accountId": "4a4fb373-35ca-4d62-9d49-f5c174544222"
   }
-}</component>
-  <component name="GithubPullRequestsUISettings">
-    <option name="selectedUrlAndAccountId">
-      <UrlAndAccount>
-        <option name="accountId" value="647c33ed-4c91-469b-84fc-3fbb1ce76460" />
-        <option name="url" value="https://github.com/ProyectoInformatica/pii24-cityflow.git" />
-      </UrlAndAccount>
-    </option>
-  </component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -116,7 +115,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23339.11" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23339.11" />
       </set>
     </attachedChunks>
   </component>
@@ -210,6 +210,7 @@
       <workItem from="1743189576903" duration="2079000" />
       <workItem from="1743251521065" duration="281000" />
       <workItem from="1743354543505" duration="8754000" />
+      <workItem from="1745253722176" duration="2185000" />
     </task>
     <servers />
   </component>

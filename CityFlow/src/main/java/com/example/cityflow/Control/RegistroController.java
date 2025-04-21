@@ -74,82 +74,45 @@ public class RegistroController {
         String correo = this.correotxt.getText().trim();
         String rol = this.jcombo.getValue();
 
-        if (!usuario.isEmpty() && !password.isEmpty() && !nombreyape.isEmpty() && !correo.isEmpty()) {
+        // Validar campos vacíos
+        if (usuario.isEmpty() || password.isEmpty() || nombreyape.isEmpty() || correo.isEmpty() || rol == null) {
+            this.warninglbl2.setText("Por favor, completa todos los campos.");
+            return;
+        }
+
+        // Verificar si el usuario o correo ya existen
+        if (c.usuarioExiste(usuario)) {
+            this.warninglbl2.setText("El nombre de usuario ya está en uso.");
+            return;
+        }
+
+        if (c.correoExiste(correo)) {
+            this.warninglbl2.setText("El correo ya está en uso.");
+            return;
+        }
+
+        // Intentar agregar el usuario
+        boolean registrado = c.agregarUsuario(usuario, nombreyape, correo, rol, password);
+
+        if (registrado) {
+            JOptionPane.showMessageDialog(null, "Te has registrado correctamente.");
             this.warninglbl2.setText("");
-
-            boolean usuarioExiste = false;
-            boolean correoExiste = false;
-
-            // Validar si ya existe el correo o usuario
-            for (UsuarioGlobal u : h.getListaUsuariosGlobales()) {
-                if (correo.equals(u.getCorreo())) {
-                    correoExiste = true;
-                    break;
-                }
-                if (usuario.equals(u.getUsuario())) {
-                    usuarioExiste = true;
-                    break;
-                }
-            }
-
-            if (correoExiste) {
-                this.warninglbl2.setText("Correo ya existente");
-            } else if (usuarioExiste) {
-                this.warninglbl2.setText("Usuario ya existente");
-            } else {
-                // Crear un nuevo UsuarioGlobal
-                UsuarioGlobal a = new UsuarioGlobal(nombreyape, usuario, password, correo, rol);
-                h.getListaUsuariosGlobales().add(a);
-                g.serializarArrayAJson(h.getListaUsuariosGlobales(), "FicherosDatos/UsuariosGlobales.json");
-
-                // Crear y guardar según el rol
-                switch (rol) {
-                    case "Pasajero":
-                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
-                        Usuario nuevo = new Usuario(nombreyape, usuario, password, correo);
-
-                        break;
-
-                    case "Conductor":
-                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
-                        Conductor nuevo2 = new Conductor(nombreyape, usuario, password, correo);
-                        h.getListaConductores().add(nuevo2);
-
-                        break;
-
-                    case "Gestor":
-                        c.agregarUsuario(usuario,nombreyape,correo,rol,password);
-                        Gestor nuevo3 = new Gestor(nombreyape, usuario, password, correo);
-                        h.getListaGestores().add(nuevo3);
-
-                        break;
-
-                    default:
-                        break;
-                }
-
-                JOptionPane.showMessageDialog(null, "Te has registrado correctamente.");
-
-                // Abrir la ventana de inicio de sesión
+            // Cambiar a la vista de inicio de sesión
+            try {
                 FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-                LoginController controladorLogin = new LoginController();
-                fxmlLoader.setController(controladorLogin);
-                Parent root = null;
-                try {
-                    root = fxmlLoader.load();
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                Parent root = fxmlLoader.load();
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root));
                 stage.show();
 
-                // Cerrar la ventana actual
+                // Cerrar ventana actual
                 Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
                 ventanaActual.close();
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         } else {
-            this.warninglbl2.setText("Por favor, introduce credenciales válidas");
+            this.warninglbl2.setText("Hubo un problema al registrarte. Inténtalo de nuevo.");
         }
     }
 

@@ -353,6 +353,68 @@ public class ConexionBBDD {
         }
     }
 
+     public boolean usuarioExiste(String usuario) {
+        String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE usuario = ?";
+
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = conectar();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, usuario);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                int total = rs.getInt("total");
+                return total > 0; // Si el total es mayor a 0, el usuario ya existe
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al verificar si el usuario existe: " + e.getMessage());
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return false;
+    }
+    public boolean correoExiste(String correo) {
+        String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE correo = ?";
+
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = conectar();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, correo);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                int total = rs.getInt("total");
+                return total > 0; // Si el total es mayor a 0, el correo ya existe
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al verificar si el correo existe: " + e.getMessage());
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return false;
+    }
 
 
 }
