@@ -10,36 +10,90 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="backgroundG" stylesheets="@../../../../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <!-- Drawer for the side menu -->
-      <JFXDrawer fx:id="drawer" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
+<!-- Ventana principal -->
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            styleClass="backgroundG"
+            stylesheets="@../../../../css/style.css"
+            xmlns="http://javafx.com/javafx/23"
+            xmlns:fx="http://javafx.com/fxml/1">
 
-      <!-- Top menu bar -->
-      <HBox prefHeight="50.0" style="-fx-background-color: #3F51B5;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+   <children>
+
+      <!-- Drawer lateral -->
+      <JFXDrawer fx:id="drawer"
+                 prefWidth="200.0"
+                 AnchorPane.leftAnchor="0.0"
+                 AnchorPane.topAnchor="0.0"/>
+
+      <!-- Barra superior -->
+      <HBox prefHeight="50.0"
+            style="-fx-background-color: #3F51B5;"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0"
+            AnchorPane.topAnchor="0.0">
          <children>
-            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" prefHeight="30.0" prefWidth="30.0" style="-fx-fill: white; -fx-cursor: hand;" />
-            <Label style="-fx-font-size: 18px; -fx-text-fill: white; -fx-padding: 10 0 0 10;" text="Conductor App" />
+            <JFXHamburger fx:id="hamburguesa"
+                          onMouseClicked="#verPerfil"
+                          prefHeight="30" prefWidth="30"
+                          style="-fx-fill:white; -fx-cursor:hand;"/>
+            <Label text="Conductor App"
+                   style="-fx-font-size:18; -fx-text-fill:white; -fx-padding:10 0 0 10;"/>
          </children>
-         <padding>
-            <Insets left="10.0" />
-         </padding>
+         <padding><Insets left="10"/></padding>
       </HBox>
 
-      <!-- Main Content Layout -->
-      <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+      <!-- Contenido principal -->
+      <VBox alignment="CENTER" spacing="20"
+            AnchorPane.topAnchor="50"
+            AnchorPane.leftAnchor="0"
+            AnchorPane.rightAnchor="0"
+            AnchorPane.bottomAnchor="0">
          <children>
-            <!-- Map Section -->
-            <MapView fx:id="mapa" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="280.0" prefWidth="400.0" VBox.vgrow="ALWAYS" />
 
-            <!-- Welcome Label -->
-            <Label fx:id="lbl1" alignment="CENTER" style="-fx-font-size: 16px;" text="Bienvenido, (nombre conductor)" />
+            <!-- Mapa -->
+            <MapView fx:id="mapa"
+                     prefHeight="280" prefWidth="400"
+                     VBox.vgrow="ALWAYS"/>
 
-            <!-- Buttons Section -->
-            <Button fx:id="pedirAutobusBtn" mnemonicParsing="false" onAction="#pedirBus" prefHeight="34.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Pedir Autobús" />
-            <Button fx:id="verLineaBtn" mnemonicParsing="false" onAction="#verUbi" prefHeight="42.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver estado línea" />
-            <Button fx:id="incidenciaBtn" mnemonicParsing="false" onAction="#generarIncidencia" prefHeight="42.0" prefWidth="200.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Generar Incidencia" />
+            <!-- Bienvenida -->
+            <Label fx:id="lbl1"
+                   text="Bienvenido, (nombre conductor)"
+                   alignment="CENTER"
+                   style="-fx-font-size:16;"/>
+
+            <!-- Botones -->
+            <Button fx:id="pedirAutobusBtn" text="Pedir Autobús"
+                    onAction="#pedirBus"
+                    prefWidth="200" prefHeight="34"
+                    styleClass="primary-button"
+                    stylesheets="@../../../../css/prueba.css"/>
+
+            <Button fx:id="verLineaBtn" text="Ver estado línea"
+                    onAction="#verUbi"
+                    prefWidth="200" prefHeight="42"
+                    styleClass="primary-button"
+                    stylesheets="@../../../../css/prueba.css"/>
+
+            <Button fx:id="incidenciaBtn" text="Generar Incidencia"
+                    onAction="#generarIncidencia"
+                    prefWidth="200" prefHeight="42"
+                    styleClass="primary-button"
+                    stylesheets="@../../../../css/prueba.css"/>
+
          </children>
       </VBox>
+
+      <!-- Botón flotante para abrir el chatbot -->
+      <Button fx:id="abrirChatBtn"
+              text="💬"
+              onAction="#abrirChat"
+              prefWidth="44" prefHeight="44"
+              AnchorPane.bottomAnchor="20"
+              AnchorPane.rightAnchor="20"
+              style="-fx-background-color:#3F51B5;
+                     -fx-text-fill:white;
+                     -fx-font-size:18;
+                     -fx-background-radius:22;"/>
+
    </children>
 </AnchorPane>

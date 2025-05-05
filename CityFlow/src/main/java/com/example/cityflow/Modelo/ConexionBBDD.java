@@ -2,7 +2,6 @@ package com.example.cityflow.Modelo;
 
 import java.sql.*;
 
-import com.example.cityflow.Estructuras.ListaEnlazada;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -355,6 +354,95 @@ public class ConexionBBDD {
     }
 
 
+    public boolean agregarCentroSoporte(String nombre, String niveles, String localizacion) {
+        String sql = "INSERT INTO centro_soporte (nombre, niveles, localizacion) VALUES (?, ?, ?)";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, nombre);
+            pstmt.setString(2, niveles);
+            pstmt.setString(3, localizacion);
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            System.err.println("❌ Error al agregar centro de soporte: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean modificarCentroSoporte(int idCentro, String nombre, String niveles, String localizacion) {
+        String sql = "UPDATE centro_soporte SET nombre = ?, niveles = ?, localizacion = ? WHERE id_centro = ?";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, nombre);
+            pstmt.setString(2, niveles);
+            pstmt.setString(3, localizacion);
+            pstmt.setInt(4, idCentro);
+            int affectedRows = pstmt.executeUpdate();
+            return affectedRows > 0;
+        } catch (SQLException e) {
+            System.err.println("❌ Error al modificar centro de soporte: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean eliminarCentroSoporte(int idCentro) {
+        String sql = "DELETE FROM centro_soporte WHERE id_centro = ?";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, idCentro);
+            int affectedRows = pstmt.executeUpdate();
+            return affectedRows > 0;
+        } catch (SQLException e) {
+            System.err.println("❌ Error al eliminar centro de soporte: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public ObservableList<CentroSoporte> listarCentrosSoporte() {
+        ObservableList<CentroSoporte> lista = FXCollections.observableArrayList();
+        String sql = "SELECT * FROM centro_soporte";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                int idCentro = rs.getInt("id_centro");
+                String nombre = rs.getString("nombre");
+                String niveles = rs.getString("niveles");
+                String localizacion = rs.getString("localizacion");
+
+                CentroSoporte centro = new CentroSoporte(idCentro, nombre, niveles, localizacion);
+                lista.add(centro);
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al listar centros de soporte: " + e.getMessage());
+        }
+        return lista;
+    }
+
+    public boolean asignarUsuarioACentro(int idUsuario, int idCentro) {
+        String sql = "UPDATE usuarioglobal SET id_centro = ? WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, idCentro);
+            pstmt.setInt(2, idUsuario);
+            int affectedRows = pstmt.executeUpdate();
+            return affectedRows > 0;
+        } catch (SQLException e) {
+            System.err.println("❌ Error al asignar usuario a centro: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+
+
+
+
 
      public boolean usuarioExiste(String usuario) {
         String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE usuario = ?";
@@ -543,6 +631,3 @@ public class ConexionBBDD {
 
 
 }
-
-
-

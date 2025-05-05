@@ -5,6 +5,7 @@ module com.example.cityflow {
     requires com.sothawo.mapjfx;
     requires javafx.controls;
     requires java.desktop;
+    requires java.net.http;
 
     opens com.example.cityflow to javafx.fxml, com.google.gson;
     exports com.example.cityflow;

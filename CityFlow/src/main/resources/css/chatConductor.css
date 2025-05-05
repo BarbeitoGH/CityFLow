@@ -1,0 +1,115 @@
+/* chatConductor.css
+   Estilos para la ventana de chat del rol CONDUCTOR
+   ------------------------------------------------ */
+
+/* ========== Paleta de color ==========
+   Azul principal   : #025ACF
+   Azul oscuro      : #00489F
+   Gris muy claro   : #F5F7FA
+   Burbuja usuario  : #E0F0FF   (azul muy suave)
+   Burbuja bot      : #FFFFFF   (blanco)
+   Texto oscuro     : #222
+   ===================================== */
+
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom, #FFFFFF 0%, #F5F7FA 100%);
+    -fx-font-family: "Roboto", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Título / barra superior ---------- */
+.title-bar {
+    -fx-background-color: #025ACF;
+    -fx-padding: 8 12 8 12;
+}
+
+.title-text {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.title-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.title-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+}
+
+/* ---------- Área de conversación ---------- */
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.messagesBox {
+    -fx-background-color: transparent;
+}
+
+/* Burbujas base */
+.message-row {
+    -fx-spacing: 4;
+}
+.bubble {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+/* Burbuja del CONDUCTOR (usuario) */
+.message-row.user {
+    -fx-alignment: BASELINE_RIGHT;
+}
+.bubble.user {
+    -fx-background-color: #E0F0FF;
+    -fx-text-fill: #222;
+}
+
+/* Burbuja del BOT */
+.message-row.bot {
+    -fx-alignment: BASELINE_LEFT;
+}
+.bubble.bot {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D7E2F3;
+    -fx-border-width: 1;
+    -fx-text-fill: #222;
+}
+
+/* ---------- Barra de entrada ---------- */
+.inputBar {
+    -fx-background-color: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0.1, 0, -1);
+}
+
+#inputField {
+    -fx-background-insets: 0;
+    -fx-background-color: #F5F7FA;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8 6 8;
+    -fx-prompt-text-fill: #888;
+}
+#inputField:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #025ACF;
+    -fx-border-width: 1;
+}
+
+.send-btn {
+    -fx-background-color: #025ACF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 6 12 6 12;
+}
+.send-btn:hover {
+    -fx-background-color: #00489F;
+}
+
+/* ---------- Avatar (por si quieres borde redondo) ---------- */
+#avatarImage {
+    -fx-clip-shape: "M0,14 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0"; /* círculo */
+}

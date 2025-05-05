@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="520" prefWidth="360" styleClass="root-pane" stylesheets="@../../../../css/chat.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- ─────────  Barra superior ───────── -->
+    <top>
+        <HBox fx:id="titleBar" alignment="CENTER_LEFT" spacing="8" styleClass="title-bar">
+
+            <!-- Avatar: asígnale la imagen en Scene Builder -->
+            <ImageView fx:id="avatarImage" fitHeight="28" fitWidth="28" preserveRatio="true">
+            <image>
+               <Image url="@../../../../Images/bot.jpg" />
+            </image></ImageView>
+
+            <Label styleClass="title-text" text="Asistente Ayuda" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#minimize" styleClass="title-btn" text="─" />
+            <Button onAction="#close" styleClass="title-btn" text="✕" />
+        </HBox>
+    </top>
+
+    <!-- ─────────  Área de conversación ───────── -->
+    <center>
+        <ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
+            <content>
+                <VBox fx:id="messagesBox" spacing="6">
+                    <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- ─────────  Barra de entrada ───────── -->
+    <bottom>
+        <HBox fx:id="inputBar" alignment="CENTER_LEFT" spacing="8">
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+
+            <TextField fx:id="inputField" onAction="#handleSend" promptText="Escribe tu pregunta" HBox.hgrow="ALWAYS" />
+
+            <Button onAction="#handleSend" styleClass="send-btn" text="Enviar" />
+        </HBox>
+    </bottom>
+</BorderPane>
