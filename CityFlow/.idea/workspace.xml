@@ -7,8 +7,14 @@
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml">
       <changelist_data name="unknown" email="jorgedelapenya@gmail.com" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GsonController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/IncidenciaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/IncidenciaController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/RegistroController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/VerPerfilController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/VerPerfilController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/editarPerfilController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/editarPerfilController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/UsuarioGlobal.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/UsuarioGlobal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,15 +43,15 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {}
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/ProyectoInformatica/pii24-cityflow.git",
-    "accountId": "4a4fb373-35ca-4d62-9d49-f5c174544222"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ProyectoInformatica/pii24-cityflow.git&quot;,
+    &quot;accountId&quot;: &quot;4a4fb373-35ca-4d62-9d49-f5c174544222&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -210,7 +216,11 @@
       <workItem from="1743189576903" duration="2079000" />
       <workItem from="1743251521065" duration="281000" />
       <workItem from="1743354543505" duration="8754000" />
-      <workItem from="1745253722176" duration="2185000" />
+      <workItem from="1745253722176" duration="5607000" />
+      <workItem from="1745330338411" duration="3850000" />
+      <workItem from="1745336976389" duration="324000" />
+      <workItem from="1745338746195" duration="2000000" />
+      <workItem from="1746466457061" duration="2040000" />
     </task>
     <servers />
   </component>
@@ -253,15 +263,6 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-method">
-          <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java</url>
-          <line>177</line>
-          <properties class="com.example.cityflow.Modelo.ConexionBBDD" method="pedirBus">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="16" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/SugerenciaController.java</url>
           <line>45</line>

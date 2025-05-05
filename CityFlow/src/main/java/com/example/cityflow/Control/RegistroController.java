@@ -64,7 +64,7 @@ public class RegistroController {
 
     private HelloApplication h;
     private UsuarioGlobal u;
-    GsonController g = new GsonController();
+
 
     @FXML
     void registrarse(ActionEvent event) {

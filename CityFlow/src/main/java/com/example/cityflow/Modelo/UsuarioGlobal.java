@@ -54,4 +54,6 @@ public class UsuarioGlobal {
     public void setUsuario(String usuario) {
         this.usuario = usuario;
     }
+
+
 }

@@ -2,6 +2,7 @@ package com.example.cityflow.Modelo;
 
 import java.sql.*;
 
+import com.example.cityflow.Estructuras.ListaEnlazada;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -353,6 +354,8 @@ public class ConexionBBDD {
         }
     }
 
+
+
      public boolean usuarioExiste(String usuario) {
         String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE usuario = ?";
 
@@ -416,5 +419,130 @@ public class ConexionBBDD {
         return false;
     }
 
+    public void actualizarCampoUsuario(int idUsuario, String campo, String valor) {
+        String query = "UPDATE usuarioglobal SET " + campo + " = ? WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setString(1, valor);
+            stmt.setInt(2, idUsuario);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al actualizar el campo " + campo + " en la base de datos.");
+        }
+    }
+
+    public void actualizarContraseñaLogin(int idUsuario, String contraseña) {
+        String query = "UPDATE login SET contraseña = ? WHERE id_usuario = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, contraseña);
+            stmt.setInt(2, idUsuario);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al actualizar la contraseña en la base de datos.");
+        }
+    }
+
+    public int obtenerIdUsuario(String usuario) {
+        String query = "SELECT id FROM usuarioglobal WHERE usuario = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setString(1, usuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("id");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al obtener el ID del usuario.", e);
+        }
+
+        return -1; // Retorna -1 si no se encuentra el usuario
+    }
+
+    // Método para obtener el nombre de un usuario por ID
+    public String obtenerNombrePorId(int idUsuario) {
+        String sql = "SELECT nombre FROM usuarioglobal WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("nombre");
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener el nombre: " + e.getMessage());
+        }
+        return null;
+    }
+
+    // Método para obtener el correo de un usuario por ID
+    public String obtenerCorreoPorId(int idUsuario) {
+        String sql = "SELECT correo FROM usuarioglobal WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("correo");
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener el correo: " + e.getMessage());
+        }
+        return null;
+    }
+
+    // Método para obtener el usuario (nombre de usuario) por ID
+    public String obtenerUsuarioPorId(int idUsuario) {
+        String sql = "SELECT usuario FROM usuarioglobal WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("usuario");
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener el usuario: " + e.getMessage());
+        }
+        return null;
+    }
+
+    // Método para obtener el rol de un usuario por ID
+    public String obtenerRolPorId(int idUsuario) {
+        String sql = "SELECT rol FROM usuarioglobal WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("rol");
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener el rol: " + e.getMessage());
+        }
+        return null;
+    }
+    public String obtenerContraseñaPorIdUsuario(int idUsuario) {
+        String sql = "SELECT contraseña FROM login WHERE id_usuario = ?";
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("contraseña");
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener la contraseña: " + e.getMessage());
+        }
+        return null; // Retorna null si no se encuentra la contraseña o si ocurre un error
+    }
+
 
 }
+
+
+

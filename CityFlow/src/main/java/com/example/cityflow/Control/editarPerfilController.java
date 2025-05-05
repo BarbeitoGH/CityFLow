@@ -16,7 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import javax.swing.*;
-import java.awt.event.MouseEvent;
 import java.io.IOException;
 
 public class editarPerfilController {
@@ -64,15 +63,13 @@ public class editarPerfilController {
 
     private UsuarioGlobal a;
     private HelloApplication h;
-    private GsonController g;
-    private ConexionBBDD base;
+    private ConexionBBDD c;
     public void setUsuarioGlobal(UsuarioGlobal b,ConexionBBDD base) {
         a = b;
-        this.base=base;
+        this.c =base;
     }
     @FXML
     void initialize() {
-        g = new GsonController();
         jcombo.getItems().addAll("Pasajero", "Conductor", "Gestor");
     }
     @FXML
@@ -92,73 +89,84 @@ public class editarPerfilController {
 
         this.warninglbl2.setText(""); // Limpiar mensajes de error previos
 
-        // Verificar si el usuario o correo ya existen
-        boolean existeCorreo = false;
-        boolean existeUsuario = false;
-
-        for (UsuarioGlobal u : h.getListaUsuariosGlobales()) {
-            if (correo.equals(u.getCorreo())) {
-                existeCorreo = true;
-                break;
-            }
-            if (usuario.equals(u.getUsuario())) {
-                existeUsuario = true;
-                break;
-            }
-        }
-
-        if (existeCorreo) {
-            this.warninglbl2.setText("Correo ya existente");
-            return;
-        }
-
-        if (existeUsuario) {
-            this.warninglbl2.setText("Usuario ya existente");
-            return;
-        }
-
-        if(contrasenatext.getText()!=""){
-            this.a.setContraseña(password);
-        } else if (correotxt.getText()!="") {
-            this.a.setCorreo(correo);
-        } else if (nombreyapetext.getText()!=""){
-            this.a.setNombre(nombreyape);
-        } else if (rol!=null){
-            this.a.setRol(rol);
-        } else if (usuariotext.getText()!=""){
-            this.a.setUsuario(usuario);
-        }
-
-        // Mostrar mensaje de confirmación
-        JOptionPane.showMessageDialog(null, "Has editado el perfil correctamente.");
-        g.serializarArrayAJson(h.getListaUsuariosGlobales(),"UsuariosGlobales.json");
-        // Cargar la vista de perfil
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
-            VerPerfilController controladorLogin = new VerPerfilController();
-            controladorLogin.setUsuarioGlobal(this.a,base);
-            fxmlLoader.setController(controladorLogin);
+            ConexionBBDD conexion = new ConexionBBDD();
+            // Obtener el ID del usuario que está intentando modificar su perfil
+            int idUsuario = conexion.obtenerIdUsuario(this.a.getUsuario());
+            if (idUsuario == -1) { // Si no se encuentra el usuario
+                this.warninglbl2.setText("Error: Usuario no encontrado en la base de datos");
+                return;
+            }
 
-            Parent root = fxmlLoader.load();
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.show();
+            // Verificar si el usuario o correo ya existen (excepto el propio usuario)
+            boolean existeCorreo = conexion.correoExiste(correo);
+            boolean existeUsuario = conexion.usuarioExiste(usuario);
 
-            // Cerrar la ventana actual
-            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            ventanaActual.close();
-        } catch (IOException e) {
+            if (existeCorreo) {
+                this.warninglbl2.setText("Correo ya existente");
+                return;
+            }
+
+            if (existeUsuario) {
+                this.warninglbl2.setText("Usuario ya existente");
+                return;
+            }
+
+            // Actualizar los campos en la base de datos
+            boolean cambiosRealizados = false;
+
+            if (!password.isEmpty()) {
+                conexion.actualizarContraseñaLogin(idUsuario, password);
+                cambiosRealizados = true;
+            }
+            if (!correo.isEmpty()) {
+                conexion.actualizarCampoUsuario(idUsuario, "correo", correo);
+                cambiosRealizados = true;
+            }
+            if (!nombreyape.isEmpty()) {
+                conexion.actualizarCampoUsuario(idUsuario, "nombre", nombreyape);
+                cambiosRealizados = true;
+            }
+            if (rol != null) {
+                conexion.actualizarCampoUsuario(idUsuario, "rol", rol);
+                cambiosRealizados = true;
+            }
+            if (!usuario.isEmpty()) {
+                conexion.actualizarCampoUsuario(idUsuario, "usuario", usuario);
+                cambiosRealizados = true;
+            }
+
+            if (cambiosRealizados) {
+                // Mostrar mensaje de confirmación
+                JOptionPane.showMessageDialog(null, "Has editado el perfil correctamente.");
+
+                // Cargar la vista de perfil
+                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
+                VerPerfilController controladorLogin = new VerPerfilController();
+                controladorLogin.setUsuarioGlobal(this.a, c);
+                fxmlLoader.setController(controladorLogin);
+
+                Parent root = fxmlLoader.load();
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.show();
+
+                // Cerrar la ventana actual
+                Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                ventanaActual.close();
+            } else {
+                this.warninglbl2.setText("No se realizaron cambios.");
+            }
+        } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("Error al cargar la vista de perfil.", e);
+            throw new RuntimeException("Error al realizar los cambios en el perfil.", e);
         }
-
-
     }
     @FXML
     void regresarVerPerfil(ActionEvent event) {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/ver-perfil.fxml"));
         VerPerfilController controladorLogin = new VerPerfilController();
-        controladorLogin.setUsuarioGlobal(this.a,base);
+        controladorLogin.setUsuarioGlobal(this.a, c);
         fxmlLoader.setController(controladorLogin);
         Parent root = null;
         try {

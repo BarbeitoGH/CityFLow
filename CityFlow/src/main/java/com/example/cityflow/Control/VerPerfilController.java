@@ -57,13 +57,13 @@ public class VerPerfilController {
     }
     @FXML
     void initialize(){
-        System.out.println(a.getNombre());
+        int i = base.obtenerIdUsuario(a.getUsuario());
         if (a != null) {
-            lblName.setText("Nombre: " + a.getNombre());
-            lblEmail.setText("Email: " + a.getCorreo());
-            lblLocation.setText("Usuario: " + a.getUsuario());
-            lblrol.setText("Rol: " + a.getRol());
-            lblpass.setText("Password: " + a.getContraseña());
+            lblName.setText("Nombre: " + base.obtenerNombrePorId(i));
+            lblEmail.setText("Email: " + base.obtenerCorreoPorId(i));
+            lblLocation.setText("Usuario: " + base.obtenerUsuarioPorId(i));
+            lblrol.setText("Rol: " + base.obtenerRolPorId(i));
+            lblpass.setText("Password: " + base.obtenerContraseñaPorIdUsuario(i));
 
         }
     }
@@ -87,6 +87,7 @@ public class VerPerfilController {
         // Cierra la ventana actual
         Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
         ventanaActual.close();
+        initialize();
     }
 
     @FXML
