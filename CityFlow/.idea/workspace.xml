@@ -6,7 +6,32 @@
   <component name="ChangeListManager">
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml">
       <changelist_data name="unknown" email="jorgedelapenya@gmail.com" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ChatBotController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ChatConductorController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ChatGestor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/CentroSoporte.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/PythonIntegration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Images/bot.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Python/ChatBotConductor" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Python/ChatBotUser" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Python/Procesos" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/chatGestor.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/chatbot.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/chatbotConductor.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/css/chat.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/css/chatConductor.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UsuariosGlobales.json" beforeDir="false" afterPath="$PROJECT_DIR$/UsuariosGlobales.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/ConductorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/GestorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/conductor-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/gestor-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/cityflow/Vista/usuario-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,9 +41,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="FxmlFile" />
         <option value="CSS File" />
         <option value="Class" />
+        <option value="FxmlFile" />
       </list>
     </option>
   </component>
@@ -46,6 +71,9 @@
         <option name="url" value="https://github.com/ProyectoInformatica/pii24-cityflow.git" />
       </UrlAndAccount>
     </option>
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$USER_HOME$/AppData/Local/Temp/AweZip/Temp2/AweZip0/pii24-cityflow/CityFlow/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
@@ -82,7 +110,7 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_directory_selection&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/lib/mariadb-java-client-2.6.0.jar&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow - copia&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -92,6 +120,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.repository.indices&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -105,6 +134,9 @@
       <recent name="C:\Users\mario\pii24-cityflow\CityFlow\src\main\resources\css" />
       <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\css" />
       <recent name="C:\Users\pegid\Documents\GitHub\pii24-cityflow\CityFlow\img" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\Python" />
     </key>
     <key name="ExtractSuperBase.RECENT_KEYS">
       <recent name="com.example.cityflow.Estructuras" />
@@ -210,6 +242,22 @@
       <workItem from="1743189576903" duration="2079000" />
       <workItem from="1743251521065" duration="281000" />
       <workItem from="1743354543505" duration="8754000" />
+      <workItem from="1743367613224" duration="848000" />
+      <workItem from="1743373536141" duration="1583000" />
+      <workItem from="1743445796846" duration="968000" />
+      <workItem from="1743456809332" duration="668000" />
+      <workItem from="1743516864793" duration="91000" />
+      <workItem from="1743517046195" duration="2177000" />
+      <workItem from="1743519402195" duration="146000" />
+      <workItem from="1743700182963" duration="51000" />
+      <workItem from="1744800229013" duration="1612000" />
+      <workItem from="1745235450896" duration="3930000" />
+      <workItem from="1745249875861" duration="6299000" />
+      <workItem from="1745336643814" duration="194000" />
+      <workItem from="1745353415169" duration="5212000" />
+      <workItem from="1745527816579" duration="4924000" />
+      <workItem from="1745665660447" duration="2066000" />
+      <workItem from="1746132751266" duration="4343000" />
     </task>
     <servers />
   </component>

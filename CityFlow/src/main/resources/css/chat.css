@@ -1,0 +1,64 @@
+/* Contenedor raíz */
+.root-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow( gaussian , rgba(0,0,0,.15) , 10 , 0 , 0 , 3 );
+    -fx-font-family: "Roboto", "Segoe UI", sans-serif;
+}
+
+/* Barra superior */
+.title-bar {
+    -fx-padding: 8 12;
+    -fx-background-color: linear-gradient(to right,#4facfe,#00f2fe);
+    -fx-background-radius: 10 10 0 0; /* redondea solo arriba */
+}
+
+.title-text {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.title-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+}
+
+.title-btn:hover {
+    -fx-background-color: rgba(255,255,255,.25);
+    -fx-background-radius: 5;
+}
+
+/* Mensajes */
+.message-row {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.message-row.user {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.bubble {
+    -fx-padding: 8 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #212121;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-max-width: 220;  /* para que haga salto de línea */
+}
+
+.bubble.bot   { -fx-background-color: #f1f2f5; }
+.bubble.user  {
+    -fx-background-color: #4facfe;
+    -fx-text-fill: white;
+}
+
+/* Botón enviar */
+.send-btn {
+    -fx-background-color: transparent;
+    -fx-font-size: 18px;
+    -fx-text-fill: #4facfe;
+}
+.send-btn:hover { -fx-text-fill: #00a9ff; }
