@@ -5,16 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml">
-      <changelist_data name="unknown" email="jorgedelapenya@gmail.com" automatic="false" />
+      <changelist_data name="unknown" email="jorgedelapenya@gmail.com" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/EstadisticasNumericas.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/EstadisticasRFID.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Autobuses.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Conductores.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Gestores.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Incidencias.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Peticiones.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Sugerencias.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/Usuarios.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/FicherosDatos/UsuariosGlobales.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +34,7 @@
     </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$/.." value="JorgeDev" />
+        <entry key="$PROJECT_DIR$/.." value="marioDev" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -74,34 +70,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Application.HelloApplication.executor": "Run",
-    "Downloaded.Files.Path.Enabled": "false",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_directory_selection": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com",
-    "last_opened_file_path": "C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/lib/mariadb-java-client-2.6.0.jar",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "reference.settings.project.maven.repository.indices",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/resources/lib/mariadb-java-client-2.6.0.jar&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.repository.indices&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="com.example.cityflow.Control" />
@@ -268,7 +264,7 @@
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/SugerenciaController.java</url>
           <line>45</line>
-          <properties class="com.example.cityflow.Control.SugerenciaController">
+          <properties class="com.example.cityflow.Control.SugerenciaController" method="enviarSugerencia">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
