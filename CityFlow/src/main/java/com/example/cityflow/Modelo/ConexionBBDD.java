@@ -1,6 +1,8 @@
 package com.example.cityflow.Modelo;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -628,6 +630,45 @@ public class ConexionBBDD {
         }
         return null; // Retorna null si no se encuentra la contraseña o si ocurre un error
     }
+    public List<EstadisticasRFID> listarHistoricodatosRFID() {
+        String query = "SELECT id_sensor, dato FROM historicodatosrfid";
+        List<EstadisticasRFID> lista = new ArrayList<>();
 
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
 
-}
+            while (rs.next()) {
+                int id_sensor = rs.getInt("id_sensor");
+                String dato = rs.getString("dato");
+                EstadisticasRFID registro = new EstadisticasRFID(dato, id_sensor);
+                lista.add(registro);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
+
+    }
+    public List<EstadisticasNumericas> listarHistoricodatosNum() {
+        String query = "SELECT id_sensor, dato FROM historicodatosnum";
+        List<EstadisticasNumericas> lista = new ArrayList<>();
+
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                int id_sensor = rs.getInt("id_sensor");
+                int dato = rs.getInt("dato");
+                EstadisticasNumericas registro = new EstadisticasNumericas(dato, id_sensor);
+                lista.add(registro);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
+    }
+    }
