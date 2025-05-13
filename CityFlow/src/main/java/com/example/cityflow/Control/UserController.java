@@ -48,6 +48,9 @@ public class UserController {
     private Button verestadobutt;
 
     @FXML
+    private Button soportebtn;
+
+    @FXML
     private Button verlinbtn;
 
     @FXML
@@ -184,11 +187,22 @@ public class UserController {
         }
     }
 
+    @FXML
+    private void contactar(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/cityflow/Vista/vistaChatSoporte.fxml"));
+            Parent root = fxmlLoader.load();
+
+            ChatSoporteController controladorChat = fxmlLoader.getController();
+            controladorChat.setUsuarioGlobal(a, base);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    }
 
 
-
-
-
-
-
-}

@@ -1,60 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- ChatBot – Vista para CONDUCTORES -->
+<VBox alignment="CENTER" prefHeight="600" prefWidth="400" spacing="10" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cityflow.Control.ChatSoporteGestorController">
+    <!-- Título de la ventana -->
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Gestión de Chats" />
 
-<BorderPane prefHeight="520" prefWidth="360" styleClass="root-pane" stylesheets="@../../../../css/chatConductor.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+    <!-- Lista de usuarios asignados al gestor -->
+    <ListView fx:id="listViewUsuarios" prefHeight="400" prefWidth="350" />
 
-    <!-- Barra superior-->
-    <top>
-        <HBox fx:id="titleBar" alignment="CENTER_LEFT" spacing="8" styleClass="title-bar">
-
-            <!-- Avatar del asistente (puedes cambiar la imagen) -->
-            <ImageView fx:id="avatarImage" fitHeight="28" fitWidth="28" preserveRatio="true">
-                <image>
-                    <Image url="@../../../../Images/bot.jpg" />
-                </image>
-            </ImageView>
-
-            <Label styleClass="title-text" text="Asistente Gestor" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button onAction="#minimize" styleClass="title-btn" text="─" />
-            <Button onAction="#close" styleClass="title-btn" text="✕" />
-        </HBox>
-    </top>
-
-    <!-- Área de conversación  -->
-    <center>
-        <ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
-            <content>
-                <VBox fx:id="messagesBox" spacing="6">
-                    <padding><Insets bottom="10" left="10" right="10" top="10" />
-                    </padding>
-                </VBox>
-            </content>
-        </ScrollPane>
-    </center>
-
-    <!-- Barra de entrada  -->
-    <bottom>
-        <HBox fx:id="inputBar" alignment="CENTER_LEFT" spacing="8">
-            <padding><Insets bottom="10" left="10" right="10" top="10" />
-            </padding>
-
-            <TextField fx:id="inputField" onAction="#handleSend" promptText="Consulta, reporte o duda…" HBox.hgrow="ALWAYS" />
-
-            <Button onAction="#handleSend" styleClass="send-btn" text="Enviar" />
-        </HBox>
-    </bottom>
-</BorderPane>
+    <!-- Botón para abrir el chat con el usuario seleccionado -->
+    <Button fx:id="btnAbrirChat" onAction="#abrirChat" text="Abrir Chat" />
+</VBox>

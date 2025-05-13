@@ -39,6 +39,9 @@ public class GestorController {
     @FXML
     private Button solicitudes;
 
+    @FXML
+    private Button solicitudesSoporte;
+
     private UsuarioGlobal a;
     private ConexionBBDD base;
 
@@ -173,6 +176,30 @@ public class GestorController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    void soporte(ActionEvent event) {
+        try {
+            // Cargar el archivo FXML para la ventana de gestión de soporte
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/cityflow/Vista/vistaChatSoportedeSoporte.fxml"));
+            ChatSoporteGestorController controller = new ChatSoporteGestorController();
+            fxmlLoader.setController(controller);
+            // Cargar la vista (el controlador se configura automáticamente desde fx:controller)
+            Parent root = fxmlLoader.load();
+            controller.setDatos(a, base);
+
+            // Crear una nueva ventana para el chat del gestor
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node) event.getSource()).getScene().getWindow());
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 

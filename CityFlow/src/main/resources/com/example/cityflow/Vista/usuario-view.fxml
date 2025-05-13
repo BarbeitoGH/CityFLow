@@ -9,65 +9,38 @@
 <?import javafx.scene.layout.VBox?>
 
 <!--  Ventana principal del usuario con acceso directo al chatbot  -->
-<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1f1f1f, #3c3c3c);"
-            xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1f1f1f, #3c3c3c);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
 
    <!-- ─────────── Barra superior ─────────── -->
    <children>
-      <HBox prefHeight="60.0" prefWidth="800.0"
-            style="-fx-background-color: grey; -fx-padding: 10;"
-            AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <HBox prefHeight="60.0" prefWidth="800.0" style="-fx-background-color: grey; -fx-padding: 10;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil"
-                          prefHeight="30.0" prefWidth="30.0"
-                          style="-fx-fill: white; -fx-cursor: hand;"/>
-            <Label style="-fx-font-size: 20px; -fx-text-fill: white; -fx-padding: 0 0 0 20;" text="Usuario"/>
+            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" prefHeight="30.0" prefWidth="30.0" style="-fx-fill: white; -fx-cursor: hand;" />
+            <Label style="-fx-font-size: 20px; -fx-text-fill: white; -fx-padding: 0 0 0 20;" text="Usuario" />
          </children>
       </HBox>
 
       <!-- ─────────── Contenido principal ─────────── -->
-      <StackPane alignment="CENTER" prefWidth="800.0"
-                 AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
-                 AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
-         <VBox alignment="CENTER" spacing="25.0"
-               style="-fx-background-color: #ffffff; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.5, 0, 5);"
-               styleClass="backgroundG" stylesheets="@../../../../css/style.css">
+      <StackPane alignment="CENTER" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+         <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: #ffffff; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.5, 0, 5);" styleClass="backgroundG" stylesheets="@../../../../css/style.css">
 
             <!-- Bienvenida -->
-            <Label fx:id="lbl1" text="Bienvenido, (nombre viajero)"
-                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
-            <Label fx:id="lbl2" text="Seleccione una opción:"
-                   style="-fx-font-size: 14px; -fx-text-fill: #555555;"/>
+            <Label fx:id="lbl1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="Bienvenido, (nombre viajero)" />
+            <Label fx:id="lbl2" style="-fx-font-size: 14px; -fx-text-fill: #555555;" text="Seleccione una opción:" />
 
             <!-- Botones funcionales -->
-            <Button fx:id="verrutabtn" text="Ver Ruta"
-                    prefHeight="45.0" prefWidth="250.0"
-                    onAction="#verRuta" styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
+            <Button fx:id="verrutabtn" onAction="#verRuta" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver Ruta" />
 
-            <Button fx:id="verubibtn" text="Ubicación en Tiempo Real"
-                    prefHeight="45.0" prefWidth="250.0"
-                    onAction="#aforoUbi" styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
+            <Button fx:id="verubibtn" onAction="#aforoUbi" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ubicación en Tiempo Real" />
 
-            <Button fx:id="verlinbtn" text="Sugerencias"
-                    prefHeight="45.0" prefWidth="250.0"
-                    onAction="#sugerir" styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
+            <Button fx:id="verlinbtn" onAction="#sugerir" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Sugerencias" />
+            <Button fx:id="soportebtn" onAction="#contactar" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Contacta con Soporte" />
 
             <!-- ─────────── NUEVO botón ChatBot ─────────── -->
 
          </VBox>
       </StackPane>
-      <Button fx:id="abrirChatBtn"
-              text="💬"
-              onAction="#abrirChatBot"
-              prefWidth="44" prefHeight="44"
-              AnchorPane.bottomAnchor="20"
-              AnchorPane.rightAnchor="20"
-              style="-fx-background-color:#3F51B5;
-                     -fx-text-fill:white;
-                     -fx-font-size:18;
-                     -fx-background-radius:22;"/>
+      <Button fx:id="abrirChatBtn" onAction="#abrirChatBot" prefHeight="44" prefWidth="44" style="-fx-background-color:#3F51B5;                      -fx-text-fill:white;                      -fx-font-size:18;                      -fx-background-radius:22;" text="💬" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" />
    </children>
 </AnchorPane>

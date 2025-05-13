@@ -28,6 +28,18 @@ public class IncidenciaController {
     private ListaEnlazada<Incidencia> lista;
 
     private ConexionBBDD base;
+    private int usuarioId; // ID del usuario actual
+
+    /**
+     * Configura la conexión a la base de datos y el ID del usuario.
+     *
+     * @param base       La conexión a la base de datos.
+     * @param usuarioId  El ID del usuario actual.
+     */
+    public void setDatos(ConexionBBDD base, int usuarioId) {
+        this.base = base;
+        this.usuarioId = usuarioId;
+    }
 
     public void setConexionBBDD(ConexionBBDD base) {
         this.base = base;
@@ -61,19 +73,23 @@ public class IncidenciaController {
         // Crear una nueva incidencia
         Incidencia incidencia = new Incidencia(asunto, descripcion, lineaSeleccionada);
 
-
         // Guardar la incidencia en BBDD
+        boolean registrada = base.realizarSugerencia(usuarioId, lineaSeleccionada, asunto, descripcion);
 
-        base.agregarSugerencia(lineaSeleccionada,asunto,descripcion);
-        // Mostrar confirmación
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Incidencia Registrada");
-        alert.setHeaderText(null);
-        alert.setContentText("Incidencia registrada correctamente.");
-        alert.showAndWait();
+        if (registrada) {
+            // Mostrar confirmación
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Incidencia Registrada");
+            alert.setHeaderText(null);
+            alert.setContentText("Incidencia registrada correctamente.");
+            alert.showAndWait();
 
-        // Cerrar la ventana
-        Stage ventanaActual = (Stage) descripciónTxt.getScene().getWindow();
-        ventanaActual.close();
+            // Cerrar la ventana
+            Stage ventanaActual = (Stage) descripciónTxt.getScene().getWindow();
+            ventanaActual.close();
+        } else {
+            // Mostrar mensaje de error
+            warningLbl.setText("Error al registrar la incidencia. Intente nuevamente.");
+        }
     }
 }

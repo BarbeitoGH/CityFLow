@@ -36,17 +36,9 @@
             <Button fx:id="estadobutton" onAction="#verUbi" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Estado de Líneas" />
             <Button fx:id="estadisticasbutton" onAction="#estadisticas" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Estadísticas de Líneas/Abonos" />
             <Button fx:id="solicitudes" onAction="#solicitudes" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Ver Solicitudes de Usuarios" />
+            <Button fx:id="solicitudesSoporte" onAction="#soporte" prefHeight="50.0" prefWidth="300.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;" text="Soporte a Usuarios" />
          </children>
       </VBox>
-      <Button fx:id="abrirChatBtn"
-              text="💬"
-              onAction="#abrirChat"
-              prefWidth="44" prefHeight="44"
-              AnchorPane.bottomAnchor="20"
-              AnchorPane.rightAnchor="20"
-              style="-fx-background-color:#3F51B5;
-                     -fx-text-fill:white;
-                     -fx-font-size:18;
-                     -fx-background-radius:22;"/>
+      <Button fx:id="abrirChatBtn" onAction="#abrirChat" prefHeight="44" prefWidth="44" style="-fx-background-color:#3F51B5;                      -fx-text-fill:white;                      -fx-font-size:18;                      -fx-background-radius:22;" text="💬" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" />
    </children>
 </AnchorPane>
