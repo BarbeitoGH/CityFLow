@@ -85,20 +85,7 @@ public class ConexionBBDD {
         }
     }
 
-    public int obtenerIdUsuario(String nombreUsuario) {
-        String sql = "SELECT id FROM usuarioglobal WHERE usuario = ?";
-        try (Connection conn = conectar();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, nombreUsuario);
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("id");
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al obtener ID del usuario: " + e.getMessage());
-        }
-        return -1; // Retorna -1 si no encuentra el usuario
-    }
+
 
     // ✅ Verificar contraseña
     public boolean verificarContraseña(String usuario, String contraseña) {
@@ -391,37 +378,6 @@ public class ConexionBBDD {
         }
     }
 
-    // ✅ Método para verificar si un usuario existe
-    public boolean usuarioExiste(String usuario) {
-        String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE usuario = ?";
-        try (Connection conn = conectar();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, usuario);
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("total") > 0;
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al verificar si el usuario existe: " + e.getMessage());
-        }
-        return false;
-    }
-
-    // ✅ Método para verificar si un correo existe
-    public boolean correoExiste(String correo) {
-        String sql = "SELECT COUNT(*) AS total FROM usuarioglobal WHERE correo = ?";
-        try (Connection conn = conectar();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, correo);
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("total") > 0;
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al verificar si el correo existe: " + e.getMessage());
-        }
-        return false;
-    }
 
     public boolean pedirBus(String motivo, String lugar) {
         String sql = "INSERT INTO peticion (id_usuario, motivo, lugar) VALUES (?, ?, ?)";
@@ -872,4 +828,3 @@ public class ConexionBBDD {
     }
     }
 
-}
