@@ -188,6 +188,28 @@ public class UserController {
     }
 
     @FXML
+    private void abrirVentanaPrediccion(ActionEvent event) {
+
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/prediccion.fxml"));
+            PrediccionController usuarioVerUbi = new PrediccionController();
+            fxmlLoader.setController(usuarioVerUbi);
+            Parent root = (Parent)fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            // opcion 1: abro nueva ventana sin cerrar la actual
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(((Node)event.getSource()).getScene().getWindow());
+
+            stage.show();
+
+        } catch (Exception var6) {
+            System.out.print(var6);
+        }
+    }
+
+
+    @FXML
     private void contactar(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/cityflow/Vista/vistaChatSoporte.fxml"));
@@ -206,3 +228,5 @@ public class UserController {
     }
 
 
+
+}

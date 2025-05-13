@@ -47,12 +47,6 @@ public class IncidenciaController {
 
     @FXML
     public void initialize() {
-        // Inicializar la lista
-        GsonController g = new GsonController();
-        lista = g.desserializarJsonAListaIncidencia();
-        if (lista == null) {
-            lista = new ListaEnlazada<>();
-        }
 
         // Añadir líneas al ChoiceBox
         lineChoiceBox.getItems().addAll("Línea 1", "Línea 2", "Línea 3", "Línea 4", "Línea 5");
