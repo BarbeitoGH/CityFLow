@@ -28,9 +28,9 @@ public class ConexionBBDD {
     }
 
     // ✅ Agregar usuario correctamente con RETURN_GENERATED_KEYS
-    public boolean agregarUsuario(String usuario, String nombre, String correo, String rol, String contraseña) {
+    public boolean agregarUsuario(String usuario, String nombre, String correo, String rol, String contraseña, String salt) {
         String sqlUsuario = "INSERT INTO usuarioglobal (usuario, rol, nombre, correo) VALUES (?, ?, ?, ?)";
-        String sqlLogin = "INSERT INTO login (id_usuario, contraseña) VALUES (?, ?)";
+        String sqlLogin = "INSERT INTO login (id_usuario, contraseña, salt) VALUES (?, ?, ?)";
 
         Connection conn = null;
         PreparedStatement pstmtUsuario = null;
@@ -39,8 +39,9 @@ public class ConexionBBDD {
 
         try {
             conn = conectar();
-            conn.setAutoCommit(false); // 🔒 Transacción
+            conn.setAutoCommit(false); // Inicia una transacción
 
+            // Inserta el usuario en la tabla "usuarioglobal"
             pstmtUsuario = conn.prepareStatement(sqlUsuario, Statement.RETURN_GENERATED_KEYS);
             pstmtUsuario.setString(1, usuario);
             pstmtUsuario.setString(2, rol);
@@ -48,6 +49,7 @@ public class ConexionBBDD {
             pstmtUsuario.setString(4, correo);
             pstmtUsuario.executeUpdate();
 
+            // Obtiene el ID generado para el usuario
             rs = pstmtUsuario.getGeneratedKeys();
             int idUsuario = -1;
             if (rs.next()) {
@@ -56,18 +58,20 @@ public class ConexionBBDD {
                 throw new SQLException("No se pudo obtener el ID generado.");
             }
 
+            // Inserta las credenciales del usuario en la tabla "login"
             pstmtLogin = conn.prepareStatement(sqlLogin);
             pstmtLogin.setInt(1, idUsuario);
             pstmtLogin.setString(2, contraseña);
+            pstmtLogin.setString(3, salt); // Agrega el salt aquí
             pstmtLogin.executeUpdate();
 
-            conn.commit();
+            conn.commit(); // Confirma la transacción
             return true;
 
         } catch (SQLException e) {
-            System.err.println("❌ Error al agregar usuario: " + e.getMessage());
+            System.err.println("Error al agregar usuario: " + e.getMessage());
             try {
-                if (conn != null) conn.rollback();
+                if (conn != null) conn.rollback(); // Revierte la transacción en caso de error
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
@@ -90,51 +94,32 @@ public class ConexionBBDD {
     // ✅ Verificar contraseña
     public boolean verificarContraseña(String usuario, String contraseña) {
         String sqlGetUserId = "SELECT id FROM usuarioglobal WHERE usuario = ?";
-        String sqlCheckLogin = "SELECT * FROM login WHERE id_usuario = ? AND contraseña = ?";
+        String sqlGetPasswordAndSalt = "SELECT contraseña, salt FROM login WHERE id_usuario = ?";
 
-        Connection conn = null;
-        PreparedStatement pstmtUserId = null;
-        PreparedStatement pstmtLogin = null;
-        ResultSet rsUserId = null;
-        ResultSet rsLogin = null;
+        try (Connection conn = conectar();
+             PreparedStatement pstmtUserId = conn.prepareStatement(sqlGetUserId);
+             PreparedStatement pstmtPasswordAndSalt = conn.prepareStatement(sqlGetPasswordAndSalt)) {
 
-        try {
-            conn = conectar();
-
-            pstmtUserId = conn.prepareStatement(sqlGetUserId);
             pstmtUserId.setString(1, usuario);
-            rsUserId = pstmtUserId.executeQuery();
+            ResultSet rsUserId = pstmtUserId.executeQuery();
 
             if (rsUserId.next()) {
                 int userId = rsUserId.getInt("id");
+                pstmtPasswordAndSalt.setInt(1, userId);
+                ResultSet rsPasswordAndSalt = pstmtPasswordAndSalt.executeQuery();
 
-                pstmtLogin = conn.prepareStatement(sqlCheckLogin);
-                pstmtLogin.setInt(1, userId);
-                pstmtLogin.setString(2, contraseña);
-                rsLogin = pstmtLogin.executeQuery();
+                if (rsPasswordAndSalt.next()) {
+                    String hashedPassword = rsPasswordAndSalt.getString("contraseña");
+                    String salt = rsPasswordAndSalt.getString("salt");
 
-                if (rsLogin.next()) {
-                    setId(userId);
-                    return true;
+                    // Verifica la contraseña
+                    return PasswordUtils.verifyPassword(contraseña, salt, hashedPassword);
                 }
             }
-            return false;
-
         } catch (SQLException e) {
-            System.err.println("❌ Error durante la verificación: " + e.getMessage());
-            return false;
-
-        } finally {
-            try {
-                if (rsLogin != null) rsLogin.close();
-                if (rsUserId != null) rsUserId.close();
-                if (pstmtLogin != null) pstmtLogin.close();
-                if (pstmtUserId != null) pstmtUserId.close();
-                if (conn != null) conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            e.printStackTrace();
         }
+        return false;
     }
 
     public UsuarioGlobal obtenerUsuario(String username) {

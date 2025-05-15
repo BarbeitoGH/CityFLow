@@ -68,6 +68,7 @@ public class RegistroController {
 
     @FXML
     void registrarse(ActionEvent event) {
+        // Recuperar los valores de los campos de texto
         String usuario = this.usuariotext.getText().trim();
         String password = this.contrasenatext.getText().trim();
         String nombreyape = this.nombreyapetext.getText().trim();
@@ -80,40 +81,35 @@ public class RegistroController {
             return;
         }
 
-        // Verificar si el usuario o correo ya existen
-        if (c.usuarioExiste(usuario)) {
-            this.warninglbl2.setText("El nombre de usuario ya está en uso.");
-            return;
-        }
-
-        if (c.correoExiste(correo)) {
-            this.warninglbl2.setText("El correo ya está en uso.");
-            return;
-        }
+        // Generar salt y cifrar la contraseña
+        String salt = PasswordUtils.generateSalt(); // Genera un salt aleatorio
+        String hashedPassword = PasswordUtils.hashPassword(password, salt); // Cifra la contraseña
 
         // Intentar agregar el usuario
-        boolean registrado = c.agregarUsuario(usuario, nombreyape, correo, rol, password);
+        boolean registrado = c.agregarUsuario(usuario, nombreyape, correo, rol, hashedPassword, salt);
 
         if (registrado) {
             JOptionPane.showMessageDialog(null, "Te has registrado correctamente.");
             this.warninglbl2.setText("");
-            // Cambiar a la vista de inicio de sesión
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
+            LoginController controladorLogin = new LoginController();
+            fxmlLoader.setController(controladorLogin);
+            Parent root = null;
             try {
-                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Vista/hello-view.fxml"));
-                Parent root = fxmlLoader.load();
-                Stage stage = new Stage();
-                stage.setScene(new Scene(root));
-                stage.show();
-
-                // Cerrar ventana actual
-                Stage ventanaActual = (Stage) usuariotext.getScene().getWindow();
-                ventanaActual.close();
+                root = fxmlLoader.load();
             } catch (IOException e) {
-                e.printStackTrace();
+                throw new RuntimeException(e);
             }
-        } else {
-            this.warninglbl2.setText("Hubo un problema al registrarte. Inténtalo de nuevo.");
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.show();
+
+            // Cierra la ventana actual
+            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventanaActual.close();
         }
+
+
     }
 
     @FXML
