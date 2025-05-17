@@ -1,99 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--  Conductor‑view.fxml | Scene‑Builder‑friendly
+      • Corrige la propiedad <sidePane> del JFXDrawer
+      • Elimina el error «Cannot resolve symbol 'items'»
+-->
 
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.sothawo.mapjfx.MapView?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.DropShadow?>
 
-<!-- Ventana principal -->
-<AnchorPane prefHeight="400.0" prefWidth="600.0"
-            styleClass="backgroundG"
-            stylesheets="@../../../../css/style.css"
-            xmlns="http://javafx.com/javafx/23"
-            xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="root" prefWidth="900" prefHeight="580"
+            xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
 
-   <children>
+            stylesheets="@../../../../css/style.css">
 
-      <!-- Drawer lateral -->
-      <JFXDrawer fx:id="drawer"
-                 prefWidth="200.0"
-                 AnchorPane.leftAnchor="0.0"
-                 AnchorPane.topAnchor="0.0"/>
 
-      <!-- Barra superior -->
-      <HBox prefHeight="50.0"
-            style="-fx-background-color: #3F51B5;"
-            AnchorPane.leftAnchor="0.0"
-            AnchorPane.rightAnchor="0.0"
-            AnchorPane.topAnchor="0.0">
-         <children>
-            <JFXHamburger fx:id="hamburguesa"
-                          onMouseClicked="#verPerfil"
-                          prefHeight="30" prefWidth="30"
-                          style="-fx-fill:white; -fx-cursor:hand;"/>
-            <Label text="Conductor App"
-                   style="-fx-font-size:18; -fx-text-fill:white; -fx-padding:10 0 0 10;"/>
-         </children>
-         <padding><Insets left="10"/></padding>
-      </HBox>
+   <JFXDrawer fx:id="drawer" defaultDrawerSize="220" overLayVisible="false"
+              AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0">
+      <!-- sidePane : contenido del drawer -->
+      <sidePane>
+         <VBox fx:id="slideMenu" spacing="12" alignment="TOP_LEFT"
+               style="-fx-padding:20;">
+            <children>
+               <Label text="Menú" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+               <!-- añade aquí tus nodos de menú -->
+            </children>
+         </VBox>
+      </sidePane>
+   </JFXDrawer>
 
-      <!-- Contenido principal -->
-      <VBox alignment="CENTER" spacing="20"
-            AnchorPane.topAnchor="50"
-            AnchorPane.leftAnchor="0"
-            AnchorPane.rightAnchor="0"
-            AnchorPane.bottomAnchor="0">
-         <children>
 
-            <!-- Mapa -->
-            <MapView fx:id="mapa"
-                     prefHeight="280" prefWidth="400"
-                     VBox.vgrow="ALWAYS"/>
+   <HBox prefHeight="54" alignment="CENTER_LEFT"
+         style="-fx-background-color:#3F51B5;"
+         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <children>
+         <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil"
+                       prefWidth="36" prefHeight="36"
+                       style="-fx-fill:white; -fx-cursor:hand;">
+            <HBox.margin><Insets left="12"/></HBox.margin>
+         </JFXHamburger>
+         <Label text="CityFlow · Conductor"
+                style="-fx-text-fill:white; -fx-font-size:18; -fx-font-weight:bold;">
+            <HBox.margin><Insets left="14"/></HBox.margin>
+         </Label>
+      </children>
+   </HBox>
 
-            <!-- Bienvenida -->
-            <Label fx:id="lbl1"
-                   text="Bienvenido, (nombre conductor)"
-                   alignment="CENTER"
-                   style="-fx-font-size:16;"/>
+   <StackPane AnchorPane.topAnchor="54.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="80.0">
+      <children>
+         <MapView fx:id="mapa" StackPane.alignment="CENTER"/>
+      </children>
+      <effect><DropShadow radius="12" color="#00000055"/></effect>
+   </StackPane>
 
-            <!-- Botones -->
-            <Button fx:id="pedirAutobusBtn" text="Pedir Autobús"
-                    onAction="#pedirBus"
-                    prefWidth="200" prefHeight="34"
-                    styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
 
-            <Button fx:id="verLineaBtn" text="Ver estado línea"
-                    onAction="#verUbi"
-                    prefWidth="200" prefHeight="42"
-                    styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
+   <HBox spacing="16" alignment="CENTER"
+         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+         prefHeight="80" style="-fx-background-color:#FFFFFFDD;">
+      <padding><Insets top="12" bottom="12" left="24" right="24"/></padding>
 
-            <Button fx:id="incidenciaBtn" text="Generar Incidencia"
-                    onAction="#generarIncidencia"
-                    prefWidth="200" prefHeight="42"
-                    styleClass="primary-button"
-                    stylesheets="@../../../../css/prueba.css"/>
+      <Button fx:id="pedirAutobusBtn" text="Pedir Autobús" onAction="#pedirBus"
+              styleClass="primary-button" minWidth="160" minHeight="40"/>
 
-         </children>
-      </VBox>
+      <Button fx:id="verLineaBtn" text="Ver estado línea" onAction="#verUbi"
+              styleClass="primary-button" minWidth="160" minHeight="40"/>
 
-      <!-- Botón flotante para abrir el chatbot -->
-      <Button fx:id="abrirChatBtn"
-              text="💬"
-              onAction="#abrirChat"
-              prefWidth="44" prefHeight="44"
-              AnchorPane.bottomAnchor="20"
-              AnchorPane.rightAnchor="20"
-              style="-fx-background-color:#3F51B5;
-                     -fx-text-fill:white;
-                     -fx-font-size:18;
-                     -fx-background-radius:22;"/>
+      <Button fx:id="incidenciaBtn" text="Generar incidencia" onAction="#generarIncidencia"
+              styleClass="primary-button" minWidth="160" minHeight="40"/>
 
-   </children>
+      <Button fx:id="btnGestos" text="⏵ Gestos" onAction="#toggleGestos"
+              styleClass="primary-button" minWidth="140" minHeight="40">
+         <tooltip><Tooltip text="Activar / desactivar detector de gestos"/></tooltip>
+      </Button>
+   </HBox>
+
+   <Button fx:id="abrirChatBtn" text="💬" onAction="#abrirChat"
+           prefWidth="50" prefHeight="50"
+           AnchorPane.bottomAnchor="100.0" AnchorPane.rightAnchor="24.0"
+           style="-fx-background-color:#3F51B5; -fx-text-fill:white; -fx-font-size:22; -fx-background-radius:25;">
+      <effect><DropShadow radius="6" color="#00000055"/></effect>
+      <tooltip><Tooltip text="Chatbot"/></tooltip>
+   </Button>
+
+
+   <Label fx:id="lbl1" text="Bienvenido, Conductor"
+          AnchorPane.topAnchor="64.0" AnchorPane.rightAnchor="24.0"
+          style="-fx-font-size:14; -fx-text-fill:#333;"/>
+
 </AnchorPane>
