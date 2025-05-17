@@ -661,6 +661,22 @@ public class ConexionBBDD {
             throw new RuntimeException("Error al actualizar el campo " + campo + " en la base de datos.");
         }
     }
+    public boolean agregarSugerencia(String linea, String asunto, String descripcion) {
+        String sql = "INSERT INTO sugin (linea, asunto, descripcion) VALUES (?, ?, ?)";
+        try (Connection conn = conectar();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, linea);
+            pstmt.setString(2, asunto);
+            pstmt.setString(3, descripcion);
+
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            System.err.println("❌ Error al agregar sugerencia: " + e.getMessage());
+            return false;
+        }
+    }
 
     public void actualizarContraseñaLogin(int idUsuario, String contraseña) {
         String query = "UPDATE login SET contraseña = ? WHERE id_usuario = ?";

@@ -1,0 +1,70 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f3f6fa);
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.top-bar {
+    -fx-background-color: #1e2a38;
+    -fx-padding: 10 20;
+    -fx-alignment: center-left;
+}
+
+.hamburger {
+    -fx-cursor: hand;
+    -fx-fill: white;
+    -fx-pref-width: 30px;
+    -fx-pref-height: 30px;
+}
+
+.title-label {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.content-wrapper {
+    -fx-padding: 50 30;
+    -fx-max-width: 500px;
+}
+
+.heading-label {
+    -fx-font-size: 24px;
+    -fx-text-fill: #2C3E50;
+    -fx-font-weight: bold;
+}
+
+.subheading-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555555;
+}
+
+.button-container {
+    -fx-padding: 20 0;
+    -fx-alignment: center;
+}
+
+.modern-button {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0.2, 0, 2);
+}
+
+.modern-button:hover {
+    -fx-background-color: #2980B9;
+}
+
+.floating-button {
+    -fx-background-color: #3F51B5;
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-background-radius: 28;
+    -fx-pref-width: 56;
+    -fx-pref-height: 56;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0.3, 0, 2);
+    -fx-cursor: hand;
+}

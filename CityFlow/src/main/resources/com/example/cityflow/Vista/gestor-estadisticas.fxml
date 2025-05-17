@@ -3,7 +3,6 @@
 <?import java.net.URL?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
@@ -12,85 +11,93 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
-
-   <!-- Estilos CSS -->
+<AnchorPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+            >
    <stylesheets>
       <URL value="@../../../../css/style.css" />
-      <URL value="@../../../../css/style-registro.css" />
-      <URL value="@../../../../css/nuevos.css" />
+      <URL value="@../../../../css/animaciones.css" />
    </stylesheets>
 
-   <children>
-      <!-- Contenedor principal en VBox -->
-      <VBox alignment="TOP_CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+   <VBox spacing="10.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #34495e; -fx-padding: 12;">
+         <Label fx:id="tituloLabel" text="Estadísticas RFID" style="-fx-font-size: 26px; -fx-text-fill: white; -fx-font-weight: bold;" />
+      </HBox>
 
-         <!-- Ícono menú Hamburguesa y Título -->
-         <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #2c3e50; -fx-padding: 10;">
-            <Label fx:id="tituloLabel" style="-fx-font-size: 24px; -fx-text-fill: white;" text="Estadísticas Generales" />
-         </HBox>
+      <TabPane fx:id="tabPaneEstadisticas" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+         <Tab text="Validaciones por Día">
+            <AnchorPane>
+               <BarChart fx:id="chartValidacionesDia" title="Validaciones por Día"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis>
+                     <CategoryAxis label="Fecha" />
+                  </xAxis>
+                  <yAxis>
+                     <NumberAxis label="Nº Validaciones" />
+                  </yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
 
-         <!-- TabPane con diferentes pestañas de estadísticas -->
-         <TabPane fx:id="tabPaneEstadisticas" prefHeight="700.0" prefWidth="1200.0">
+         <Tab text="Usuarios Únicos">
+            <AnchorPane>
+               <BarChart fx:id="chartUsuariosUnicos" title="Usuarios Únicos por Día"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis>
+                     <CategoryAxis label="Fecha" />
+                  </xAxis>
+                  <yAxis>
+                     <NumberAxis label="Usuarios Diferentes" />
+                  </yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
 
-            <!-- Estadísticas de Uso del Autobús -->
-            <Tab text="Uso del Autobús">
-               <AnchorPane>
-                  <children>
-                     <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+         <Tab text="Horas Pico">
+            <AnchorPane>
+               <BarChart fx:id="chartHorasPico" title="Validaciones por Hora"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis>
+                     <CategoryAxis label="Hora del Día" />
+                  </xAxis>
+                  <yAxis>
+                     <NumberAxis label="Total" />
+                  </yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
 
-                        <BarChart fx:id="barChartUsoBus" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Usuarios diarios por línea">
-                           <xAxis>
-                              <CategoryAxis fx:id="usoBusCategoryAxis" label="Líneas" style="-fx-font-size: 16px;" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="usoBusNumberAxis" label="Usuarios" style="-fx-font-size: 16px;" />
-                           </yAxis>
-                        </BarChart>
+         <Tab text="Validaciones por Bus">
+            <AnchorPane>
+               <BarChart fx:id="chartPorBus" title="Validaciones por Autobús"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis>
+                     <CategoryAxis label="Autobús" />
+                  </xAxis>
+                  <yAxis>
+                     <NumberAxis label="Total Validaciones" />
+                  </yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
 
-                        <LineChart fx:id="lineChartHorasPico" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Horas pico de pasajeros">
-                           <xAxis>
-                              <CategoryAxis fx:id="horasPicoCategoryAxis" label="Hora del día" style="-fx-font-size: 16px;" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="horasPicoNumberAxis" label="Cantidad de pasajeros" style="-fx-font-size: 16px;" />
-                           </yAxis>
-                        </LineChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-            <!-- Estadísticas Ambientales -->
-            <Tab text="Ambientales">
-               <AnchorPane>
-                  <children>
-                     <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
-
-                        <BarChart fx:id="barChartCO2" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Reducción de CO₂">
-                           <xAxis>
-                              <CategoryAxis fx:id="co2CategoryAxis" label="Línea" style="-fx-font-size: 16px;" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="co2NumberAxis" label="Reducción (kg CO₂)" style="-fx-font-size: 16px;" />
-                           </yAxis>
-                        </BarChart>
-
-                        <LineChart fx:id="lineChartCombustible" prefHeight="500.0" prefWidth="1100.0" styleClass="chart-style" title="Consumo de combustible">
-                           <xAxis>
-                              <CategoryAxis fx:id="combustibleCategoryAxis" label="Mes" style="-fx-font-size: 16px;" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis fx:id="combustibleNumberAxis" label="Consumo (litros/100 km)" style="-fx-font-size: 16px;" />
-                           </yAxis>
-                        </LineChart>
-                     </VBox>
-                  </children>
-               </AnchorPane>
-            </Tab>
-
-         </TabPane>
-
-      </VBox>
-   </children>
+         <Tab text="Top Usuarios RFID">
+            <AnchorPane>
+               <BarChart fx:id="chartTopUsuarios" title="Top 5 Usuarios RFID"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis>
+                     <CategoryAxis label="ID Usuario RFID" />
+                  </xAxis>
+                  <yAxis>
+                     <NumberAxis label="Validaciones" />
+                  </yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+      </TabPane>
+   </VBox>
 </AnchorPane>

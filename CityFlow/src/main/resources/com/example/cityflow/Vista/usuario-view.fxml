@@ -1,46 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXHamburger?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import com.jfoenix.controls.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!--  Ventana principal del usuario con acceso directo al chatbot  -->
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom right, #2c3e50, #4ca1af);" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1f1f1f, #3c3c3c);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+   <!-- Barra superior -->
+   <HBox prefHeight="60.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-alignment: CENTER_LEFT; -fx-padding: 0 20;" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+      <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" style="-fx-cursor: hand;" />
+      <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-padding: 0 0 0 15; -fx-font-weight: bold;" text="Usuario" />
+   </HBox>
 
-   <!-- ─────────── Barra superior ─────────── -->
-   <children>
-      <HBox prefHeight="60.0" prefWidth="800.0" style="-fx-background-color: grey; -fx-padding: 10;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <children>
-            <JFXHamburger fx:id="hamburguesa" onMouseClicked="#verPerfil" prefHeight="30.0" prefWidth="30.0" style="-fx-fill: white; -fx-cursor: hand;" />
-            <Label style="-fx-font-size: 20px; -fx-text-fill: white; -fx-padding: 0 0 0 20;" text="Usuario" />
-         </children>
-      </HBox>
+   <!-- Contenedor principal -->
+   <VBox alignment="CENTER" spacing="20" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
 
-      <!-- ─────────── Contenido principal ─────────── -->
-      <StackPane alignment="CENTER" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
-         <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: #ffffff; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.5, 0, 5);" styleClass="backgroundG" stylesheets="@../../../../css/style.css">
+      <!-- Bienvenida -->
+      <Label fx:id="lbl1" style="-fx-font-size: 22px; -fx-text-fill: white; -fx-font-weight: bold;" text="Bienvenido, (nombre viajero)" />
+      <Label fx:id="lbl2" style="-fx-font-size: 16px; -fx-text-fill: white;" text="Seleccione una opción para continuar" />
 
-            <!-- Bienvenida -->
-            <Label fx:id="lbl1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="Bienvenido, (nombre viajero)" />
-            <Label fx:id="lbl2" style="-fx-font-size: 14px; -fx-text-fill: #555555;" text="Seleccione una opción:" />
+      <!-- Botones de acciones -->
+      <VBox alignment="CENTER" spacing="15">
+         <JFXButton fx:id="verrutabtn" onAction="#verRuta" style="-fx-background-color: #ffffff; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-pref-width: 240px; -fx-padding: 12; -fx-background-radius: 12;" text="🗺 Ver Ruta" />
 
-            <!-- Botones funcionales -->
-            <Button fx:id="verrutabtn" onAction="#verRuta" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ver Ruta" />
+         <JFXButton fx:id="verubibtn" onAction="#aforoUbi" style="-fx-background-color: #ffffff; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-pref-width: 240px; -fx-padding: 12; -fx-background-radius: 12;" text="📍 Ubicación en Tiempo Real" />
 
-            <Button fx:id="verubibtn" onAction="#aforoUbi" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Ubicación en Tiempo Real" />
+         <JFXButton fx:id="verlinbtn" onAction="#sugerir" style="-fx-background-color: #ffffff; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-pref-width: 240px; -fx-padding: 12; -fx-background-radius: 12;" text="💡 Sugerencias" />
 
-            <Button fx:id="verlinbtn" onAction="#sugerir" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Sugerencias" />
-            <Button fx:id="soportebtn" onAction="#contactar" prefHeight="45.0" prefWidth="250.0" styleClass="primary-button" stylesheets="@../../../../css/prueba.css" text="Contacta con Soporte" />
+         <JFXButton fx:id="btnPrediccion" onAction="#abrirVentanaPrediccion" style="-fx-background-color: #ffffff; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-pref-width: 240px; -fx-padding: 12; -fx-background-radius: 12;" text="📊 Predicción de Ocupación" />
+         <JFXButton fx:id="soportebtn" onAction="#contactar" style="-fx-background-color: #ffffff; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-pref-width: 240px; -fx-padding: 12; -fx-background-radius: 12;" text="Contactar con Soporte" />
+      </VBox>
 
-            <!-- ─────────── NUEVO botón ChatBot ─────────── -->
+   </VBox>
 
-         </VBox>
-      </StackPane>
-      <Button fx:id="abrirChatBtn" onAction="#abrirChatBot" prefHeight="44" prefWidth="44" style="-fx-background-color:#3F51B5;                      -fx-text-fill:white;                      -fx-font-size:18;                      -fx-background-radius:22;" text="💬" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" />
-   </children>
+   <!-- Botón flotante del ChatBot -->
+   <JFXButton fx:id="abrirChatBtn" buttonType="RAISED" onAction="#abrirChatBot" prefHeight="60.0" prefWidth="63.0" style="-fx-background-color:#3F51B5; -fx-text-fill:white; -fx-font-size:22px; -fx-background-radius:30px;" text="💬" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" />
+
 </AnchorPane>

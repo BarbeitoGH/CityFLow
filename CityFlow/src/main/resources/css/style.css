@@ -70,3 +70,16 @@
 .backgroundG3 {
     -fx-background-color: linear-gradient(to bottom, #ff7e5f, #feb47b); /* Gradiente de naranja a rosa */
 }
+
+.primary-button {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0.3, 0, 1);
+}
+
+.primary-button:hover {
+    -fx-background-color: #2980B9;
+}
