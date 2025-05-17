@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml">
+      <changelist_data name="unknown" email="jorgedelapenya@gmail.com" automatic="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CSS File" />
+        <option value="FxmlFile" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="PREVIOUS_COMMIT_AUTHORS">
+      <list>
+        <option value="unknown &lt;jorgedelapenya@gmail.com&gt;" />
+      </list>
+    </option>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$/.." value="JorgeDev" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ProyectoInformatica/pii24-cityflow.git&quot;,
+    &quot;accountId&quot;: &quot;4a4fb373-35ca-4d62-9d49-f5c174544222&quot;
+  }
+
+}&lt;/component&gt;
+  &lt;component name=&quot;GithubPullRequestsUISettings&quot;&gt;
+    &lt;option name=&quot;selectedUrlAndAccountId&quot;&gt;
+      &lt;UrlAndAccount&gt;
+        &lt;option name=&quot;accountId&quot; value=&quot;647c33ed-4c91-469b-84fc-3fbb1ce76460&quot; /&gt;
+        &lt;option name=&quot;url&quot; value=&quot;https://github.com/ProyectoInformatica/pii24-cityflow.git&quot; /&gt;
+      &lt;/UrlAndAccount&gt;
+    &lt;/option&gt;
+  &lt;/component&gt;
+  &lt;component name=&quot;HighlightingSettingsPerFile&quot;&gt;
+    &lt;setting file=&quot;file://C:/Users/JorgePJ/AppData/Local/Temp/AweZip/Temp2/AweZip0/pii24-cityflow/CityFlow/src/main/java/com/example/cityflow/Modelo/ConexionBBDD.java&quot; root0=&quot;FORCE_HIGHLIGHTING&quot; /&gt;
+  &lt;/component&gt;
+
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+    &quot;customColor&quot;: &quot;&quot;,
+    &quot;associatedIndex&quot;: 7
+    }</component>
+  <component name="ProjectId" id="2qOlkO0dbIyGDmccOSfYDRPmgEP" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/JorgePJ/IdeaProjects/pii24-cityflow/CityFlow/src/main/java/com&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/0din/Desktop/IntelIJ projects/pii24-cityflow/CityFlow/src/main/resources/com/example/cityflow/Vista&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.repository.indices&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.example.cityflow.Control" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\0din\Desktop\IntelIJ projects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\com\example\cityflow\Vista" />
+      <recent name="C:\Users\mario\pii24-cityflow\CityFlow\src\main\resources\css" />
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\css" />
+      <recent name="C:\Users\pegid\Documents\GitHub\pii24-cityflow\CityFlow\img" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\JorgePJ\IdeaProjects\pii24-cityflow\CityFlow\src\main\resources\Python" />
+    </key>
+    <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="com.example.cityflow.Estructuras" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.example.cityflow.Control" />
+      <recent name="com.example.cityflow.Modelo" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f6df2c04-a869-4a6d-b37a-3568a2bb5ac2" name="Changes" comment="" />
+      <created>1734541645730</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1734541645730</updated>
+      <workItem from="1732727342759" duration="154000" />
+      <workItem from="1732727507220" duration="2497000" />
+      <workItem from="1732811673951" duration="5054000" />
+      <workItem from="1732826051785" duration="127000" />
+      <workItem from="1733148934856" duration="7817000" />
+      <workItem from="1733168464008" duration="207000" />
+      <workItem from="1733168708966" duration="68000" />
+      <workItem from="1733217985645" duration="926000" />
+      <workItem from="1733218921717" duration="2449000" />
+      <workItem from="1733236953939" duration="4292000" />
+      <workItem from="1733244335961" duration="7000" />
+      <workItem from="1733252281172" duration="2193000" />
+      <workItem from="1733329995181" duration="4792000" />
+      <workItem from="1733330261473" duration="6930000" />
+      <workItem from="1734021234290" duration="2463000" />
+      <workItem from="1734021764040" duration="237000" />
+      <workItem from="1734022467775" duration="990000" />
+      <workItem from="1734539762419" duration="14796000" />
+      <workItem from="1736585088685" duration="3288000" />
+      <workItem from="1734541647539" duration="2465000" />
+      <workItem from="1734544751194" duration="251000" />
+      <workItem from="1734545091294" duration="856000" />
+      <workItem from="1734625957983" duration="294000" />
+      <workItem from="1734626623650" duration="1875000" />
+      <workItem from="1734628643894" duration="3409000" />
+      <workItem from="1734809779016" duration="20000" />
+      <workItem from="1734950444968" duration="2559000" />
+      <workItem from="1734953105597" duration="3569000" />
+      <workItem from="1734984848265" duration="402000" />
+      <workItem from="1734985262448" duration="611000" />
+      <workItem from="1735161826257" duration="529000" />
+      <workItem from="1735162382922" duration="512000" />
+      <workItem from="1735163028008" duration="2223000" />
+      <workItem from="1735165267953" duration="1687000" />
+      <workItem from="1735830548926" duration="4321000" />
+      <workItem from="1735925125607" duration="1181000" />
+      <workItem from="1736005853650" duration="622000" />
+      <workItem from="1736101473352" duration="20000" />
+      <workItem from="1736101543237" duration="4457000" />
+      <workItem from="1736350858745" duration="1463000" />
+      <workItem from="1736352435171" duration="3705000" />
+      <workItem from="1736460835485" duration="78000" />
+      <workItem from="1736542671159" duration="572000" />
+      <workItem from="1736543427791" duration="3539000" />
+      <workItem from="1736598924783" duration="2619000" />
+      <workItem from="1736631100311" duration="1861000" />
+      <workItem from="1736693231032" duration="3914000" />
+      <workItem from="1736725124806" duration="103000" />
+      <workItem from="1736785217955" duration="48000" />
+      <workItem from="1736785273011" duration="4183000" />
+      <workItem from="1736843564946" duration="299000" />
+      <workItem from="1736844032147" duration="1461000" />
+      <workItem from="1736960380282" duration="1650000" />
+      <workItem from="1736969867617" duration="3663000" />
+      <workItem from="1737113595404" duration="651000" />
+      <workItem from="1737234632111" duration="9609000" />
+      <workItem from="1737244333344" duration="919000" />
+      <workItem from="1737283745647" duration="183000" />
+      <workItem from="1737252661764" duration="638000" />
+      <workItem from="1737323108391" duration="3069000" />
+      <workItem from="1737486968638" duration="1258000" />
+      <workItem from="1737539404277" duration="990000" />
+      <workItem from="1737559728761" duration="1000" />
+      <workItem from="1737560084735" duration="441000" />
+      <workItem from="1737565410372" duration="1124000" />
+      <workItem from="1738607726373" duration="1267000" />
+      <workItem from="1738682336201" duration="1349000" />
+      <workItem from="1739809868368" duration="610000" />
+      <workItem from="1739813760238" duration="599000" />
+      <workItem from="1739819331139" duration="2371000" />
+      <workItem from="1739821719929" duration="1079000" />
+      <workItem from="1739890271652" duration="2084000" />
+      <workItem from="1740422098684" duration="646000" />
+      <workItem from="1740501988223" duration="4000" />
+      <workItem from="1740996395837" duration="13000" />
+      <workItem from="1741704461621" duration="1397000" />
+      <workItem from="1742237894859" duration="265000" />
+      <workItem from="1742238449361" duration="2788000" />
+      <workItem from="1742308861734" duration="575000" />
+      <workItem from="1743189576903" duration="2079000" />
+      <workItem from="1743251521065" duration="281000" />
+      <workItem from="1743354543505" duration="8754000" />
+      <workItem from="1745253722176" duration="5607000" />
+      <workItem from="1745330338411" duration="3850000" />
+      <workItem from="1745336976389" duration="324000" />
+      <workItem from="1745338746195" duration="2000000" />
+      <workItem from="1746466457061" duration="2040000" />
+      <workItem from="1746469809377" duration="1319000" />
+      <workItem from="1747038506248" duration="4069000" />
+      <workItem from="1747071256396" duration="1571000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <MESSAGE value="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'main' of https://github.com/ProyectoInformatica/pii24-cityflow&#10;&#10;# Conflicts:&#10;#&#9;CityFlow/.idea/workspace.xml" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/main/java/com/example/cityflow/Control/SugerenciaController.java</url>
+          <line>53</line>
+          <properties class="com.example.cityflow.Control.SugerenciaController">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
