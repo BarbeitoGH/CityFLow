@@ -6,6 +6,7 @@ module com.example.cityflow {
     requires javafx.controls;
     requires java.desktop;
     requires java.net.http;
+    requires jdk.httpserver;
 
     opens com.example.cityflow to javafx.fxml, com.google.gson;
     exports com.example.cityflow;

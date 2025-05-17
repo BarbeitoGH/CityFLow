@@ -2,13 +2,18 @@ package com.example.cityflow.Control;
 
 import com.example.cityflow.HelloApplication;
 import com.example.cityflow.Modelo.ConexionBBDD;
+import com.example.cityflow.Modelo.PythonIntegration;
 import com.example.cityflow.Modelo.UsuarioGlobal;
 
 import com.jfoenix.controls.JFXHamburger;
 import com.sothawo.mapjfx.*;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +46,8 @@ public class ConductorController {
     @FXML
     private JFXHamburger hamburguesa;
     @FXML
+    private Button btnGestos;
+    @FXML
     private Button incidenciaBtn;
     @FXML
     private VBox slideMenu;
@@ -65,15 +72,27 @@ public class ConductorController {
     private UsuarioGlobal a;
     private boolean isMenuOpen = false;
 
+    private Process gestureProcess;
 
-    public void setUsuarioGlobal(UsuarioGlobal b,ConexionBBDD base) {
-        a = b;
-        this.base= base;
+    public void setUsuarioGlobal(UsuarioGlobal user, ConexionBBDD db) {
+        this.a = user;
+        this.base    = db;
+
+        // Arranca el micro-servidor 9090 *solo la primera vez*
+        try {
+            int idConductor = base.obtenerIdUsuario(user.getUsuario());
+            GestureEndpoint.start(base, idConductor);      // ← aquí
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
 
     private List<Marker> marcadores = new ArrayList<>(); // Lista para almacenar marcadores
     private boolean marcadoresAgregados = false;
     private ConexionBBDD base;
+    private boolean detectorOn = false;
+
+
 
 
     @FXML
@@ -160,6 +179,35 @@ public class ConductorController {
             System.out.print(var6);
         }
     }
+    // ruta al intérprete que SÍ tiene opencv y mediapipe
+    private static final String PYTHON = "C:\\Python311\\python.exe";
+    // ruta absoluta al script
+    private static final String DETECTOR =
+            "C:\\Users\\JorgePJ\\OneDrive\\Escritorio\\Concurrente\\Chats\\imageDetector.py";
+
+
+    // estado local
+
+    @FXML
+    private void toggleGestos(javafx.event.ActionEvent e) {
+        String url = detectorOn
+                ? "http://localhost:6000/stop"
+                : "http://localhost:6000/start";
+
+        String resp = PythonIntegration.postJson("{}", url);
+
+        if (resp.contains("started") || resp.contains("stopped")
+                || resp.contains("already_running")) {
+
+            detectorOn = !detectorOn;
+            btnGestos.setText(detectorOn ? "⏹ Gestos" : "⏵ Gestos");
+
+        } else {
+            System.err.println("No pude comunicarme con el daemon: " + resp);
+        }
+    }
+
+
     @FXML
     void abrirChat(ActionEvent event) {
         try {
