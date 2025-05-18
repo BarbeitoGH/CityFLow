@@ -22,10 +22,12 @@ public class PrediccionController {
 
     @FXML
     private void initialize() {
-        diaSemanaBox.getItems().addAll(
-                "Lunes", "Martes", "Miércoles", "Jueves",
-                "Viernes", "Sábado", "Domingo"
-        );
+        if (diaSemanaBox.getItems().isEmpty()) {
+            diaSemanaBox.getItems().addAll(
+                    "Lunes", "Martes", "Miércoles", "Jueves",
+                    "Viernes", "Sábado", "Domingo"
+            );
+        }
     }
 
     /** Acción del botón «Predecir». */
