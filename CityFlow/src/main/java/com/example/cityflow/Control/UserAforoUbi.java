@@ -78,7 +78,6 @@ public class UserAforoUbi {
         // NOTA: Necesitas un objeto Coordenadas c = new Coordenadas();
         // o la clase con tus métodos de lat/lon. Ejemplo:
         Coordenadas c = new Coordenadas();
-        listaBuses.add(new Bus("Seleccione un Bus", c.getLatitudMadrid(), c.getLongitudMadrid(), getRandomInt(50), 50));
         listaBuses.add(new Bus("Bus 518 - Línea 1", c.getLatitudMadrid(), c.getLongitudMadrid(), getRandomInt(50), 50));
         listaBuses.add(new Bus("Bus 519 - Línea 2", c.getLatitudMadrid(), c.getLongitudMadrid(), getRandomInt(30), 30));
         listaBuses.add(new Bus("Bus 510A - Línea 3", c.getLatitudMadrid(), c.getLongitudMadrid(), getRandomInt(40), 40));

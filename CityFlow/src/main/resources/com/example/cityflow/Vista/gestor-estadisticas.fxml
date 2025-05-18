@@ -12,15 +12,21 @@
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
-            >
+            prefWidth="900.0" prefHeight="700.0">
    <stylesheets>
       <URL value="@../../../../css/style.css" />
       <URL value="@../../../../css/animaciones.css" />
    </stylesheets>
 
-   <VBox spacing="10.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #34495e; -fx-padding: 12;">
-         <Label fx:id="tituloLabel" text="Estadísticas RFID" style="-fx-font-size: 26px; -fx-text-fill: white; -fx-font-weight: bold;" />
+   <VBox spacing="10.0"
+         prefWidth="900.0" prefHeight="700.0"
+         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+      <HBox alignment="CENTER_LEFT" spacing="15.0"
+            style="-fx-background-color: #34495e; -fx-padding: 12;">
+         <Label fx:id="tituloLabel" text="Estadísticas RFID"
+                style="-fx-font-size: 26px; -fx-text-fill: white; -fx-font-weight: bold;" />
       </HBox>
 
       <TabPane fx:id="tabPaneEstadisticas" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
@@ -29,12 +35,8 @@
                <BarChart fx:id="chartValidacionesDia" title="Validaciones por Día"
                          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-                  <xAxis>
-                     <CategoryAxis label="Fecha" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis label="Nº Validaciones" />
-                  </yAxis>
+                  <xAxis><CategoryAxis label="Fecha" /></xAxis>
+                  <yAxis><NumberAxis label="Nº Validaciones" /></yAxis>
                </BarChart>
             </AnchorPane>
          </Tab>
@@ -44,12 +46,8 @@
                <BarChart fx:id="chartUsuariosUnicos" title="Usuarios Únicos por Día"
                          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-                  <xAxis>
-                     <CategoryAxis label="Fecha" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis label="Usuarios Diferentes" />
-                  </yAxis>
+                  <xAxis><CategoryAxis label="Fecha" /></xAxis>
+                  <yAxis><NumberAxis label="Usuarios Diferentes" /></yAxis>
                </BarChart>
             </AnchorPane>
          </Tab>
@@ -59,12 +57,8 @@
                <BarChart fx:id="chartHorasPico" title="Validaciones por Hora"
                          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-                  <xAxis>
-                     <CategoryAxis label="Hora del Día" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis label="Total" />
-                  </yAxis>
+                  <xAxis><CategoryAxis label="Hora del Día" /></xAxis>
+                  <yAxis><NumberAxis label="Total" /></yAxis>
                </BarChart>
             </AnchorPane>
          </Tab>
@@ -74,12 +68,8 @@
                <BarChart fx:id="chartPorBus" title="Validaciones por Autobús"
                          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-                  <xAxis>
-                     <CategoryAxis label="Autobús" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis label="Total Validaciones" />
-                  </yAxis>
+                  <xAxis><CategoryAxis label="Autobús" /></xAxis>
+                  <yAxis><NumberAxis label="Total Validaciones" /></yAxis>
                </BarChart>
             </AnchorPane>
          </Tab>
@@ -89,12 +79,85 @@
                <BarChart fx:id="chartTopUsuarios" title="Top 5 Usuarios RFID"
                          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-                  <xAxis>
-                     <CategoryAxis label="ID Usuario RFID" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis label="Validaciones" />
-                  </yAxis>
+                  <xAxis><CategoryAxis label="ID Usuario RFID" /></xAxis>
+                  <yAxis><NumberAxis label="Validaciones" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Uso por Sensor">
+            <AnchorPane>
+               <BarChart fx:id="chartUsoPorSensor" title="Uso por Tipo de Sensor"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Tipo de Sensor" /></xAxis>
+                  <yAxis><NumberAxis label="Total" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Validaciones por Zona">
+            <AnchorPane>
+               <BarChart fx:id="chartValidacionesPorZona" title="Validaciones por Ubicación"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Zona" /></xAxis>
+                  <yAxis><NumberAxis label="Validaciones" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Días de la Semana">
+            <AnchorPane>
+               <BarChart fx:id="chartPorDiaSemana" title="Validaciones por Día de la Semana"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Día" /></xAxis>
+                  <yAxis><NumberAxis label="Total" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Sensores por Usuario">
+            <AnchorPane>
+               <BarChart fx:id="chartSensoresPorUsuario" title="Sensores por Usuario"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Usuario" /></xAxis>
+                  <yAxis><NumberAxis label="Sensores" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Promedio por Sensor">
+            <AnchorPane>
+               <BarChart fx:id="chartPromedioSensor" title="Promedio Diario por Sensor"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Sensor (Matrícula)" /></xAxis>
+                  <yAxis><NumberAxis label="Promedio" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Mensajes entre Usuarios">
+            <AnchorPane>
+               <BarChart fx:id="chartMensajesEntreUsuarios" title="Mensajes entre Usuarios"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Conversación" /></xAxis>
+                  <yAxis><NumberAxis label="Cantidad" /></yAxis>
+               </BarChart>
+            </AnchorPane>
+         </Tab>
+
+         <Tab text="Tipos de Peticiones">
+            <AnchorPane>
+               <BarChart fx:id="chartTiposPeticiones" title="Tipos de Peticiones"
+                         AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                         AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                  <xAxis><CategoryAxis label="Motivo" /></xAxis>
+                  <yAxis><NumberAxis label="Cantidad" /></yAxis>
                </BarChart>
             </AnchorPane>
          </Tab>

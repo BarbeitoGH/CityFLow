@@ -117,9 +117,9 @@ public class GestorController {
     @FXML
     void abrirChat(ActionEvent event) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/chatGestor.fxml"));
-            ChatGestor usuarioVerUbi = new ChatGestor();
-            fxmlLoader.setController(usuarioVerUbi);
+            FXMLLoader fxmlLoader = new FXMLLoader(com.example.cityflow.HelloApplication.class.getResource("Vista/chatbotGestor.fxml"));
+            ChatGestor ab = new ChatGestor();
+            fxmlLoader.setController(ab);
             Parent root = (Parent)fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
@@ -133,6 +133,8 @@ public class GestorController {
             System.out.print(var6);
         }
     }
+
+
     @FXML
     void estadisticas(ActionEvent event) {
         try {

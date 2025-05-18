@@ -30,14 +30,11 @@ public final class GestureEndpoint {
             // ── Registrar incidencia ───────────────────────────────────────
 
 
-            db.setId(idConductor);
+
             db.realizarSugerencia(idConductor, "null", "Señal de emergencia (gesto)", "Conductor ha activado la señal de emergencia");
 
 
-            db.setId(idConductor);
-            db.agregarSugerencia("null",
-                    "Señal de emergencia (gesto)",
-                    "Conductor ha activado la señal de emergencia");
+
 
 
             // ── Responder OK ────────────────────────────────────────────────

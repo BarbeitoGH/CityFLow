@@ -7,7 +7,7 @@ from sklearn.pipeline import Pipeline
 from xgboost import XGBRegressor
 
 def cargar_entrenar_guardar():
-    df = pd.read_csv("C:/Users/JorgePJ/Downloads/Dataset_de_Ocupaci_n_Sint_tico.csv")
+    df = pd.read_csv("C:/Users/JorgePJ/Downloads/Dataset_ocupacion_ajustada.csv")
 
     # nuevas variables
     df["es_fin_de_semana"] = df["dia_semana"].isin(["Saturday", "Sunday"]).astype(int)
